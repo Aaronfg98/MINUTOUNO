@@ -9211,9 +9211,10 @@ document.getElementById("fileInput").addEventListener("change", (e) => {
   btn.style.cssText = "position:fixed;bottom:60px;right:16px;z-index:9998;background:#0f3d2c;color:#fff;font-weight:800;padding:10px 18px;border-radius:8px;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,0.3);";
   btn.textContent = "🧹 Limpiar jugadores eliminados";
   btn.onclick = function(){
-    const nombres = new Set(DATA.plantilla.map(p => p.nombre));
+    const base = DATA.plantilla.map(p => p.nombre), conInv = l => new Set([...base, ...(l||[]).map(i => typeof i === "string" ? i : i.nombre)]);
     let removed = 0;
     DATA.partidos.forEach(m => {
+      const nombres = conInv(m.convocadosInvitados);
       const before = (m.lineup||[]).length;
       m.lineup = (m.lineup||[]).filter(l => nombres.has(l.nombre));
       removed += before - m.lineup.length;
@@ -9228,6 +9229,7 @@ document.getElementById("fileInput").addEventListener("change", (e) => {
       }
     });
     DATA.sesiones.forEach(s => {
+      const nombres = conInv(s.invitados);
       const ba = (s.asistentes||[]).length;
       s.asistentes = (s.asistentes||[]).filter(n => nombres.has(n));
       removed += ba - s.asistentes.length;
