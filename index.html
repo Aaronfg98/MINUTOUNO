@@ -554,6 +554,44 @@ ul.list-items li{font-size:15px;padding:10px;border-radius:8px}ul.list-items li.
 .mas.on{display:grid;position:fixed;inset:auto 0 58px 0;background:var(--rail);z-index:69;padding:12px;gap:2px;border-radius:14px 14px 0 0;margin-bottom:env(safe-area-inset-bottom)}
 .mas button,.mas a{min-height:48px;font-size:16px}#btnMas svg.i{stroke-width:3.4}
 }
+#papel{display:none}
+@media print{
+body.con-papel>*:not(#papel){display:none!important}
+body.con-papel{background:#fff!important}
+body.con-papel #papel{display:block}
+@page{size:A4 portrait;margin:11mm 12mm 12mm}
+}
+#papel{font:10.5pt/1.4 Barlow,Arial,sans-serif;color:#14211b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#papel *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#papel .ses+.ses{break-before:page;page-break-before:always}
+#papel h1,#papel h2,#papel h3,#papel b.n{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+#papel header{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:1.2mm solid #0b2a20}
+#papel header img{width:17mm;height:17mm;object-fit:contain}
+#papel header div{flex:1}#papel header h1{font-size:25pt}#papel header p{margin:1mm 0 0;font-size:11pt;color:#43544b}
+#papel header .club{flex:none;text-align:right;font-weight:600;max-width:58mm}
+#papel .meta{display:flex;margin:4mm 0;border:.3mm solid #b9c6bf;border-radius:1.5mm}
+#papel .meta div{flex:1;padding:2mm 3mm;border-left:.3mm solid #b9c6bf}#papel .meta div:first-child{border:0}
+#papel .meta span,#papel dt{display:block;font-size:8.5pt;color:#53645b}#papel .meta b{font-size:12pt;font-weight:600}
+#papel .obj{background:#e8f1ec;border-radius:1.5mm;padding:3mm 4mm;margin:0 0 4mm;font-size:12pt}#papel .obj b{font-weight:600}
+#papel h2{font-size:15pt;margin:5mm 0 2.5mm;break-after:avoid;page-break-after:avoid}
+#papel .plan{display:flex;gap:.8mm;margin-bottom:1mm}#papel .plan div{min-width:0;background:#0b6b43;color:#fff;padding:1.6mm 2mm;font-size:8.5pt;line-height:1.2;overflow:hidden}
+#papel .plan div:first-child{border-radius:1.5mm 0 0 1.5mm}#papel .plan div:last-child{border-radius:0 1.5mm 1.5mm 0}
+#papel .plan b{display:block;font-size:11pt}#papel .plan div:nth-child(even){background:#0f3d2c}#papel .plan span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#papel .tar{border:.3mm solid #b9c6bf;border-radius:1.5mm;margin-bottom:3.5mm;break-inside:avoid;page-break-inside:avoid}
+#papel .tar>.cab{display:flex;gap:3mm;align-items:center;padding:2mm 3mm;border-bottom:.3mm solid #b9c6bf;background:#f1f5f2}
+#papel .cab b.n{width:8mm;height:8mm;border-radius:50%;background:#0b2a20;color:#fff;font-size:14pt;display:grid;place-items:center;flex:none}
+#papel .cab div{flex:1}#papel .cab h3{font-size:15pt}#papel .cab small{font-size:9pt;color:#53645b}#papel .cab .min{flex:none;text-align:right;font-weight:600;font-size:12pt}#papel .cab .min small{display:block;font-weight:400}
+#papel .cue{display:grid;grid-template-columns:82mm 1fr;gap:4mm;padding:3mm}#papel .cue.solo{display:block}
+#papel .cue svg,#papel .cue img{width:100%;display:block;border-radius:1mm}#papel .cue img{max-height:62mm;object-fit:contain;object-position:left top}#papel .cue img+svg,#papel .cue svg+img{margin-top:2mm}
+#papel dl{margin:0}#papel dd{margin:0 0 2.2mm;white-space:pre-line}#papel dt{font-weight:600}
+#papel .eqs{display:grid;gap:3mm;break-inside:avoid;page-break-inside:avoid}#papel .tar .eqs{padding:0 3mm 3mm}
+#papel .eq{border:.3mm solid #b9c6bf;border-radius:1.2mm;overflow:hidden}#papel .eq b{display:flex;justify-content:space-between;color:#fff;padding:1mm 2mm;font-size:10pt}
+#papel .eq ol{list-style:none;margin:0;padding:1mm 2mm;font-size:10pt;columns:1}#papel .eq li{padding:.4mm 0}#papel .eq i{font-style:normal;font-weight:600;display:inline-block;width:6.5mm;color:#53645b}
+#papel .tar .eq ol{font-size:9.5pt}
+#papel .cierre{break-inside:avoid;page-break-inside:avoid}#papel .fila{margin:0 0 1.5mm}#papel .fila b{font-weight:600}
+#papel .rayas i{display:block;height:8mm;border-bottom:.25mm solid #b9c6bf}
+#papel footer{margin-top:5mm;padding-top:2mm;border-top:.3mm solid #b9c6bf;font-size:8.5pt;color:#53645b;display:flex;justify-content:space-between}
+#papel .eqs.dos ol{columns:2;column-gap:3mm}#papel .eq li{break-inside:avoid}
 </style>
 </head>
 <body>
@@ -1155,28 +1193,6 @@ function initData(){
         DATA = normalizeLoadedData(d);
       }catch(e){ console.warn("Could not parse stored data:", e); }
     }
-    // Auto-clean orphaned player references (players deleted from plantilla)
-    (function cleanOrphanedPlayers(){
-      const nombres = new Set(DATA.plantilla.map(p => p.nombre));
-      DATA.partidos.forEach(m => {
-        m.lineup = (m.lineup||[]).filter(l => nombres.has(l.nombre));
-        if(m.alineacion){
-          m.alineacion.titulares = (m.alineacion.titulares||[]).map(t =>
-            t.nombre && t.nombre !== "Jugador" && !nombres.has(t.nombre)
-              ? Object.assign({}, t, {nombre:"Jugador", num:""}) : t
-          );
-          m.alineacion.banquillo = (m.alineacion.banquillo||[]).filter(b => nombres.has(b.nombre));
-        }
-      });
-      DATA.sesiones.forEach(s => {
-        s.asistentes = (s.asistentes||[]).filter(n => nombres.has(n));
-        if(s.asistenciaDetalle){
-          Object.keys(s.asistenciaDetalle).forEach(n => {
-            if(!nombres.has(n)) delete s.asistenciaDetalle[n];
-          });
-        }
-      });
-    })();
     renderAll();
   }).catch(() => {
     // IDB unavailable: use localStorage only
@@ -1261,11 +1277,11 @@ function makeCard(label, ...children){
 function makeGrid2(a,b){ const g = document.createElement("div"); g.className = "grid2"; g.appendChild(a); g.appendChild(b); return g; }
 function sectionTitle(text, color){ const h = document.createElement("div"); h.className = "section-title " + color; h.textContent = text; return h; }
 
-function addPrintButton(content, label){
+function addPrintButton(content, label, fn){
   const wrap = document.createElement("div"); wrap.className = "print-btns no-print";
   const btn = document.createElement("button");
   btn.textContent = "🖨 " + (label || "Imprimir");
-  btn.onclick = () => window.print();
+  btn.onclick = fn || (() => window.print());
   wrap.appendChild(btn);
   content.appendChild(wrap);
 }
@@ -3647,6 +3663,18 @@ function exportEstadisticasPNG(filterVal){
   } else { drawCrestAndTable(); }
 }
 
+function renombrarJugador(player, nuevo){
+  const viejo = player.nombre; nuevo = (nuevo||"").trim();
+  if(!nuevo || nuevo === viejo) return;
+  if(DATA.plantilla.some(p => p !== player && p.nombre.trim().toLowerCase() === nuevo.toLowerCase())){ alert("Ya hay un jugador con ese nombre."); return; }
+  player.nombre = nuevo;
+  if(!viejo || DATA.plantilla.some(p => p !== player && p.nombre === viejo)) return;
+  const cambia = o => {
+    if(Array.isArray(o)) return o.forEach((v,i) => { if(v === viejo) o[i] = nuevo; else if(v && typeof v === "object") cambia(v); });
+    Object.keys(o).forEach(k => { if(o[k] === viejo) o[k] = nuevo; else if(o[k] && typeof o[k] === "object") cambia(o[k]); if(k === viejo){ o[nuevo] = o[k]; delete o[k]; } });
+  };
+  ["partidos","sesiones","goles","ciclosSanciones","rojasServidas","biblioteca"].forEach(k => { if(DATA[k]) cambia(DATA[k]); });
+}
 function renderContentPlantilla(){
   const content = document.getElementById("content");
   content.className = "content";
@@ -3669,7 +3697,7 @@ function renderContentPlantilla(){
   delBtn.style.cssText = "background:var(--red);color:#fff;padding:7px 12px;font-weight:700;margin-bottom:10px;border-radius:6px;";
   delBtn.textContent = "🗑 Eliminar este jugador";
   delBtn.onclick = () => {
-    if(!confirm(`¿Eliminar a ${player.nombre} de la plantilla?\n\nSe borrará de todas las convocatorias y sesiones. Sus goles y estadísticas de partidos ya registrados se conservan.`)) return;
+    if(!confirm(`¿Eliminar a ${player.nombre} de la plantilla?\n\nSe borrará de todas las convocatorias y sesiones, con sus minutos y tarjetas. Los goles registrados se conservan.`)) return;
     const nombre = player.nombre;
     // Remove from plantilla
     DATA.plantilla = DATA.plantilla.filter(p => p.id !== player.id);
@@ -3697,7 +3725,7 @@ function renderContentPlantilla(){
   const photoBox = makePhotoBox(player, {hint:"FOTO", round:true, onUpload: () => renderContentPlantilla()});
   const titles = document.createElement("div"); titles.className = "header-titles";
   const nameInput = document.createElement("input"); nameInput.value = player.nombre;
-  nameInput.addEventListener("input", () => { player.nombre = nameInput.value; scheduleSave(); renderSidebarPlantilla(); });
+  nameInput.addEventListener("change", () => { renombrarJugador(player, nameInput.value); nameInput.value = player.nombre; scheduleSave(); renderSidebarPlantilla(); });
   titles.appendChild(nameInput);
   const sub = document.createElement("div"); sub.className = "sub"; sub.style.display = "flex"; sub.style.alignItems = "center"; sub.style.gap = "6px";
   const flag = flagEmoji(paisCodigo(player.nacionalidad));
@@ -8280,7 +8308,7 @@ function renderContentSesiones(){
     content.innerHTML = '<div class="empty-state">Selecciona una sesión de la izquierda, o crea una nueva.</div>';
     return;
   }
-  addPrintButton(content, "Imprimir sesión");
+  addPrintButton(content, "Imprimir sesión", () => imprimirSesion(s));
 
   // ---- Asistencias por mes ----
   const asistBtn = document.createElement("button"); asistBtn.className = "no-print";
@@ -9134,61 +9162,6 @@ function openAmistososModal(onChange){
   box.appendChild(actions);
 }
 
-function buildMicrocicloHojaHTML(mcIds){
-  const frag = document.createDocumentFragment();
-  const mcs = DATA.microciclos.filter(mc => mcIds.length === 0 || mcIds.includes(mc.id));
-  if(mcs.length === 0 && mcIds.length > 0){
-    // print sesiones without microciclo
-    const wrap = buildSesionesPrintWrap(DATA.sesiones, "Toda la temporada");
-    frag.appendChild(wrap);
-    return frag;
-  }
-  mcs.forEach((mc, idx) => {
-    const sesionesMc = DATA.sesiones.filter(s => s.microcicloId === mc.id)
-      .sort((a,b) => (a.fecha||"").localeCompare(b.fecha||""));
-    const wrap = buildSesionesPrintWrap(sesionesMc, mc.nombre, mc);
-    if(idx > 0) wrap.style.pageBreakBefore = "always";
-    frag.appendChild(wrap);
-  });
-  return frag;
-}
-
-function buildSesionesPrintWrap(sesiones, titulo, mc){
-  const wrap = document.createElement("div"); wrap.style.fontFamily = "Arial,sans-serif";
-  const head = document.createElement("div");
-  head.style.cssText = "border-bottom:3px solid #0f3d2c;padding-bottom:8px;margin-bottom:16px;";
-  head.innerHTML = `<div style="font-size:20px;font-weight:800;color:#0f3d2c;">${escapeHtml(titulo)}</div>`;
-  if(mc){ head.innerHTML += `
-    <div style="font-size:12px;color:#555;margin-top:4px;">
-      ${mc.fechaInicio ? mc.fechaInicio + " → " + (mc.fechaFin||"…") : ""}
-      ${mc.objetivoGeneral ? " · " + escapeHtml(mc.objetivoGeneral) : ""}
-    </div>`; }
-  wrap.appendChild(head);
-  if(sesiones.length === 0){
-    const empty = document.createElement("div"); empty.textContent = "Sin sesiones en este microciclo.";
-    empty.style.cssText = "color:#888;font-style:italic;margin-bottom:16px;"; wrap.appendChild(empty); return wrap;
-  }
-  sesiones.forEach((s, si) => {
-    const sDiv = document.createElement("div"); sDiv.style.cssText = "page-break-inside:avoid;break-inside:avoid;margin-bottom:20px;";
-    const sHead = document.createElement("div"); sHead.style.cssText = "background:#0b6b43;color:#fff;padding:6px 12px;border-radius:6px 6px 0 0;font-weight:700;font-size:13px;";
-    sHead.textContent = `Sesión ${si+1}${s.fecha ? " · " + s.fecha : ""}${s.lugar ? " — " + s.lugar : ""}${s.duracionTotal ? "  (" + s.duracionTotal + " min)" : ""}`;
-    sDiv.appendChild(sHead);
-    const sMeta = document.createElement("div"); sMeta.style.cssText = "border:1px solid #0b6b43;border-top:none;padding:6px 12px;border-radius:0 0 6px 6px;margin-bottom:8px;font-size:11px;";
-    if(s.objetivo) sMeta.innerHTML += `<strong>Objetivo:</strong> ${escapeHtml(s.objetivo)}<br>`;
-    sDiv.appendChild(sMeta);
-    s.bloques.forEach((b, bi) => {
-      const bDiv = document.createElement("div"); bDiv.style.cssText = "border:1px solid #dde;border-radius:5px;padding:8px 10px;margin-bottom:8px;page-break-inside:avoid;break-inside:avoid;";
-      bDiv.innerHTML = `<div style="font-weight:700;font-size:12px;color:#0b6b43;">${bi+1}º · ${escapeHtml(b.nombre||"")} <span style="font-weight:400;color:#888;">${escapeHtml(b.categoria)}</span>${b.duracion ? " · " + escapeHtml(b.duracion) + " min" : ""}</div>`;
-      if(b.descripcion) bDiv.innerHTML += `<div style="font-size:11px;margin-top:3px;">${escapeHtml(b.descripcion)}</div>`;
-      if(b.material) bDiv.innerHTML += `<div style="font-size:10px;color:#666;margin-top:2px;">Material: ${escapeHtml(b.material)}</div>`;
-      if(b.foto){ const img = document.createElement("img"); img.src = b.foto; img.style.cssText = "max-height:120px;max-width:160px;object-fit:cover;border-radius:4px;margin-top:6px;"; bDiv.appendChild(img); }
-      sDiv.appendChild(bDiv);
-    });
-    wrap.appendChild(sDiv);
-  });
-  return wrap;
-}
-
 function openMicrociclosPrintModal(){
   const overlay = document.createElement("div"); overlay.className = "modal-overlay";
   const box = document.createElement("div"); box.className = "modal-box"; box.style.maxWidth = "560px";
@@ -9198,7 +9171,7 @@ function openMicrociclosPrintModal(){
 
   box.innerHTML = `<h3>Imprimir microciclos en PDF</h3>`;
   const helpNote = document.createElement("div"); helpNote.className = "note";
-  helpNote.textContent = "Elige qué microciclos incluir. Cada uno empezará en una nueva página.";
+  helpNote.textContent = "Elige qué microciclos incluir. Cada sesión empezará en una página nueva.";
   box.appendChild(helpNote);
 
   const listWrap = document.createElement("div"); listWrap.style.margin = "12px 0";
@@ -9231,19 +9204,8 @@ function openMicrociclosPrintModal(){
   const printBtn = document.createElement("button"); printBtn.className = "btn-confirm"; printBtn.textContent = "🖨 Imprimir / Guardar PDF";
   printBtn.onclick = () => {
     const selIds = allCb.checked ? [] : mcCbs.filter(({cb}) => cb.checked).map(({id}) => id);
-    // Build HTML in parent window where DATA is available
-    const frag = buildMicrocicloHojaHTML(selIds);
-    const tmp = document.createElement("div"); tmp.appendChild(frag);
-    const htmlContent = tmp.innerHTML;
-    const printWin = window.open("","_blank","width=900,height=700");
-    printWin.document.write(`<!DOCTYPE html><html><head><style>
-      body{font-family:Arial,sans-serif;margin:20px;} img{max-width:100%;}
-      @media print{*{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}}
-    </style></head><body>`);
-    printWin.document.write(htmlContent);
-    printWin.document.write("</body></html>");
-    printWin.document.close();
-    setTimeout(() => { printWin.focus(); printWin.print(); }, 600);
+    if(!allCb.checked && !selIds.length){ alert("Elige al menos un microciclo."); return; }
+    imprimirMicrociclos(selIds);
     close();
   };
   actions.appendChild(closeBtn); actions.appendChild(printBtn);
@@ -9594,7 +9556,7 @@ function renderContentBiblioteca(){
     content.innerHTML = '<div class="empty-state">Selecciona una tarea de la izquierda, o crea una nueva. Estas tareas se pueden cargar luego en cualquier sesión desde el botón "📚 Cargar desde biblioteca".</div>';
     return;
   }
-  addPrintButton(content, "Imprimir tarea");
+  addPrintButton(content, "Imprimir tarea", () => imprimirTarea(t));
 
   const delBtn = document.createElement("button"); delBtn.className = "no-print";
   delBtn.style.cssText = "background:var(--red);color:#fff;padding:7px 12px;font-weight:700;margin-bottom:10px;border-radius:6px;";
@@ -10447,7 +10409,7 @@ document.getElementById("fileInput").addEventListener("change", (e) => {
       if(!parsed.teams && !parsed.plantilla) throw new Error("Formato no válido");
       if((DATA.plantilla.length || DATA.partidos.length) && !confirm("Recuperar esta copia sustituye todo lo que hay ahora. ¿Continuar?")){ if(sb) sb.textContent = ""; return; }
       DATA = normalizeLoadedData(parsed);
-      persist(); renderAll();
+      persist(); renderAll(); comprobarCopia(JSON.parse(reader.result));
       if(sb){ sb.textContent = "✅ Archivo cargado correctamente."; setTimeout(() => sb.textContent = "", 3000); }
     }catch(err){
       alert("No se ha podido leer el archivo: " + err.message);
@@ -11121,6 +11083,82 @@ function pulir(raiz){
 ["content","sidebar"].forEach(i => new MutationObserver(r => { new Set(r.map(x => x.target)).forEach(pulir); }).observe(document.getElementById(i), {childList:true,subtree:true,attributes:true,attributeFilter:["style"]}));
 new MutationObserver(r => r.forEach(x => x.addedNodes.forEach(n => n.classList?.contains("modal-overlay") && (pulir(n), new MutationObserver(q => q.forEach(y => pulir(y.target))).observe(n,{childList:true,subtree:true}))))).observe(document.body,{childList:true});
 { const ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function(t,...a){ return ft.call(this, String(t).replace(RE_EMO, m => /🟨|🟥|⚽/u.test(m) ? m : "").replace(/^ +/,""), ...a); }; }
+
+// ===================================================================
+// HOJAS DE ENTRENAMIENTO (A4)
+// ===================================================================
+function pizarraSVG(d){
+  const el = (d && d.elementos) || []; if(!el.length) return "";
+  const X = v => (v*7.6).toFixed(1), Y = v => (v*4.2).toFixed(1), E = escapeHtml, uidS = uid(), col = c => /^#[0-9a-f]{3,8}$/i.test(c||"") ? c : "#0f3d2c";
+  const f = el.map(e => { const x = +e.x||0, y = +e.y||0, g = s => `<g transform="translate(${X(x)} ${Y(y)})">${s}</g>`;
+    if(e.tipo === "flecha") return `<line x1="${X(x)}" y1="${Y(y)}" x2="${X(+e.x2||0)}" y2="${Y(+e.y2||0)}" stroke="#14211b" stroke-width="4" marker-end="url(#${uidS})"/>`;
+    if(e.tipo === "jugador") return g(`<circle r="23" fill="${col(e.color)}" stroke="#fff" stroke-width="2"/><text y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">${E(e.label||"")}</text>`);
+    if(e.tipo === "jugadorFoto"){ const p = DATA.plantilla.find(q => q.nombre === e.nombre), n = E((e.nombre||"").slice(0,16)); return g(`<circle r="23" fill="#0f3d2c" stroke="#fff" stroke-width="2"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${E(String(p && p.dorsal || ""))}</text><text y="42" text-anchor="middle" font-size="15" font-weight="600" fill="#14211b" stroke="#fff" stroke-width="4" paint-order="stroke">${n}</text>`); }
+    if(e.tipo === "cono") return g('<path d="M0-12 10 9H-10Z" fill="#e8730a"/>');
+    if(e.tipo === "balon") return g('<circle r="10" fill="#fff" stroke="#14211b" stroke-width="2.5"/><circle r="2.6" fill="#14211b"/>');
+    if(e.tipo === "pica") return g('<rect x="-3" y="-20" width="6" height="40" rx="2" fill="#d9a400" stroke="#14211b"/>');
+    if(e.tipo === "aro") return g('<circle r="13" fill="none" stroke="#1e6fb8" stroke-width="5"/>');
+    if(e.tipo === "valla") return g('<path d="M-17 9V-7H17V9M-17 0H17" fill="none" stroke="#b3261e" stroke-width="4"/>');
+    if(e.tipo === "minigol") return g('<path d="M-18 12V-12H18V12" fill="#ffffffaa" stroke="#14211b" stroke-width="4"/>');
+    return ""; }).join("");
+  return `<svg viewBox="0 0 760 420" role="img" aria-label="Pizarra"><defs><marker id="${uidS}" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#14211b"/></marker></defs><rect width="760" height="420" fill="#dcebe1"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="8" y="8" width="744" height="404"/><path d="M380 8V412M8 92H107V328H8M752 92H653V328H752"/><circle cx="380" cy="210" r="68"/></g>${f}</svg>`;
+}
+const txt = v => String(v ?? "").trim();
+const dorsalDe = n => { const p = DATA.plantilla.find(q => q.nombre === n); return p ? txt(p.dorsal) : ""; };
+const porDorsal = l => l.slice().sort((a,b) => (parseInt(dorsalDe(a))||999) - (parseInt(dorsalDe(b))||999) || a.localeCompare(b));
+function equiposHTML(eqs){ const l = (eqs||[]).filter(e => (e.jugadores||[]).length); if(!l.length) return "";
+  return `<div class="eqs ${l.length < 3 ? "dos" : ""}" style="grid-template-columns:repeat(${Math.min(l.length,4)},minmax(0,1fr))">${l.map(e => `<div class="eq"><b style="background:${/^#[0-9a-f]{3,8}$/i.test(e.color) ? e.color : "#0f3d2c"}"><span>${escapeHtml(e.nombre)}</span><span>${e.jugadores.length}</span></b><ol>${porDorsal(e.jugadores).map(n => `<li><i>${escapeHtml(dorsalDe(n))}</i>${escapeHtml(n)}</li>`).join("")}</ol></div>`).join("")}</div>`; }
+function tareaHTML(b, i, ini){
+  const E = escapeHtml, m = parseInt(b.duracion)||0, foto = /^data:image\//.test(b.foto||"") ? `<img src="${E(b.foto).replace(/"/g,"&quot;")}" alt="">` : "", dib = pizarraSVG(b.diagrama) + foto;
+  const filas = [["Cómo se hace",b.descripcion],["Objetivo",b.objetivo],["Correcciones y variantes",b.correcciones],["Material",b.material],["Dimensiones",b.dimensiones],["Formato",b.formato],["Contenidos",b.contenidos],["Principios",b.principios],["Subprincipios",b.subprincipios]].filter(x => txt(x[1]));
+  const dl = filas.length ? `<dl>${filas.map(x => `<dt>${x[0]}</dt><dd>${E(txt(x[1]))}</dd>`).join("")}</dl>` : "", eq = b.equiposBloque ? equiposHTML(b.equiposBloque.slice(0, b.nEquiposBloque || b.equiposBloque.length)) : "";
+  return `<section class="tar"><div class="cab">${i ? `<b class="n">${i}</b>` : ""}<div><h3>${E(txt(b.nombre) || "Tarea sin nombre")}</h3><small>${E(txt(b.categoria))}</small></div>${m ? `<span class="min">${m} min${ini === null ? "" : `<small>Del ${ini} al ${ini+m}</small>`}</span>` : ""}</div>${dib || dl ? `<div class="cue ${dib && dl ? "" : "solo"}">${dib ? `<div${dl ? "" : ' style="width:110mm"'}>${dib}</div>` : ""}${dl}</div>` : ""}${eq}</section>`;
+}
+const cabecera = (t, sub) => `<header>${/^data:image\//.test(DATA.clubCrest||"") ? `<img src="${DATA.clubCrest}" alt="">` : ""}<div><h1>${escapeHtml(t)}</h1>${sub ? `<p>${escapeHtml(sub)}</p>` : ""}</div><span class="club">${escapeHtml(DATA.clubName)}</span></header>`;
+const pie = t => `<footer><span>${escapeHtml(t)}</span><span>Minuto Uno</span></footer>`;
+function sesionHTML(s){
+  const E = escapeHtml, lbl = getSesionLabel(s), iso = fechaSortKey(s.fecha), f = /^\d{4}-\d\d-\d\d$/.test(iso) ? mayus(fLarga(iso)) + " de " + iso.slice(0,4) : txt(s.fecha);
+  const bl = s.bloques.filter(b => txt(b.nombre) || txt(b.descripcion) || txt(b.objetivo) || b.foto || (b.diagrama?.elementos||[]).length), suma = bl.reduce((a,b) => a + (parseInt(b.duracion)||0), 0);
+  const det = s.asistenciaDetalle || {}, est = n => (det[n]||{}).estado || "asistio", van = s.asistentes || [], disp = van.filter(n => !["tocado","recuperacion"].includes(est(n))), toc = van.filter(n => est(n) === "tocado"), rec = van.filter(n => est(n) === "recuperacion");
+  const mat = [...new Set(bl.flatMap(b => txt(b.material).split(/[,;\n]+/)).map(x => x.trim().replace(/\.$/,"")).filter(Boolean).map(x => mayus(x)))].filter((x,i,a) => !a.some(y => y !== x && y.toLowerCase().replace(/^\d+\s+/,"") === x.toLowerCase()));
+  const meta = [["Fecha",f],["Lugar",txt(s.lugar)],["Duración",txt(s.duracionTotal) ? txt(s.duracionTotal).replace(/^(\d+)$/,"$1 min") : suma ? suma + " min" : ""],["Jugadores",van.length ? van.length : ""]].filter(x => x[1]);
+  let ini = 0; const conMin = bl.length && bl.every(b => parseInt(b.duracion) > 0);
+  const tareas = bl.map((b,i) => { const h = tareaHTML(b, i+1, conMin ? ini : null); ini += parseInt(b.duracion)||0; return h; }).join("");
+  let t0 = 0; const plan = conMin && bl.length > 1 ? `<h2>Plan de la sesión</h2><div class="plan">${bl.map((b,i) => { const m = parseInt(b.duracion), h = `<div style="flex:${m} 1 0"><b>${t0}'</b><span>${i+1}. ${E(txt(b.nombre)||"Tarea")}</span></div>`; t0 += m; return h; }).join("")}</div>` : "";
+  const eq = equiposHTML((s.equiposEntren||[]).slice(0, s.nEquiposActivos || (s.equiposEntren||[]).length)), con = (n,l) => l.length ? `<p class="fila"><b>${n} (${l.length}):</b> ${porDorsal(l).map(x => E((dorsalDe(x) + " " + x).trim())).join(", ")}</p>` : "";
+  const GR = [["Porteros","Portero"],["Defensas","Defensa"],["Centrocampistas","Centrocampista"],["Delanteros","Delantero"]], gr = n => grupoPosicion((DATA.plantilla.find(p => p.nombre === n)||{}).posicion);
+  const jug = van.length ? `<div class="cierre"><h2>Jugadores</h2>${GR.map(g => con(g[0], disp.filter(n => gr(n) === g[1]))).join("")}${con("Sin posición", disp.filter(n => !GR.some(g => g[1] === gr(n))))}${con("Recuperación", rec)}${con("Tocados", toc)}</div>` : "";
+  return `<article class="ses">${cabecera("Sesión " + lbl.global, lbl.mcNombre ? `${lbl.mcNombre}, sesión ${lbl.sesNumEnMc}` : "Entrenamiento")}<div class="meta">${meta.map(x => `<div><span>${x[0]}</span><b>${E(String(x[1]))}</b></div>`).join("")}</div>${txt(s.objetivo) ? `<p class="obj"><b>Objetivo:</b> ${E(s.objetivo)}</p>` : ""}${plan}${mat.length ? `<p class="fila" style="margin-top:3mm"><b>Material:</b> ${E(mat.join(", "))}</p>` : ""}${eq ? `<h2>Equipos</h2>${eq}` : ""}<h2>Tareas</h2>${tareas || '<div class="rayas"><i></i><i></i><i></i><i></i><i></i><i></i></div>'}${jug}<div class="cierre"><h2>Notas</h2>${txt(s.notaEntreno) ? `<p style="white-space:pre-line;margin:0">${E(s.notaEntreno)}</p>` : '<div class="rayas"><i></i><i></i></div>'}</div>${pie(`${DATA.clubName} · Sesión ${lbl.global}${s.fecha ? " · " + s.fecha : ""}`)}</article>`;
+}
+function montarPapel(html){ let p = document.getElementById("papel"); if(!p){ p = document.createElement("div"); p.id = "papel"; document.body.appendChild(p); } p.innerHTML = html; document.body.classList.add("con-papel"); return p; }
+async function imprimirPapel(html, titulo){
+  const p = montarPapel(html), t = document.title; document.title = titulo; // el título es el nombre del PDF
+  await Promise.all([...p.querySelectorAll("img")].map(i => i.decode().catch(() => {}))); await document.fonts?.ready;
+  const fin = () => { document.body.classList.remove("con-papel"); document.title = t; removeEventListener("afterprint", fin); };
+  addEventListener("afterprint", fin); addEventListener("pointerdown", fin, {once:true}); window.print();
+}
+const nomArch = s => txt(s).replace(/[\\/:*?"<>|]+/g,"-");
+const imprimirSesion = s => imprimirPapel(sesionHTML(s), nomArch(`Sesión ${getSesionLabel(s).global} ${fechaSortKey(s.fecha)}`));
+const imprimirTarea = t => imprimirPapel(`<article class="ses">${cabecera("Tarea de entrenamiento","")}<div style="height:4mm"></div>${tareaHTML(t,0,null)}${pie(DATA.clubName)}</article>`, nomArch("Tarea " + txt(t.nombre)));
+function imprimirMicrociclos(ids){
+  const l = DATA.sesiones.filter(s => !ids.length || ids.includes(s.microcicloId)).sort((a,b) => fechaSortKey(a.fecha).localeCompare(fechaSortKey(b.fecha)));
+  if(!l.length){ alert("No hay sesiones para imprimir."); return; }
+  const mc = ids.length === 1 && DATA.microciclos.find(m => m.id === ids[0]);
+  imprimirPapel(l.map(sesionHTML).join(""), nomArch(mc ? mc.nombre || "Microciclo" : "Sesiones"));
+}
+// Imprimir desde el menú del navegador en una sesión también saca la hoja buena
+addEventListener("beforeprint", () => { if(DATA.currentModule !== "sesiones" || window._printMode || document.body.classList.contains("con-papel")) return; const s = DATA.sesiones.find(x => x.id === DATA.selectedSesionId); if(s){ montarPapel(sesionHTML(s)); addEventListener("afterprint", () => document.body.classList.remove("con-papel"), {once:true}); } });
+
+// Recuento tras recuperar una copia: compara el archivo con lo que ha quedado guardado en el dispositivo
+async function comprobarCopia(orig){
+  const n = (d,k) => k === "jornadas" ? (d.liga?.jornadas||[]).length : (d[k]||[]).length, f = d => (d.plantilla||[]).filter(p => p.foto).length;
+  const C = [["Jugadores","plantilla"],["Rivales","teams"],["Partidos","partidos"],["Goles","goles"],["Sesiones","sesiones"],["Microciclos","microciclos"],["Tareas de la biblioteca","biblioteca"],["Eventos del calendario","calendario"],["Jornadas de liga","jornadas"]];
+  let g = null; try{ const j = JSON.stringify(DATA); await idbSet(STORAGE_KEY, j); g = JSON.parse(await idbGet(STORAGE_KEY)); }catch(e){}
+  const filas = g ? [...C.map(c => [c[0], n(orig,c[1]), n(g,c[1])]), ["Fotos de jugadores", f(orig), f(g)]] : [], ok = g && filas.every(x => x[1] === x[2]);
+  const o = document.createElement("div"); o.className = "modal-overlay";
+  o.innerHTML = `<div class="modal-box" style="max-width:480px"><h3>${ok ? "Copia recuperada" : "Revisa la copia"}</h3><p>${ok ? "Todo lo que hay en el archivo está guardado en este dispositivo." : g ? "Algún dato no coincide. No borres la app anterior." : "Los datos se ven, pero este navegador no ha podido guardarlos. No borres la app anterior."}</p><table style="width:100%;border-collapse:collapse">${filas.length ? "<tr><th style='text-align:left;padding:6px'>Datos</th><th>Archivo</th><th>Aquí</th></tr>" : ""}${filas.map(x => `<tr${x[1] === x[2] ? "" : ' style="color:var(--red);font-weight:700"'}><td style="padding:6px;border-top:1px solid #e6ebe8">${x[0]}</td><td style="text-align:center;border-top:1px solid #e6ebe8">${x[1]}</td><td style="text-align:center;border-top:1px solid #e6ebe8">${x[2]}</td></tr>`).join("")}</table><div class="modal-actions"><button class="btn-confirm">Entendido</button></div></div>`;
+  document.body.appendChild(o); o.querySelector("button").onclick = () => o.remove();
+}
 
 // ===================================================================
 // MI CLUB: configuración inicial y ajustes
