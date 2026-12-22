@@ -700,6 +700,8 @@ body.con-papel #papel{display:block}
 .hojap .br{display:grid;grid-template-columns:42mm 1fr 10mm;gap:2mm;align-items:center;font-size:9.5pt;padding:.5mm 0}.hojap .br span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hojap .br i{height:3mm;background:#e8f1ec;border-radius:1.5mm;overflow:hidden}.hojap .br u{display:block;height:100%;background:#0b6b43}.hojap .br b{text-align:right}
 .hojap .ta .ec td{background:#fbf1f0}
 @media screen{.cpa{margin-top:16px}}
+@media screen{.tapa{position:fixed;inset:0;z-index:200000;background:#0b2a20;color:#fff;display:grid;place-items:center;padding:24px;text-align:center}.tapa div{max-width:480px}.tapa h2{font:700 32px/1.1 var(--hf);margin:0 0 12px;color:#fff}.tapa p{font-size:17px;line-height:1.5;margin:0 0 22px;color:#d5e3dc}.tapa button{min-height:50px;padding:0 24px;border:0;border-radius:10px;background:#ffe14a;color:#14211b;font-size:17px;font-weight:700}.tapada{overflow:hidden}
+.camb .gl select{min-height:40px;border:1px solid #c3cec8;border-radius:8px;background:#fff;font-size:14px;padding:0 8px;color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -1345,6 +1347,7 @@ function idbGet(key){
 }
 
 function persist(){
+  if(TURNO.fuera) return;
   avisaCopia();
   const json = JSON.stringify(DATA);
   const sizeKB = Math.round(json.length / 1024);
@@ -2678,7 +2681,7 @@ function renderSidebarPlantilla(){
         const pAcum = _acumSancLower[(p.nombre||"").trim().toLowerCase()] || {ta:0,tr:0,trPartidos:[]};
         const UMBRAL = DATA.config?.umbralSancion || 5;
         const taBadge = document.createElement("span");
-        if(pAcum.tr > 0){ taBadge.textContent = "🟥"; taBadge.title = "SANCIONADO — Roja directa"+(pAcum.trPartidos.length?" vs "+pAcum.trPartidos.join(", "):""); }
+        if(pAcum.tr > 0){ taBadge.textContent = "🟥"; taBadge.title = "Sancionado. " + txtExp(pAcum); }
         else if(taCiclo >= UMBRAL){ taBadge.textContent = "🔴"; taBadge.title = "SANCIONADO ("+taCiclo+" amarillas ciclo actual)"; }
         else if(taCiclo === UMBRAL-1){ taBadge.textContent = "🟡"; taBadge.title = "En riesgo: "+taCiclo+" amarillas (siguiente = suspensión)"; }
         else { taBadge.textContent = ""; }
@@ -3737,7 +3740,7 @@ function renderContentPlantilla(){
   if(trAcum > 0){
     const trBanner = document.createElement("div");
     trBanner.style.cssText = "background:#fef2f2;border:2px solid #991b1b;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:13px;font-weight:700;color:#991b1b;";
-    trBanner.innerHTML = `🟥 ROJA DIRECTA — SANCIONADO PRÓXIMO PARTIDO${trPartidosAcum.length?" (recibida vs "+trPartidosAcum.join(", ")+")":""}.<br><span style="font-size:11px;font-weight:400;">Cuando cumpla la sanción, ve a la sección Partidos → "Resumen de temporada" y pulsa "✓ Sanción cumplida".</span>`;
+    trBanner.innerHTML = `Sancionado. ${escapeHtml(txtExp(_acumPlayer))}.<br><span style="font-size:11px;font-weight:400;">Se quita solo al poner el resultado del partido que se pierde.</span>`;
     content.appendChild(trBanner);
   }
 
@@ -4112,7 +4115,7 @@ function cumplirRoja(jugador){
   // Marca la roja de este jugador como cumplida, SIN tocar el ciclo de amarillas.
   if(!DATA.rojasServidas) DATA.rojasServidas = [];
   const matchesConRoja = DATA.partidos
-    .filter(p => p.tipo !== "Amistoso" && (p.lineup||[]).some(l => l.nombre === jugador && parseInt(l.tr) > 0))
+    .filter(p => p.tipo !== "Amistoso" && (p.lineup||[]).some(l => l.nombre === jugador && (parseInt(l.tr) > 0 || l.da)))
     .map(p => p.id);
   DATA.rojasServidas = DATA.rojasServidas.filter(r => r.jugador !== jugador);
   DATA.rojasServidas.push({jugador, excluirIds: matchesConRoja, fecha: new Date().toISOString().slice(0,10)});
@@ -4122,46 +4125,6 @@ function cumplirRoja(jugador){
 // Alias para compatibilidad (antiguo botón "Sanción cumplida" era solo para ciclos de amarillas)
 function cumplirSancion(jugador){ cumplirCicloAmarillas(jugador); }
 
-function getTarjetasAcumuladas(){
-  // Excluir partidos de ciclos de AMARILLAS ya cumplidos
-  const excluirAmarillaMap = {};
-  (DATA.ciclosSanciones || []).forEach(r => {
-    // Un partido posterior al día en que se cumplió la sanción nunca pertenece a ese ciclo
-    if(r.excluirIds) excluirAmarillaMap[r.jugador] = new Set(r.excluirIds.filter(id => {
-      const p = DATA.partidos.find(x => x.id === id); const f = p && fechaSortGlobal(p.fecha);
-      return !(f && r.fecha && f > r.fecha);
-    }));
-  });
-
-  // Excluir partidos de ROJAS ya cumplidas
-  const excluirRojaMap = {};
-  (DATA.rojasServidas || []).forEach(r => {
-    if(r.excluirIds) excluirRojaMap[r.jugador] = new Set(r.excluirIds);
-  });
-
-  const reinicio = {};
-  DATA.plantilla.forEach(p => { if(p.taReinicioCiclo) reinicio[p.nombre] = fechaSortGlobal(p.taReinicioCiclo); });
-
-  const jugadores = {};
-  DATA.partidos.forEach(p => {
-    if(p.tipo === "Amistoso") return;
-    (p.lineup || []).forEach(l => {
-      if(!l.nombre) return;
-      if(!jugadores[l.nombre]) jugadores[l.nombre] = {ta:0, tr:0, trPartidos:[]};
-      // Amarillas: solo si no está en un ciclo ya cumplido
-      const fP = fechaSortGlobal(p.fecha);
-      if(!excluirAmarillaMap[l.nombre]?.has(p.id) && !(reinicio[l.nombre] && fP && fP <= reinicio[l.nombre])) {
-        if(!l.da) jugadores[l.nombre].ta += parseInt(l.ta) || 0;
-      }
-      // Rojas: solo si no está marcada como roja cumplida
-      if(!excluirRojaMap[l.nombre]?.has(p.id)) {
-        const tr = parseInt(l.tr) || 0;
-        if(tr > 0){ jugadores[l.nombre].trPartidos.push(p.rival || "partido"); jugadores[l.nombre].tr += tr; }
-      }
-    });
-  });
-  return jugadores;
-}
 
 function renderAvisosSanciones(container){
   const riesgo  = DATA.config?.umbralRiesgo  || 4;
@@ -4173,7 +4136,7 @@ function renderAvisosSanciones(container){
   const enRiesgo    = [];
 
   Object.entries(acum).forEach(([nombre, info]) => {
-    if(info.tr > 0)          sancionados.push({nombre, motivo:"🟥 Roja directa", detalle:"vs " + info.trPartidos.join(", "), ta: info.ta});
+    if(info.tr > 0)          sancionados.push({nombre, motivo:"🟥 " + info.exp[0].motivo, detalle:escapeHtml(txtExp(info)), ta: info.ta});
     else if(info.ta >= sancion) sancionados.push({nombre, motivo:`🟨×${info.ta}`, detalle:`${info.ta} amarillas acumuladas`, ta: info.ta});
     else if(info.ta >= riesgo)  enRiesgo.push({nombre, ta: info.ta});
   });
@@ -4232,13 +4195,13 @@ function renderAvisosSanciones(container){
   if(sancionados.length > 0){
     const sh = document.createElement("div");
     sh.style.cssText = "padding:7px 16px;background:#fef2f2;font-size:11px;font-weight:700;color:#b91c1c;border-bottom:1px solid #fecaca;letter-spacing:.5px;";
-    sh.textContent = "🔴 SANCIONADOS — pendientes de cumplir";
+    sh.textContent = "🔴 SANCIONADOS: se quitan solos al poner el resultado del partido que se pierden";
     panelBody.appendChild(sh);
     sancionados.forEach(s => {
       const esRoja = s.motivo.includes("🟥");
       panelBody.appendChild(fila(
         s.nombre, s.motivo, s.detalle, "#fef2f2",
-        esRoja ? "✓ Roja cumplida" : "✓ Ciclo cumplido",
+        esRoja ? "✓ Ya cumplida" : "✓ Ya cumplida",
         esRoja ? cumplirRoja : cumplirCicloAmarillas
       ));
     });
@@ -5505,7 +5468,7 @@ function renderContentConvocatoria(){
         const dotColorConv = esSancionadoConv?"#6b7280":dispConv==="disponible"?"#22c55e":dispConv==="tocado"?"#f59e0b":dispConv==="lesionado"?"#ef4444":"#6b7280";
         const dotTitleConv = esSancionadoConv?"Sancionado por tarjetas":dispConv;
         const dispDotConv = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${dotColorConv};margin-right:3px;vertical-align:middle;" title="${dotTitleConv}"></span>`;
-        const taBadgeConv = pAcumConv.tr > 0 ? ' <span title="Roja directa pendiente">🟥</span>' : taConv >= UMBRAL_CONV ? ' <span style="color:var(--red);font-weight:900;" title="'+taConv+' amarillas ciclo actual">🔴</span>' : taConv === UMBRAL_CONV-1 ? ' <span style="color:#f57f17;" title="'+taConv+' amarillas">🟡</span>' : "";
+        const taBadgeConv = pAcumConv.tr > 0 ? ' <span title="Expulsión pendiente de cumplir">🟥</span>' : taConv >= UMBRAL_CONV ? ' <span style="color:var(--red);font-weight:900;" title="'+taConv+' amarillas ciclo actual">🔴</span>' : taConv === UMBRAL_CONV-1 ? ' <span style="color:#f57f17;" title="'+taConv+' amarillas">🟡</span>' : "";
         span.innerHTML = `${dispDotConv}${p.dorsal ? "<strong>" + escapeHtml(p.dorsal) + "</strong> · " : ""}${escapeHtml(p.nombre)}${taBadgeConv}`;
         if(esSancionadoConv || dispConv !== "disponible") lbl.style.opacity = "0.7";
         if(enL && !alreadyIn){ const t = document.createElement("i"); t.className = "baja-t"; t.style.fontStyle = "normal"; t.textContent = enL.estado; span.appendChild(t); }
@@ -10229,7 +10192,7 @@ function bloqueCambios(m, abierto){
         <div class="bt iz">${otroOnce ? `<button data-o class="k">Coger los del Once</button>` : ""}${T.length ? `<button data-l class="k">Listo</button>` : ""}</div></div>`
       : `<div class="gl"><b>${T.length}</b><span><strong>Titulares</strong><small>${E(T.map(nom).join(", "))}</small></span><button data-c>Cambiar</button></div>`}
       ${cs.map(c => `<div class="gl"><b>${E(String(c.min))}'</b><span><strong>${c.entra ? "Entra " + E(c.entra) : "No entra nadie"}</strong><small>Sale ${E(c.sale||"nadie")}</small></span><button data-e="${at(c.id)}">Editar</button><button data-q="${at(c.id)}" class="q">Quitar</button></div>`).join("")}
-      ${exp.map(l => `<div class="gl"><b><input data-x="${at(l.nombre)}" inputmode="numeric" maxlength="5" placeholder="min" value="${at((ex(l.nombre)||{}).min)}" aria-label="Minuto de la expulsión de ${at(l.nombre)}"></b><span><strong>Expulsado ${E(l.nombre)}</strong><small>${aNum((ex(l.nombre)||{}).min) === null ? "Pon el minuto para ajustar lo que jugó" : "Tarjeta apuntada en la lista de convocados"}</small></span></div>`).join("")}
+      ${exp.map(l => `<div class="gl"><b><input data-x="${at(l.nombre)}" inputmode="numeric" maxlength="5" placeholder="min" value="${at((ex(l.nombre)||{}).min)}" aria-label="Minuto de la expulsión de ${at(l.nombre)}"></b><span><strong>Expulsado ${E(l.nombre)}</strong><small>${aNum((ex(l.nombre)||{}).min) === null ? "Pon el minuto para ajustar lo que jugó" : "Tarjeta apuntada en la lista de convocados"}</small></span>${(aNum(l.tr)||0) > 0 && m.tipo !== "Amistoso" ? `<select data-s="${at(l.nombre)}" aria-label="Partidos de sanción de ${at(l.nombre)}">${Array.from({length:12}, (_,i) => `<option value="${i+1}" ${(aNum((m.sancion||{})[l.nombre])||1) === i+1 ? "selected" : ""}>${i+1} ${i ? "partidos" : "partido"} de sanción</option>`).join("")}</select>` : ""}</div>`).join("")}
       ${T.length ? `<form class="cf" novalidate><label>Minuto<input name="min" inputmode="numeric" maxlength="5" autocomplete="off" value="${at(cambio && cambio.min)}"></label><label>Sale<select name="sale"></select></label><label>Entra<select name="entra"></select></label><button type="submit" class="k p">${cambio ? "Guardar cambio" : "Añadir cambio"}</button></form><p class="err" role="alert">${E(aviso)}</p>` : ""}
       <div class="cpie"><label>Duración del partido <input data-d inputmode="numeric" maxlength="3" value="${DUR(m)}"> min</label>${m.minAuto ? `<button data-m>Escribir los minutos a mano</button>` : T.length && hay ? `<button data-a>Calcular los minutos</button>` : ""}</div>
       ${m.minAuto && hay && T.length ? `<p>Minutos calculados para ${Object.keys(r.tramos).length} jugadores. Los ves en la lista de convocados.</p>` : m.minAuto && T.length ? `<p>Los minutos salen al poner el resultado o el primer cambio.</p>` : !m.minAuto && m.lineup.some(l => (aNum(l.minutos)||0) > 0) ? "<p>Los minutos de este partido están escritos a mano.</p>" : ""}
@@ -10242,6 +10205,7 @@ function bloqueCambios(m, abierto){
     w.querySelectorAll("[data-e]").forEach(b => b.onclick = () => { cambio = m.cambios.find(c => c.id === b.dataset.e); aviso = ""; pinta(); w.querySelector("[name=min]")?.focus(); });
     w.querySelectorAll("[data-q]").forEach(b => b.onclick = () => hecho(() => { m.cambios = m.cambios.filter(c => c.id !== b.dataset.q); }));
     w.querySelectorAll("[data-x]").forEach(i => i.onchange = () => hecho(() => { m.expulsiones = (m.expulsiones||[]).filter(x => x.nombre !== i.dataset.x); if(aNum(i.value) !== null) m.expulsiones.push({nombre:i.dataset.x, min:i.value.trim()}); }));
+    w.querySelectorAll("[data-s]").forEach(i => i.onchange = () => { if(!m.sancion) m.sancion = {}; m.sancion[i.dataset.s] = +i.value; scheduleSave(); renderContentPartidos(); });
     w.querySelector("[data-d]").onchange = e => { const n = aNum(e.target.value); if(n === null || n < 10 || n > 150){ e.target.value = DUR(m); return; } m.duracion = n; if(m.minAuto) calculaMinutos(m); scheduleSave(); pintaFijos(); pinta(); };
     const f = w.querySelector("form"); if(!f) return;
     const op = (v,t,s) => `<option value="${at(v)}" ${v === s ? "selected" : ""}>${E(t)}</option>`;
@@ -10559,12 +10523,6 @@ function barraInforme(t, k){
 // ===================================================================
 // BAJAS, PORTEROS Y ONCE: lo que la app debe saber sin que se lo digan
 // ===================================================================
-// El primer partido oficial por jugar es donde se cumple una sanción por tarjetas
-function esProximo(m){ const f = fISO(m.fecha), h = hoyISO(); return m.tipo !== "Amistoso" && !DATA.partidos.some(x => x !== m && x.id !== m.id && x.tipo !== "Amistoso" && !jugado(x) && fISO(x.fecha) >= h && (!f ? false : fISO(x.fecha) < f)); }
-function bajaDe(m, p, ac){
-  if(p.disponibilidad === "lesionado") return "Lesionado"; if(p.disponibilidad === "sancionado") return "Sancionado";
-  const t = (ac || getTarjetasAcumuladas())[p.nombre]; return ((t && t.tr > 0) || getTaEnCiclo(p) >= (DATA.config?.umbralSancion || 5)) && esProximo(m) ? "Sancionado" : "";
-}
 function entradaDe(m, p, ac){ const l = blankLineupEntry(p.nombre); l.estado = bajaDe(m, p, ac); return l; }
 const listaInicial = m => { const ac = getTarjetasAcumuladas(); return DATA.plantilla.slice().sort((a,b) => (parseInt(a.dorsal)||999) - (parseInt(b.dorsal)||999)).map(p => entradaDe(m, p, ac)); };
 const firmaLista = l => l.map(x => [x.nombre, x.estado||""]);
@@ -10692,6 +10650,76 @@ function panelCopia(){
 }
 
 // ===================================================================
+// SANCIONES: se calculan partido a partido, así que se cumplen solas
+// ===================================================================
+const umbralTA = () => DATA.config?.umbralSancion || 5;
+const jugoEn = l => !!l && (l.estado === "Titular" || l.estado === "Suplente (entró)" || (aNum(l.minutos)||0) > 0);
+// En orden de juego: por fecha; si falta alguna fecha, por jornada; si no, como están
+function oficialesEnOrden(){
+  const l = DATA.partidos.filter(p => p.tipo !== "Amistoso"), f = l.map(p => fISO(p.fecha)), j = l.map(p => aNum(p.jornada)), i = l.map((_,k) => k);
+  if(f.every(Boolean)) i.sort((a,b) => f[a].localeCompare(f[b]) || (j[a]||0) - (j[b]||0)); else if(j.every(x => x !== null)) i.sort((a,b) => j[a] - j[b]);
+  return i.map(k => l[k]);
+}
+function getTarjetasAcumuladas(){
+  // Marcas puestas a mano: lo que ya se dio por cumplido
+  const am = {}, ro = {}, re = {}, por = {}, U = umbralTA(), O = oficialesEnOrden();
+  (DATA.ciclosSanciones||[]).forEach(r => { if(r.excluirIds) am[r.jugador] = new Set(r.excluirIds.filter(id => { const p = DATA.partidos.find(x => x.id === id), f = p && fISO(p.fecha); return !(f && r.fecha && f > r.fecha); })); });
+  (DATA.rojasServidas||[]).forEach(r => { if(r.excluirIds) ro[r.jugador] = new Set(r.excluirIds); });
+  DATA.plantilla.forEach(p => { if(p.taReinicioCiclo) re[p.nombre] = fISO(p.taReinicioCiclo); });
+  O.forEach(p => {
+    const en = {}; (p.lineup||[]).forEach(l => { if(l.nombre) en[l.nombre] = l; }); const f = fISO(p.fecha), cerrado = jugado(p);
+    // 1. Quien tenía sanción y no estuvo en este partido, la cumple aquí
+    if(cerrado) Object.entries(por).forEach(([n,s]) => {
+      const l = en[n]; if(jugoEn(l)){ s.exp = []; return; } if(l && VAN.includes(l.estado||"")) return;
+      if(s.exp.length){ if(--s.exp[0].quedan <= 0) s.exp.shift(); } else if(s.ta >= U) s.ta = 0;
+    });
+    // 2. Tarjetas de este partido
+    Object.values(en).forEach(l => {
+      const s = por[l.nombre] || (por[l.nombre] = {ta:0, exp:[]}), t = aNum(l.ta)||0, r = aNum(l.tr)||0;
+      if(!l.da && !(am[l.nombre] && am[l.nombre].has(p.id)) && !(re[l.nombre] && f && f <= re[l.nombre])) s.ta += t;
+      if((r > 0 || l.da) && !(ro[l.nombre] && ro[l.nombre].has(p.id))) s.exp.push({motivo:r > 0 ? "Roja directa" : "Doble amarilla", rival:p.rival || "partido", quedan:r > 0 ? Math.max(1, aNum((p.sancion||{})[l.nombre]) || 1) : 1});
+    });
+  });
+  const out = {}; Object.entries(por).forEach(([n,s]) => { out[n] = {ta:s.ta, tr:s.exp.reduce((a,x) => a + x.quedan, 0), trPartidos:s.exp.map(x => x.rival), exp:s.exp}; }); return out;
+}
+// Qué puesto ocupa entre los partidos oficiales que quedan (0 es el próximo)
+function turnoOficial(m){ if(m.tipo === "Amistoso") return -1; const f = fISO(m.fecha), h = hoyISO(); return DATA.partidos.filter(x => x.id !== m.id && x.tipo !== "Amistoso" && !jugado(x) && f && fISO(x.fecha) >= h && fISO(x.fecha) < f).length; }
+function bajaDe(m, p, ac){
+  if(p.disponibilidad === "lesionado") return "Lesionado"; if(p.disponibilidad === "sancionado") return "Sancionado";
+  const t = (ac || getTarjetasAcumuladas())[p.nombre], n = t ? t.tr + (t.ta >= umbralTA() ? 1 : 0) : 0, k = n ? turnoOficial(m) : -1; return k >= 0 && k < n ? "Sancionado" : "";
+}
+const txtExp = i => (i.exp||[]).map(x => `${x.motivo} contra ${x.rival}${x.quedan > 1 ? `, le quedan ${x.quedan} partidos` : ""}`).join(". ");
+
+// ===================================================================
+// UNA SOLA PESTAÑA: si la app está abierta en dos, solo una puede escribir
+// ===================================================================
+const TURNO = {fuera:false, espera:null, canal:null, suelta:null};
+const hayTurnos = () => { try{ return !!(navigator.locks && navigator.locks.request && window.BroadcastChannel); }catch(e){ return false; } };
+function tapaPestana(){
+  TURNO.fuera = true; clearTimeout(saveTimer); clearTimeout(COPIA.t); document.querySelector(".tapa")?.remove(); const d = document.createElement("div"); d.className = "tapa no-print"; d.setAttribute("role","alertdialog"); d.setAttribute("aria-modal","true");
+  d.innerHTML = '<div><h2>Minuto Uno está abierto en otra pestaña</h2><p>Para no perder datos, solo se puede usar en una. Todo lo que has escrito está guardado.</p><button>Usar en esta pestaña</button></div>';
+  document.body.appendChild(d); document.body.classList.add("tapada"); const b = d.querySelector("button"); b.onclick = () => { b.disabled = true; b.textContent = "Abriendo"; tomaElTurno(); }; b.focus();
+  // Si la otra se cierra, esta se abre sola
+  TURNO.espera = new AbortController(); navigator.locks.request("minuto-uno", {signal:TURNO.espera.signal}, () => { abrePestana(); return guardaTurno(); }).catch(() => {});
+}
+const guardaTurno = () => new Promise(r => { TURNO.suelta = r; });
+async function abrePestana(){ await initData(); TURNO.fuera = false; document.querySelector(".tapa")?.remove(); document.body.classList.remove("tapada"); document.querySelectorAll(".modal-overlay").forEach(o => o.remove()); quitaAviso(); renderAll(); iniciaCopia(); }
+async function tomaElTurno(){
+  await new Promise(r => { const t = setTimeout(r, 1500); TURNO.canal.onmessage = e => { if(e.data === "listo"){ clearTimeout(t); r(); } }; TURNO.canal.postMessage("dame"); }); oyeCanal();
+  TURNO.espera?.abort(); navigator.locks.request("minuto-uno", {steal:true}, () => { abrePestana(); return guardaTurno(); }).catch(() => { if(!TURNO.fuera) tapaPestana(); });
+}
+// La que tenía el turno guarda lo último antes de cederlo
+function oyeCanal(){ TURNO.canal.onmessage = async e => { if(e.data !== "dame" || TURNO.fuera) return; document.activeElement?.blur?.(); clearTimeout(saveTimer); try{ await idbSet(STORAGE_KEY, JSON.stringify(DATA)); }catch(x){} tapaPestana(); TURNO.canal.postMessage("listo"); }; }
+// true si esta pestaña puede usarse
+function pideTurno(){
+  if(!hayTurnos()) return Promise.resolve(true);
+  return new Promise(ok => { try{
+    TURNO.canal = new BroadcastChannel("minuto-uno"); oyeCanal(); const c = new AbortController(), t = setTimeout(() => c.abort(), 900); let mio = false;
+    navigator.locks.request("minuto-uno", {signal:c.signal}, () => { mio = true; clearTimeout(t); ok(true); return guardaTurno(); }).catch(e => { if(mio){ if(!TURNO.fuera) tapaPestana(); } else ok(!(e && e.name === "AbortError")); });
+  }catch(e){ ok(true); } });
+}
+
+// ===================================================================
 // MI CLUB: configuración inicial y ajustes
 // ===================================================================
 function openClubModal(){
@@ -10732,7 +10760,8 @@ document.getElementById("btnClub").onclick = openClubModal;
 // ===================================================================
 // Inicio (async: carga desde IndexedDB primero)
 // ===================================================================
-initData().then(() => {
+pideTurno().then(ok => { if(!ok){ DATA.currentModule = "inicio"; tapaPestana(); return; } return initData(); }).then(() => {
+  if(TURNO.fuera) return;
   DATA.currentModule = "inicio"; renderAll(); iniciaCopia(); try{ if(window.chrome && navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   if(!DATA.selectedId && DATA.teams.length){ DATA.selectedId = DATA.teams[0].id; }
   navigator.storage?.persist?.().catch(() => {});
