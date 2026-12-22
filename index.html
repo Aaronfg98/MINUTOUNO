@@ -691,6 +691,9 @@ body.con-papel #papel{display:block}
 .hojap .caj{display:flex;gap:2.5mm;margin-bottom:2.5mm}.hojap .caj div{flex:1;border:.3mm solid #b9c6bf;border-radius:1.5mm;padding:2mm 3mm}.hojap .caj b{display:block;font:700 19pt/1.05 "Barlow Condensed","Arial Narrow",Arial,sans-serif}.hojap .caj span{font-size:9pt;color:#53645b}
 .hojap .jug header img{width:22mm;height:22mm;border-radius:50%;object-fit:cover;object-position:center top}
 .hojap .pa.lg{break-inside:auto;page-break-inside:auto}.hojap .nueva{break-before:page;page-break-before:always}.hojap .jug .ta td{padding:.65mm 1.5mm}.hojap .jug .rayas i{height:7mm}.hojap .jug .ta{font-size:9.5pt}.hojap .jug .fila{margin-top:1mm}
+.hojap .tar.lg{break-inside:auto;page-break-inside:auto}.hojap .tar.lg>.cab{break-after:avoid;page-break-after:avoid}.hojap .tar.lg .cue{display:block}.hojap .tar.lg .cue>div{float:left;width:80mm;margin:0 4mm 2mm 0}.hojap .tar.lg .cue::after{content:"";display:block;clear:both}.hojap .tar.lg dl{font-size:9.5pt;line-height:1.35}
+.hojap .tdos{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}.hojap .tsolo{margin:0;padding-bottom:2mm}.hojap .tsolo h3{font-size:12.5pt!important}.hojap .tsolo>svg,.hojap .tsolo>img{display:block;width:calc(100% - 4mm);margin:2mm 2mm 0;max-height:50mm;object-fit:contain}.hojap .tsolo .rayas{padding:0 3mm}
+.hojap .jug .ta td:nth-child(2){max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hojap .pa li{padding:.2mm 0}
 @media screen{.aviso-ln{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#fff6d6;border:1px solid #ecd27a;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:15px;color:#3d3000}.aviso-ln span{flex:1 1 260px}.aviso-ln button{min-height:42px;padding:0 14px;border:1px solid #c9b25c;border-radius:8px;background:#fff;color:#14211b;font-size:15px;font-weight:600}.baja-t{font-size:12px;font-weight:600;color:var(--red);margin-left:4px}}
 @page apais{size:A4 landscape;margin:10mm 11mm}
 .hojap .apais{page:apais}
@@ -1540,6 +1543,7 @@ function compressImage(dataUrl, maxW, maxH, quality, callback){
     const canvas = document.createElement("canvas");
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
     callback(canvas.toDataURL("image/jpeg", quality));
   };
@@ -5043,6 +5047,7 @@ function renderContentPartidos(){
   };
   content.appendChild(delBtn);
 
+  { const o = repetidoDe(m); if(o){ const w = document.createElement("div"); w.className = "aviso-ln no-print"; w.innerHTML = "<span>Este partido está vacío y repetido: ya hay otro igual con sus datos.</span><button data-i>Ir al bueno</button><button data-q>Eliminar este</button>"; w.querySelector("[data-i]").onclick = () => { DATA.selectedPartidoId = o.id; renderAll(); }; w.querySelector("[data-q]").onclick = () => { borraDelCalendario(m); DATA.partidos = DATA.partidos.filter(x => x !== m); DATA.selectedPartidoId = o.id; scheduleSave(); renderAll(); }; content.appendChild(w); } }
   content.appendChild(bloqueResultado(m));
   { const a = avisoOnce(m, renderContentPartidos); if(a) content.appendChild(a); }
   content.appendChild(bloqueCambios(m));
@@ -9686,7 +9691,7 @@ function renderContentInicio(){
 function acc(d){
   const crear = (l,x,sel,mod) => { DATA[l].unshift(x); DATA[sel] = x.id; irA(mod); };
   if(d.p) DATA.selectedPartidoId = d.p;
-  const C = {carpeta:eligeCarpeta, seguirCopia:sigueCopia, pararCopia:paraCopia, enviarCopia:enviaCopia}[d.do]; if(C) return C();
+  const C = {carpeta:eligeCarpeta, seguirCopia:sigueCopia, pararCopia:paraCopia, enviarCopia:enviaCopia, escudos:arreglaEscudos}[d.do]; if(C) return C();
   if(d.do === "ir") irA(d.a);
   else if(d.do === "copia"){ document.getElementById("btnSave").click(); setTimeout(renderAll,300); }
   else if(d.do === "cargar") document.getElementById("btnLoad").click();
@@ -9713,7 +9718,7 @@ function renderContentClub(){
   const c = document.getElementById("content"); c.className = "content"; const u = DATA.config?.ultimaCopia;
   c.innerHTML = `<div class="cols" style="margin:0"><section class="pan"><h3>${escapeHtml(DATA.clubName)}</h3><div class="ln"><b>Rivales</b><span>${DATA.teams.length}</span></div><div class="ln"><b>Jugadores</b><span>${DATA.plantilla.length}</span></div><div class="ln"><b>Amarillas para sanción</b><span>${DATA.config?.umbralSancion||5}</span></div><div class="bt"><button class="k p" data-do="club">Cambiar datos</button><button class="k" data-do="pegar">Añadir jugadores</button></div></section>
   <section class="pan"><h3>Copias de seguridad</h3><p style="margin:0">${COPIA.estado === "ok" ? "La copia se guarda sola en tu carpeta. Para pasar los datos a otro dispositivo, recupera allí el archivo." : "Los datos se guardan solo en este navegador. Descarga una copia cada semana y úsala para pasarlos a otro dispositivo."}</p><div class="ln" style="margin-top:8px"><b>Última copia</b><span>${u ? new Date(u).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}) : "Ninguna"}</span></div><div class="bt"><button class="k p" data-do="copia">Guardar copia</button><button class="k" data-do="cargar">Recuperar copia</button></div><div class="cpa">${panelCopia()}</div></section>
-  <section class="pan"><h3>Mantenimiento</h3><p style="margin:0">Úsalo si la copia pesa mucho o si aparece algún jugador que ya borraste.</p><div class="bt"><button class="k" data-do="comprimir">Reducir fotos</button><button class="k" data-do="limpiar">Limpiar jugadores borrados</button></div></section></div>`;
+  <section class="pan"><h3>Mantenimiento</h3><p style="margin:0">Úsalo si la copia pesa mucho o si aparece algún jugador que ya borraste.</p><div class="bt"><button class="k" data-do="escudos">Quitar el fondo negro a los escudos</button><button class="k" data-do="comprimir">Reducir fotos</button><button class="k" data-do="limpiar">Limpiar jugadores borrados</button></div></section></div>`;
   c.querySelectorAll("[data-do]").forEach(b => b.onclick = () => acc(b.dataset));
 }
 // Acabado: quita emojis decorativos y deja tres tipos de botón
@@ -9765,27 +9770,31 @@ const dorsalDe = n => { const p = DATA.plantilla.find(q => q.nombre === n); retu
 const porDorsal = l => l.slice().sort((a,b) => (parseInt(dorsalDe(a))||999) - (parseInt(dorsalDe(b))||999) || a.localeCompare(b));
 function equiposHTML(eqs){ const l = (eqs||[]).filter(e => (e.jugadores||[]).length); if(!l.length) return "";
   return `<div class="eqs ${l.length < 3 ? "dos" : ""}" style="grid-template-columns:repeat(${Math.min(l.length,4)},minmax(0,1fr))">${l.map(e => `<div class="eq"><b style="background:${/^#[0-9a-f]{3,8}$/i.test(e.color) ? e.color : "#0f3d2c"}"><span>${escapeHtml(e.nombre)}</span><span>${e.jugadores.length}</span></b><ol>${porDorsal(e.jugadores).map(n => `<li><i>${escapeHtml(dorsalDe(n))}</i>${escapeHtml(n)}</li>`).join("")}</ol></div>`).join("")}</div>`; }
-function tareaHTML(b, i, ini){
+// Al importar de PowerPoint, el objetivo y el material suelen venir repetidos dentro de la descripción
+const soloLetras = t => txt(t).normalize("NFD").replace(/[^a-zA-Z0-9]+/g,"").toLowerCase(), sinRotulo = t => txt(t).replace(/^(PRINCIPAL|NECESARIO)(?=[\s:])[\s:]*/i,"").replace(/^(PRINCIPAL|S)?\s*\(propuesto\)$/i,"");
+function tareaHTML(b, i, ini, solo){
   const E = escapeHtml, m = parseInt(b.duracion)||0, foto = /^data:image\//.test(b.foto||"") ? `<img src="${E(b.foto).replace(/"/g,"&quot;")}" alt="">` : "", dib = pizarraSVG(b.diagrama) + foto;
-  const filas = [["Cómo se hace",b.descripcion],["Objetivo",b.objetivo],["Correcciones y variantes",b.correcciones],["Material",b.material],["Dimensiones",b.dimensiones],["Formato",b.formato],["Contenidos",b.contenidos],["Principios",b.principios],["Subprincipios",b.subprincipios]].filter(x => txt(x[1]));
+  const filas = [["Cómo se hace",b.descripcion],["Objetivo",b.objetivo],["Correcciones y variantes",b.correcciones],["Material",b.material],["Dimensiones",b.dimensiones],["Formato",b.formato],["Contenidos",b.contenidos],["Principios",b.principios],["Subprincipios",b.subprincipios]].map((x,k) => k ? [x[0], sinRotulo(x[1])] : x).filter((x,k,l) => txt(x[1]) && !(k && soloLetras(l[0][1]).includes(soloLetras(x[1])))), largo = filas.reduce((n,x) => n + txt(x[1]).length, 0) > 650;
+  if(solo) return `<section class="tar tsolo"><div class="cab">${i ? `<b class="n">${i}</b>` : ""}<div><h3>${E(txt(b.nombre) || "Tarea sin nombre")}</h3></div>${m ? `<span class="min">${m} min</span>` : txt(b.duracion) ? `<span class="min">${E(txt(b.duracion).slice(0,14))}</span>` : ""}</div>${dib || '<div class="rayas"><i></i><i></i><i></i></div>'}</section>`;
   const dl = filas.length ? `<dl>${filas.map(x => `<dt>${x[0]}</dt><dd>${E(txt(x[1]))}</dd>`).join("")}</dl>` : "", eq = b.equiposBloque ? equiposHTML(b.equiposBloque.slice(0, b.nEquiposBloque || b.equiposBloque.length)) : "";
-  return `<section class="tar"><div class="cab">${i ? `<b class="n">${i}</b>` : ""}<div><h3>${E(txt(b.nombre) || "Tarea sin nombre")}</h3><small>${E(txt(b.categoria))}</small></div>${m ? `<span class="min">${m} min${ini === null ? "" : `<small>Del ${ini} al ${ini+m}</small>`}</span>` : ""}</div>${dib || dl ? `<div class="cue ${dib && dl ? "" : "solo"}">${dib ? `<div${dl ? "" : ' style="width:110mm"'}>${dib}</div>` : ""}${dl}</div>` : ""}${eq}</section>`;
+  return `<section class="tar ${largo ? "lg" : ""}"><div class="cab">${i ? `<b class="n">${i}</b>` : ""}<div><h3>${E(txt(b.nombre) || "Tarea sin nombre")}</h3><small>${E(txt(b.categoria))}</small></div>${m ? `<span class="min">${m} min${ini === null ? "" : `<small>Del ${ini} al ${ini+m}</small>`}</span>` : ""}</div>${dib || dl ? `<div class="cue ${dib && dl ? "" : "solo"}">${dib ? `<div${dl ? "" : ' style="width:110mm"'}>${dib}</div>` : ""}${dl}</div>` : ""}${eq}</section>`;
 }
 const cabecera = (t, sub) => `<header>${/^data:image\//.test(DATA.clubCrest||"") ? `<img src="${DATA.clubCrest}" alt="">` : ""}<div><h1>${escapeHtml(t)}</h1>${sub ? `<p>${escapeHtml(sub)}</p>` : ""}</div><span class="club">${escapeHtml(DATA.clubName)}</span></header>`;
 const pie = t => `<footer><span>${escapeHtml(t)}</span><span>Minuto Uno</span></footer>`;
-function sesionHTML(s){
+function sesionHTML(s, o){
+  o = o || opHoja("sesion");
   const E = escapeHtml, lbl = getSesionLabel(s), iso = fechaSortKey(s.fecha), f = /^\d{4}-\d\d-\d\d$/.test(iso) ? mayus(fLarga(iso)) + " de " + iso.slice(0,4) : txt(s.fecha);
   const bl = s.bloques.filter(b => txt(b.nombre) || txt(b.descripcion) || txt(b.objetivo) || b.foto || (b.diagrama?.elementos||[]).length), suma = bl.reduce((a,b) => a + (parseInt(b.duracion)||0), 0);
   const det = s.asistenciaDetalle || {}, est = n => (det[n]||{}).estado || "asistio", van = s.asistentes || [], disp = van.filter(n => !["tocado","recuperacion"].includes(est(n))), toc = van.filter(n => est(n) === "tocado"), rec = van.filter(n => est(n) === "recuperacion");
-  const mat = [...new Set(bl.flatMap(b => txt(b.material).split(/[,;\n]+/)).map(x => x.trim().replace(/\.$/,"")).filter(Boolean).map(x => mayus(x)))].filter((x,i,a) => !a.some(y => y !== x && y.toLowerCase().replace(/^\d+\s+/,"") === x.toLowerCase()));
+  const mat = [...new Set(bl.flatMap(b => txt(b.material).split(/[,;\n]+/)).map(x => sinRotulo(x).replace(/\.$/,"")).filter(Boolean).map(x => mayus(x)))].filter((x,i,a) => !a.some(y => y !== x && y.toLowerCase().replace(/^\d+\s+/,"") === x.toLowerCase()));
   const meta = [["Fecha",f],["Lugar",txt(s.lugar)],["Duración",txt(s.duracionTotal) ? txt(s.duracionTotal).replace(/^(\d+)$/,"$1 min") : suma ? suma + " min" : ""],["Jugadores",van.length ? van.length : ""]].filter(x => x[1]);
   let ini = 0; const conMin = bl.length && bl.every(b => parseInt(b.duracion) > 0);
-  const tareas = bl.map((b,i) => { const h = tareaHTML(b, i+1, conMin ? ini : null); ini += parseInt(b.duracion)||0; return h; }).join("");
+  const tareas = bl.map((b,i) => { const h = tareaHTML(b, i+1, conMin ? ini : null, !o.texto); ini += parseInt(b.duracion)||0; return h; }).join("");
   let t0 = 0; const plan = conMin && bl.length > 1 ? `<h2>Plan de la sesión</h2><div class="plan">${bl.map((b,i) => { const m = parseInt(b.duracion), h = `<div style="flex:${m} 1 0"><b>${t0}'</b><span>${i+1}. ${E(txt(b.nombre)||"Tarea")}</span></div>`; t0 += m; return h; }).join("")}</div>` : "";
   const eq = equiposHTML((s.equiposEntren||[]).slice(0, s.nEquiposActivos || (s.equiposEntren||[]).length)), con = (n,l) => l.length ? `<p class="fila"><b>${n} (${l.length}):</b> ${porDorsal(l).map(x => E((dorsalDe(x) + " " + x).trim())).join(", ")}</p>` : "";
   const GR = [["Porteros","Portero"],["Defensas","Defensa"],["Centrocampistas","Centrocampista"],["Delanteros","Delantero"]], gr = n => grupoPosicion((DATA.plantilla.find(p => p.nombre === n)||{}).posicion);
   const jug = van.length ? `<div class="cierre"><h2>Jugadores</h2>${GR.map(g => con(g[0], disp.filter(n => gr(n) === g[1]))).join("")}${con("Sin posición", disp.filter(n => !GR.some(g => g[1] === gr(n))))}${con("Recuperación", rec)}${con("Tocados", toc)}</div>` : "";
-  return `<article class="ses">${cabecera("Sesión " + lbl.global, lbl.mcNombre ? `${lbl.mcNombre}, sesión ${lbl.sesNumEnMc}` : "Entrenamiento")}<div class="meta">${meta.map(x => `<div><span>${x[0]}</span><b>${E(String(x[1]))}</b></div>`).join("")}</div>${txt(s.objetivo) ? `<p class="obj"><b>Objetivo:</b> ${E(s.objetivo)}</p>` : ""}${plan}${mat.length ? `<p class="fila" style="margin-top:3mm"><b>Material:</b> ${E(mat.join(", "))}</p>` : ""}${eq ? `<h2>Equipos</h2>${eq}` : ""}<h2>Tareas</h2>${tareas || '<div class="rayas"><i></i><i></i><i></i><i></i><i></i><i></i></div>'}${jug}<div class="cierre"><h2>Notas</h2>${txt(s.notaEntreno) ? `<p style="white-space:pre-line;margin:0">${E(s.notaEntreno)}</p>` : '<div class="rayas"><i></i><i></i></div>'}</div>${pie(`${DATA.clubName} · Sesión ${lbl.global}${s.fecha ? " · " + s.fecha : ""}`)}</article>`;
+  return `<article class="ses">${cabecera("Sesión " + lbl.global, lbl.mcNombre ? `${lbl.mcNombre}, sesión ${lbl.sesNumEnMc}` : "Entrenamiento")}<div class="meta">${meta.map(x => `<div><span>${x[0]}</span><b>${E(String(x[1]))}</b></div>`).join("")}</div>${txt(s.objetivo) ? `<p class="obj"><b>Objetivo:</b> ${E(s.objetivo)}</p>` : ""}${plan}${mat.length ? `<p class="fila" style="margin-top:3mm"><b>Material:</b> ${E(mat.join(", "))}</p>` : ""}${eq && o.eq ? `<h2>Equipos</h2>${eq}` : ""}<h2>Tareas</h2>${tareas && !o.texto ? `<div class="tdos">${tareas}</div>` : tareas || '<div class="rayas"><i></i><i></i><i></i><i></i><i></i><i></i></div>'}${o.jug ? jug : ""}${o.texto || txt(s.notaEntreno) ? `<div class="cierre"><h2>Notas</h2>${txt(s.notaEntreno) ? `<p style="white-space:pre-line;margin:0">${E(s.notaEntreno)}</p>` : '<div class="rayas"><i></i><i></i></div>'}</div>` : ""}${pie(`${DATA.clubName} · Sesión ${lbl.global}${s.fecha ? " · " + s.fecha : ""}`)}</article>`;
 }
 function montarPapel(html){ let p = document.getElementById("papel"); if(!p){ p = document.createElement("div"); p.id = "papel"; p.className = "hojap"; document.body.appendChild(p); } p.innerHTML = html; document.body.classList.add("con-papel"); return p; }
 async function imprimirPapel(html, titulo){
@@ -9795,13 +9804,13 @@ async function imprimirPapel(html, titulo){
   addEventListener("afterprint", fin); addEventListener("pointerdown", fin, {once:true}); window.print();
 }
 const nomArch = s => txt(s).replace(/[\\/:*?"<>|]+/g,"-");
-const imprimirSesion = s => imprimirPapel(sesionHTML(s), nomArch(`Sesión ${getSesionLabel(s).global} ${fechaSortKey(s.fecha)}`));
+const imprimirSesion = s => sacarHoja(s, "sesion");
 const imprimirTarea = t => imprimirPapel(`<article class="ses">${cabecera("Tarea de entrenamiento","")}<div style="height:4mm"></div>${tareaHTML(t,0,null)}${pie(DATA.clubName)}</article>`, nomArch("Tarea " + txt(t.nombre)));
 function imprimirMicrociclos(ids){
   const l = DATA.sesiones.filter(s => !ids.length || ids.includes(s.microcicloId)).sort((a,b) => fechaSortKey(a.fecha).localeCompare(fechaSortKey(b.fecha)));
   if(!l.length){ alert("No hay sesiones para imprimir."); return; }
   const mc = ids.length === 1 && DATA.microciclos.find(m => m.id === ids[0]);
-  imprimirPapel(l.map(sesionHTML).join(""), nomArch(mc ? mc.nombre || "Microciclo" : "Sesiones"));
+  imprimirPapel(l.map(s => sesionHTML(s)).join(""), nomArch(mc ? mc.nombre || "Microciclo" : "Sesiones"));
 }
 // Imprimir desde el menú del navegador en una sesión también saca la hoja buena
 addEventListener("beforeprint", () => {
@@ -9828,7 +9837,7 @@ const PROPIA = "Propia (en propia puerta rival)";
 const aNum = v => { const n = parseInt(v); return isNaN(n) ? null : n; };
 const _tok = new Map();
 const tokEq = n => { n = String(n||""); if(!_tok.has(n)) _tok.set(n, _tokEq(n)); return _tok.get(n); };
-const _tokEq = n => { const t = String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\./g,"").split(/[^a-z0-9]+/).filter(Boolean); const f = t.filter(x => !/^(cf|cd|ud|ad|ub|sd|rc|fc|ef|club|de|del|la|el|los|las|futbol|deportivo|balompie)$/.test(x)); return f.length ? f : t; };
+const _tokEq = n => { const t = String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(?:[a-z]\.)+[a-z]\b\.?|\b(?:[a-z]\.){2,}/g, x => " " + x.replace(/\./g,"") + " ").replace(/\b(atl|atco|at|ath)\b\.?/g,"atletico ").split(/[^a-z0-9]+/).filter(Boolean); const f = t.filter(x => !/^(cf|cd|ud|ad|ub|sd|rc|fc|ef|club|de|del|la|el|los|las|futbol|deportivo|balompie)$/.test(x)); return f.length ? f : t; };
 function mismoEquipo(a, b){ const x = tokEq(a), y = tokEq(b); if(!x.length || !y.length || x.includes("b") !== y.includes("b")) return false; const [c,l] = x.length <= y.length ? [x,y] : [y,x]; return c.every(t => l.includes(t)); }
 const tipoDe = o => (o.tipoPartido || "Liga") === "Amistoso" ? "Amistoso" : "Liga";
 // Partido de un gol: por enlace o, en los goles antiguos, por rival y fecha (o jornada) si solo encaja uno
@@ -9837,11 +9846,15 @@ function partidoDe(g){
   if(!g.rival) return null;
   const c = DATA.partidos.filter(m => mismoEquipo(m.rival, g.rival) && (m.tipo === "Amistoso") === (tipoDe(g) === "Amistoso"));
   const f = fISO(g.fecha), s = f ? c.filter(m => fISO(m.fecha) === f) : [];
-  if(s.length === 1) return s[0];
+  // Si el partido está repetido, el bueno es el que tiene datos
+  const uno = l => { if(l.length < 2) return l[0] || null; const b = l.filter(m => jugado(m) || (m.lineup||[]).length); return b.length === 1 ? b[0] : null; };
+  if(uno(s)) return uno(s);
   if(f && c.some(m => m.fecha) && !String(g.jornada||"").trim()) return null;
   const j = String(g.jornada||"").trim() ? c.filter(m => String(m.jornada||"").trim() === String(g.jornada).trim()) : [];
-  return j.length === 1 ? j[0] : null;
+  return uno(j);
 }
+// Otro partido igual que sí tiene datos, cuando este está vacío
+const repetidoDe = m => jugado(m) || (m.lineup||[]).some(l => l.estado || l.minutos) ? null : DATA.partidos.find(x => x !== m && x.id !== m.id && (x.tipo === "Amistoso") === (m.tipo === "Amistoso") && jugado(x) && txt(x.rival) && mismoEquipo(x.rival, m.rival) && txt(x.jornada) === txt(m.jornada) && x.sede === m.sede && (txt(m.jornada) || fISO(x.fecha) === fISO(m.fecha))) || null;
 const minOrden = g => { const p = String(g.minuto||"").match(/\d+/g); return p ? +p[0] + (+p[1]||0)/100 : 999; };
 const golesDe = m => DATA.goles.filter(g => partidoDe(g) === m).sort((a,b) => minOrden(a) - minOrden(b));
 const esJug = n => n && n !== PROPIA;
@@ -9888,6 +9901,7 @@ function enLiga(m){
   if(m.tipo === "Amistoso" || j === null || (l && !l.includes("liga"))) return {no:true};
   const jor = DATA.liga.jornadas.find(x => +x.numero === j), p = jor && (jor.partidos||[]).find(x => mismoEquipo(x.local, DATA.clubName) || mismoEquipo(x.visitante, DATA.clubName));
   if(!p) return {j, jor};
+  if(!jugado(m) && repetidoDe(m)) return {no:true};
   const casa = mismoEquipo(p.local, DATA.clubName), riv = casa ? p.visitante : p.local;
   return {j, jor, p, casa, riv, mal: !!riv && !!m.rival && !mismoEquipo(riv, m.rival)};
 }
@@ -9907,7 +9921,7 @@ function syncLiga(m){
   e.p.golesLocal = L; e.p.golesVisitante = V; return true;
 }
 // Partido nuestro que corresponde a un cruce de Liga
-const partidoDeCruce = (jor, p) => DATA.partidos.find(m => { const e = enLiga(m); return e.p === p && e.jor === jor && !e.mal; });
+const partidoDeCruce = (jor, p) => DATA.partidos.find(m => { const e = enLiga(m); return e.p === p && e.jor === jor && !e.mal && !e.no; });
 
 // ---- Bloque del partido ----
 function bloqueResultado(m){
@@ -10394,7 +10408,7 @@ function agenda(desde, hasta){
     const s = ev.tipo === "Entrenamiento" && DATA.sesiones.find(x => !ses.has(x) && fISO(x.fecha) === ev.fecha); if(s) ses.add(s);
     out.push({fecha:ev.fecha, tipo:ev.tipo, hora:ev.hora||"", rival:rivalEv(ev), sede:ev.sede, lugar:ev.lugar||"", notas:ev.notas||"", ev, s:s||undefined});
   });
-  DATA.partidos.forEach(m => { if(!vistos.has(m) && fISO(m.fecha)) out.push(deM(m)); });
+  DATA.partidos.forEach(m => { if(!vistos.has(m) && fISO(m.fecha) && !repetidoDe(m)) out.push(deM(m)); });
   DATA.sesiones.forEach(s => { const f = fISO(s.fecha); if(!ses.has(s) && f) out.push({fecha:f, tipo:"Entrenamiento", hora:"", rival:"", lugar:txt(s.lugar), notas:"", s}); });
   return out.filter(x => enFecha(x.fecha, desde, hasta)).sort((a,b) => a.fecha.localeCompare(b.fecha) || (a.hora||"99").localeCompare(b.hora||"99"));
 }
@@ -10505,8 +10519,9 @@ function jugadorHTML(p, o){
     ${fil ? `<h2>Partido a partido</h2><table class="ta"><tr><th style="width:9mm">J</th><th class="iz">Rival</th><th style="width:18mm">Resultado</th><th class="iz" style="width:32mm">Papel</th><th style="width:12mm">Min</th><th style="width:12mm">Goles</th><th style="width:14mm">Asist.</th><th style="width:20mm">Tarjetas</th>${o.val ? '<th style="width:12mm">Nota</th>' : ""}</tr>${fil}</table>${pj.length > 14 ? `<p class="fila"><small>Se muestran los últimos 14 de ${pj.length}.</small></p>` : ""}` : ""}
     ${tipos.length ? parr("Cómo marca", tipos.map(x => `${x[0]}: ${x[1]}`).join(", ")) : ""}${o.les && les.length ? parr("Lesiones", les.map(x => [txt(x.fecha), txt(x.tipo), txt(x.zona), txt(x.fechaAlta) && "alta " + txt(x.fechaAlta)].filter(Boolean).join(" · ")).join("\n")) : ""}${o.notas ? parr("Notas del entrenador", p.notas) : ""}${o.hueco ? '<h2>De qué hemos hablado</h2><div class="rayas"><i></i><i></i><i></i></div>' : ""}${pie(`${DATA.clubName} · ${n}`)}</article>`;
 }
-Object.assign(OP_HOJA, {informe:{campo:true, plantilla:false}, plan:{campo:true}, ficha:{mental:true, info:false}, jugador:{val:false, les:false, notas:false, hueco:true}});
+Object.assign(OP_HOJA, {informe:{campo:true, plantilla:false}, plan:{campo:true}, ficha:{mental:true, info:false}, sesion:{texto:true, eq:true, jug:true}, jugador:{val:false, les:false, notas:false, hueco:true}});
 Object.assign(HOJAS, {
+  sesion:{t:"Imprimir sesión", f:sesionHTML, nom:s => `Sesión ${getSesionLabel(s).global} ${fechaSortKey(s.fecha)}`, ops:[["texto","Explicación de las tareas"],["eq","Equipos"],["jug","Jugadores"]]},
   informe:{t:"Imprimir informe del rival", f:rivalHTML, nom:t => "Informe " + t.name, ops:[["campo","Campo con su alineación"],["plantilla","Lista de su plantilla"]]},
   plan:{t:"Imprimir plan de partido", f:planHTML, n:"Plan de partido", ops:[["campo","Dibujo del campo"]]},
   ficha:{t:"Imprimir ficha del partido", f:fichaHTML, n:"Ficha del partido", ops:[["mental","Objetivos mentales"],["info","Tiempo, césped y público"]]},
@@ -10592,7 +10607,7 @@ function sacaAsistencia(desde, hasta, eq, dias){ if(!datosAsist(desde,hasta,eq).
 
 // ---- Estadísticas ----
 const barrasH = (t, l) => { const m = Math.max(1, ...l.map(x => x[1])); return l.length ? `<section class="pa"><h2>${t}</h2>${l.map(([n,v,s]) => `<div class="br"><span>${escapeHtml(n)}</span><i><u style="width:${v/m*100}%"></u></i><b>${s ?? v}</b></div>`).join("")}</section>` : ""; };
-const top10 = (l,k,f) => l.filter(x => x[k] > 0).sort((a,b) => b[k] - a[k]).slice(0,10).map(x => [x.n, x[k], f ? f(x[k]) : undefined]);
+const top8 = (l,k,f) => l.filter(x => x[k] > 0).sort((a,b) => b[k] - a[k]).slice(0,8).map(x => [x.n, x[k], f ? f(x[k]) : undefined]);
 const tramosGol = l => PERIODOS_GOL.map(p => [p + "'", l.filter(g => g.periodo === p).length]);
 function estadisticasHTML(){
   const P = partidosLigaOrdenados().map(x => x.m || x), R = P.map(resultadoPartido), c = (l,r) => l.filter(x => x === r).length, V = c(R,"V"), Em = c(R,"E"), D = c(R,"D"), s = (l,k) => l.reduce((a,m) => a + (parseInt(m[k])||0), 0), gf = s(P,"golesFavor"), gc = s(P,"golesContra");
@@ -10600,7 +10615,7 @@ function estadisticasHTML(){
   const J = DATA.plantilla.map(p => { const x = statsPartidosDeJugador(p.nombre,true), g = golesDeJugador(p.nombre,true); return {n:p.nombre, g:Math.max(g.goles, x.goles||0), a:Math.max(g.asistencias, x.asistencias||0), m:x.minutos, t:x.tit, ta:x.ta}; }), L = DATA.goles.filter(g => g.tipoPartido !== "Amistoso"), sk = P.length ? streakBars(R) : null;
   return `<article class="ses cv inf">${cabLista("Estadísticas del equipo","Partidos de liga",DATA.clubName)}<div style="height:4mm"></div>${P.length ? `${cajasH([[P.length,"Jugados"],[V,"Ganados"],[Em,"Empatados"],[D,"Perdidos"],[V*3+Em,"Puntos"]])}${cajasH([[gf,"Goles a favor"],[gc,"Goles en contra"],[P.filter(m => !(parseInt(m.golesContra)||0)).length,"Porterías a cero"],[sk.bestUnbeaten,"Mejor racha sin perder"]])}
     <h2>En casa y fuera</h2><table class="ta"><tr><th class="iz"></th>${["Jugados","Ganados","Empatados","Perdidos","A favor","En contra","Puntos"].map(x => `<th>${x}</th>`).join("")}</tr>${lado("En casa",P.filter(m => m.sede !== "Visitante"))}${lado("Fuera",P.filter(m => m.sede === "Visitante"))}</table>
-    <div class="dosp">${barrasH("Goleadores",top10(J,"g"))}${barrasH("Asistentes",top10(J,"a"))}${barrasH("Más minutos",top10(J,"m"))}${barrasH("Más amarillas",top10(J,"ta"))}${L.some(g => g.tipo === "A favor") ? barrasH("Cuándo marcamos",tramosGol(L.filter(g => g.tipo === "A favor"))) : ""}${L.some(g => g.tipo === "En contra") ? barrasH("Cuándo nos marcan",tramosGol(L.filter(g => g.tipo === "En contra"))) : ""}</div>` : '<p class="bj">Todavía no hay partidos de liga con resultado.</p>'}${pie(DATA.clubName)}</article>`;
+    <div class="dosp">${barrasH("Goleadores",top8(J,"g"))}${barrasH("Asistentes",top8(J,"a"))}${barrasH("Más minutos",top8(J,"m"))}${barrasH("Más amarillas",top8(J,"ta"))}${L.some(g => g.tipo === "A favor") ? barrasH("Cuándo marcamos",tramosGol(L.filter(g => g.tipo === "A favor"))) : ""}${L.some(g => g.tipo === "En contra") ? barrasH("Cuándo nos marcan",tramosGol(L.filter(g => g.tipo === "En contra"))) : ""}</div>` : '<p class="bj">Todavía no hay partidos de liga con resultado.</p>'}${pie(DATA.clubName)}</article>`;
 }
 function golesHTML(){
   const E = escapeHtml, L = DATA.goles.filter(g => g.tipoPartido !== "Amistoso"), F = L.filter(g => g.tipo === "A favor"), C = L.filter(g => g.tipo === "En contra"), top = (l,k) => Object.entries(countBy(l.filter(g => txt(g[k])), g => g[k])).sort((a,b) => b[1]-a[1]).slice(0,10), ord = L.slice().sort((a,b) => fISO(a.fecha).localeCompare(fISO(b.fecha)) || minOrden(a) - minOrden(b));
@@ -10619,15 +10634,18 @@ function tablaTemporadaHTML(filtro, sinNota){
 const COPIA = {dir:null, estado:"no", hora:null, t:null}, puedeCarpeta = () => typeof window.showDirectoryPicker === "function";
 const DIAS_COPIA = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
 async function escribeCopia(){
-  clearTimeout(COPIA.t); if(COPIA.estado !== "ok" || (!DATA.plantilla.length && !DATA.partidos.length)) return false;
+  clearTimeout(COPIA.t); COPIA.t = null; if(COPIA.estado !== "ok" || (!DATA.plantilla.length && !DATA.partidos.length)) return false;
   try{
-    if(!DATA.config) DATA.config = {}; DATA.config.ultimaCopia = Date.now(); const j = JSON.stringify(DATA);
+    if(!DATA.config) DATA.config = {}; DATA.config.ultimaCopia = Date.now(); const j = JSON.stringify(DATA); COPIA.peso = j.length;
     // La última y una por día de la semana: si algo se estropea, se puede volver atrás hasta siete días
-    for(const n of ["Minuto Uno copia.json", `Minuto Uno copia ${DIAS_COPIA[new Date().getDay()]}.json`]){ const f = await COPIA.dir.getFileHandle(n, {create:true}), w = await f.createWritable(); await w.write(j); await w.close(); }
+    const dia = Date.now() - (COPIA.dia||0) > 36e5; if(dia) COPIA.dia = Date.now(); // la del día, una vez por hora como mucho
+    for(const n of ["Minuto Uno copia.json", ...(dia ? [`Minuto Uno copia ${DIAS_COPIA[new Date().getDay()]}.json`] : [])]){ const f = await COPIA.dir.getFileHandle(n, {create:true}), w = await f.createWritable(); await w.write(j); await w.close(); }
     COPIA.hora = new Date(); pintaCopia(); return true;
   }catch(e){ COPIA.estado = e && e.name === "NotAllowedError" ? "pausa" : "error"; pintaCopia(); return false; }
 }
-function avisaCopia(){ if(COPIA.estado !== "ok") return; clearTimeout(COPIA.t); COPIA.t = setTimeout(escribeCopia, 4000); }
+function avisaCopia(){ if(COPIA.estado !== "ok") return; if(COPIA.t && COPIA.lenta) return; clearTimeout(COPIA.t);
+  // Con muchas fotos la copia pesa: se espacia a tres minutos para no cargar OneDrive o Drive, y se completa al salir
+  const falta = COPIA.hora ? 18e4 - (Date.now() - COPIA.hora) : 0; COPIA.lenta = COPIA.peso > 2e6 && falta > 4000; COPIA.t = setTimeout(escribeCopia, COPIA.lenta ? falta : 4000); }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden" && COPIA.t && COPIA.estado === "ok") escribeCopia(); });
 async function iniciaCopia(){
   if(!puedeCarpeta()) return; try{ const d = await idbGet("copiaCarpeta"); if(!d || typeof d.getFileHandle !== "function") return; COPIA.dir = d; COPIA.estado = !d.queryPermission || await d.queryPermission({mode:"readwrite"}) === "granted" ? "ok" : "pausa"; }catch(e){ COPIA.estado = "no"; } pintaCopia(); if(COPIA.estado === "ok") escribeCopia();
@@ -10663,23 +10681,26 @@ function oficialesEnOrden(){
 function getTarjetasAcumuladas(){
   // Marcas puestas a mano: lo que ya se dio por cumplido
   const am = {}, ro = {}, re = {}, por = {}, U = umbralTA(), O = oficialesEnOrden();
-  (DATA.ciclosSanciones||[]).forEach(r => { if(r.excluirIds) am[r.jugador] = new Set(r.excluirIds.filter(id => { const p = DATA.partidos.find(x => x.id === id), f = p && fISO(p.fecha); return !(f && r.fecha && f > r.fecha); })); });
+  // "Ya cumplida" en las amarillas: vale desde su fecha, y solo si el ciclo no se había cerrado ya solo
+  (DATA.ciclosSanciones||[]).forEach(r => { if(r.jugador && r.fecha) am[r.jugador] = r.fecha; else if(r.excluirIds) am[r.jugador] = "0000"; });
   (DATA.rojasServidas||[]).forEach(r => { if(r.excluirIds) ro[r.jugador] = new Set(r.excluirIds); });
   DATA.plantilla.forEach(p => { if(p.taReinicioCiclo) re[p.nombre] = fISO(p.taReinicioCiclo); });
+  const cierra = (n, f) => { const s = por[n]; if(!s) return; [["am",am],["re",re]].forEach(([k,o]) => { if(o[n] && !s[k] && (f === null || (f && f > o[n]))){ s[k] = true; if(s.ta >= U){ s.ta = 0; s.solo = true; } else if(!s.solo) s.ta = 0; } }); };
   O.forEach(p => {
-    const en = {}; (p.lineup||[]).forEach(l => { if(l.nombre) en[l.nombre] = l; }); const f = fISO(p.fecha), cerrado = jugado(p);
+    const en = {}; (p.lineup||[]).forEach(l => { if(l.nombre) en[l.nombre] = l; }); const f = fISO(p.fecha), cerrado = jugado(p); Object.keys(por).forEach(n => cierra(n, f));
     // 1. Quien tenía sanción y no estuvo en este partido, la cumple aquí
     if(cerrado) Object.entries(por).forEach(([n,s]) => {
       const l = en[n]; if(jugoEn(l)){ s.exp = []; return; } if(l && VAN.includes(l.estado||"")) return;
-      if(s.exp.length){ if(--s.exp[0].quedan <= 0) s.exp.shift(); } else if(s.ta >= U) s.ta = 0;
+      if(s.exp.length){ if(--s.exp[0].quedan <= 0) s.exp.shift(); } else if(s.ta >= U){ s.ta = 0; s.solo = true; }
     });
     // 2. Tarjetas de este partido
     Object.values(en).forEach(l => {
       const s = por[l.nombre] || (por[l.nombre] = {ta:0, exp:[]}), t = aNum(l.ta)||0, r = aNum(l.tr)||0;
-      if(!l.da && !(am[l.nombre] && am[l.nombre].has(p.id)) && !(re[l.nombre] && f && f <= re[l.nombre])) s.ta += t;
+      if(!l.da) s.ta += t;
       if((r > 0 || l.da) && !(ro[l.nombre] && ro[l.nombre].has(p.id))) s.exp.push({motivo:r > 0 ? "Roja directa" : "Doble amarilla", rival:p.rival || "partido", quedan:r > 0 ? Math.max(1, aNum((p.sancion||{})[l.nombre]) || 1) : 1});
     });
   });
+  Object.keys(por).forEach(n => cierra(n, null));
   const out = {}; Object.entries(por).forEach(([n,s]) => { out[n] = {ta:s.ta, tr:s.exp.reduce((a,x) => a + x.quedan, 0), trPartidos:s.exp.map(x => x.rival), exp:s.exp}; }); return out;
 }
 // Qué puesto ocupa entre los partidos oficiales que quedan (0 es el próximo)
@@ -10717,6 +10738,25 @@ function pideTurno(){
     TURNO.canal = new BroadcastChannel("minuto-uno"); oyeCanal(); const c = new AbortController(), t = setTimeout(() => c.abort(), 900); let mio = false;
     navigator.locks.request("minuto-uno", {signal:c.signal}, () => { mio = true; clearTimeout(t); ok(true); return guardaTurno(); }).catch(e => { if(mio){ if(!TURNO.fuera) tapaPestana(); } else ok(!(e && e.name === "AbortError")); });
   }catch(e){ ok(true); } });
+}
+
+// ===================================================================
+// ESCUDOS CON FONDO NEGRO: venían de un PNG transparente guardado como JPG
+// ===================================================================
+async function quitaNegro(src){
+  const im = await cargaImg(src); if(!im) return null; const w = im.width, h = im.height, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.drawImage(im,0,0); const I = x.getImageData(0,0,w,h), d = I.data, max = p => Math.max(d[p*4], d[p*4+1], d[p*4+2]);
+  if([0, w-1, (h-1)*w, h*w-1].filter(p => d[p*4+3] > 200 && max(p) < 30).length < 3) return null;
+  const fuera = new Uint8Array(w*h), cola = []; const entra = p => { if(!fuera[p] && max(p) < 46){ fuera[p] = 1; cola.push(p); } };
+  for(let i = 0; i < w; i++){ entra(i); entra((h-1)*w+i); } for(let i = 0; i < h; i++){ entra(i*w); entra(i*w+w-1); }
+  while(cola.length){ const p = cola.pop(), a = p%w; if(a) entra(p-1); if(a < w-1) entra(p+1); if(p >= w) entra(p-w); if(p < w*(h-1)) entra(p+w); }
+  const n = fuera.reduce((s,v) => s+v, 0) / (w*h); if(n < .02 || n > .9) return null;
+  for(let p = 0; p < w*h; p++){ if(fuera[p]) d[p*4+3] = 0; else if(max(p) < 110 && ((p%w && fuera[p-1]) || (p%w < w-1 && fuera[p+1]) || fuera[p-w] || fuera[p+w])) d[p*4+3] = 110; }
+  x.putImageData(I,0,0); return c.toDataURL("image/png");
+}
+async function arreglaEscudos(){
+  const antes = JSON.stringify(DATA); let n = 0; if(DATA.clubCrest){ const r = await quitaNegro(DATA.clubCrest); if(r){ DATA.clubCrest = r; n++; } }
+  for(const t of DATA.teams) if(t.crest){ const r = await quitaNegro(t.crest); if(r){ t.crest = r; n++; } }
+  if(!n){ alert("Ningún escudo tiene el fondo negro."); return; } persist(); renderAll(); ofreceDeshacer(n === 1 ? "1 escudo arreglado" : n + " escudos arreglados", antes, JSON.stringify(DATA));
 }
 
 // ===================================================================
