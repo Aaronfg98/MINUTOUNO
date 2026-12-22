@@ -633,6 +633,19 @@ body.con-papel #papel{display:block}
 }
 @media screen and (max-width:480px){.gl:has(button+button){flex-wrap:wrap}.gl:has(button+button)>span{flex:1 0 60%}.gl button+button,.gl button:has(+button){flex:1}.gl>b{width:54px}}
 @media screen and (max-width:600px){.cruce{flex-wrap:wrap;justify-content:center}.cruce select{flex:1 1 100%!important;width:100%}.cruce>span:first-of-type{display:none}}
+/* fechas y horas */
+.fch{display:block;min-width:0;width:100%}.fch input{width:100%;min-width:0;box-sizing:border-box;font-variant-numeric:tabular-nums;padding-right:30px!important;background-repeat:no-repeat!important;background-position:right 8px center!important;background-size:16px!important;cursor:pointer}
+.fch.d input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355645c' stroke-width='2'%3E%3Cpath d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'/%3E%3C/svg%3E")!important}
+.fch.h input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355645c' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")!important}
+.fch small{display:block;font-size:13px;line-height:1.3;color:#55645c;margin-top:4px;font-weight:400}.fch small:empty{display:none}.fch small.mal{color:#a32020}
+.card:has(>.card-label+.fch:last-child){border:0;background:none;padding:0;margin:0}
+.edit-table .fch{min-width:124px}
+.selt{position:fixed;z-index:100000;width:304px;max-width:calc(100vw - 16px);box-sizing:border-box;background:#fff;border:1px solid #c9d2cd;border-radius:12px;box-shadow:0 10px 34px #0b2a2033;padding:12px;font-size:15px;color:#14211b}
+.selt .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.selt.h .g{grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 12px}.selt b{font-size:14px}.selt i{font-style:normal;font-size:13px;color:#55645c;text-align:center;padding:4px 0}
+.selt .g button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:36px;line-height:36px;border-radius:8px;font-size:15px;font-variant-numeric:tabular-nums}.selt.h .g button{background:#f1f5f2}
+.selt .g button:hover,.selt .g button:focus-visible{background:#dcebe2}.selt .g button.hoy{box-shadow:inset 0 0 0 2px #0b6b43}.selt .g button.on{background:#0b6b43;color:#fff;font-weight:700}
+.selt .c{display:flex;gap:4px;margin-bottom:8px}.selt .c select{flex:1;min-width:0;height:38px;border:1px solid #c9d2cd;border-radius:8px;background:#fff;font-size:15px;padding:0 6px}.selt .c select:first-of-type{flex:1.5}.selt .c button{all:unset;cursor:pointer;width:34px;height:38px;text-align:center;font-size:24px;line-height:34px;border-radius:8px}.selt .c button:hover{background:#eaf1ed}
+.selt .p{display:flex;justify-content:space-between;margin-top:8px;border-top:1px solid #dfe5e1;padding-top:8px}.selt .p button{all:unset;cursor:pointer;font-weight:600;font-size:15px;color:#0b6b43;padding:6px 8px;border-radius:6px}.selt .p button:hover{background:#eaf1ed}
 </style>
 </head>
 <body>
@@ -1371,6 +1384,8 @@ function makeEditableTable(container, columns, rows, onChange, opts={}){
         inp.setAttribute("list", col.listId);
         inp.addEventListener("input", () => { row[col.key] = inp.value; onChange(); scheduleSave(); });
         td.appendChild(inp);
+      } else if(col.type === "fecha"){
+        td.appendChild(fechaInput(row, col.key, {alCambiar:onChange}));
       } else if(col.type === "fijo"){
         td.className = "fijo"; td.textContent = row[col.key] || "–";
       } else if(col.type === "checkbox"){
@@ -3605,7 +3620,7 @@ function renderContentPlantilla(){
   posSel.addEventListener("change", () => renderContentPlantilla());
   posCard.appendChild(posSel);
   datosGrid.appendChild(posCard);
-  datosGrid.appendChild(makeCard("Fecha de nacimiento", textInput(player,"fechaNacimiento","DD/MM/AAAA")));
+  datosGrid.appendChild(makeCard("Fecha de nacimiento", fechaInput(player,"fechaNacimiento",{nac:true})));
   const pieCard = makeCard("Pie bueno"); pieCard.appendChild(selectInput(player,"pie",PIE_OPCIONES));
   datosGrid.appendChild(pieCard);
   const paisCard = makeCard("Nacionalidad");
@@ -3978,8 +3993,8 @@ function renderContentPlantilla(){
   } else {
     const lesWrap = document.createElement("div");
     makeEditableTable(lesWrap, [
-      {key:"fecha", label:"Fecha"}, {key:"tipo", label:"Tipo de lesión"}, {key:"zona", label:"Zona"},
-      {key:"duracionEstimada", label:"Baja estimada"}, {key:"fechaAlta", label:"Fecha de alta"}, {key:"notas", label:"Notas"}
+      {key:"fecha", label:"Fecha", type:"fecha"}, {key:"tipo", label:"Tipo de lesión"}, {key:"zona", label:"Zona"},
+      {key:"duracionEstimada", label:"Baja estimada"}, {key:"fechaAlta", label:"Fecha de alta", type:"fecha"}, {key:"notas", label:"Notas"}
     ], player.lesiones, () => {}, {noAdd:true});
     content.appendChild(lesWrap);
   }
@@ -3989,7 +4004,7 @@ function renderContentPlantilla(){
 }
 
 // Convierte fecha "DD/MM/AAAA" → "AAAA-MM-DD" para comparación de strings
-function fechaSortGlobal(f){ if(!f) return ""; const p=(f||"").split("/"); return p.length===3?`${p[2]}-${p[1]}-${p[0]}`:""; }
+function fechaSortGlobal(f){ return fechaISO(f); }
 
 // Devuelve el nº de amarillas del ciclo actual del jugador (desde taReinicioCiclo en adelante)
 function getTaEnCiclo(player){
@@ -5053,8 +5068,8 @@ function renderContentPartidos(){
     rivalCard.appendChild(gestBtn);
   }
   metaGrid.appendChild(rivalCard);
-  metaGrid.appendChild(makeCard("Fecha", textInput(m,"fecha","DD/MM/AAAA")));
-  metaGrid.appendChild(makeCard("Hora", textInput(m,"hora","HH:MM")));
+  metaGrid.appendChild(makeCard("Fecha", fechaInput(m,"fecha",{dia:true, alCambiar:() => { renderSidebarPartidos(); syncShell(); }})));
+  metaGrid.appendChild(makeCard("Hora", horaInput(m,"hora")));
   // Campo competición con datalist de competiciones ya usadas
   const compCard = makeCard("Competición");
   const compInp = textInput(m, "competicion", "Ej: Copa Regional, Liga…");
@@ -5076,7 +5091,7 @@ function renderContentPartidos(){
   const sedeCard = makeCard("Sede"); sedeCard.appendChild(selectInput(m,"sede",SEDES_PARTIDO));
   metaGrid2.appendChild(sedeCard);
   metaGrid2.appendChild(makeCard("Campo", textInput(m,"campo")));
-  metaGrid2.appendChild(makeCard("Hora de citación", textInput(m,"horaSalida","HH:MM")));
+  metaGrid2.appendChild(makeCard("Hora de citación", horaInput(m,"horaSalida")));
   metaGrid2.appendChild(makeCard("Lugar de concentración", textInput(m,"lugarConcentracion")));
   content.appendChild(metaGrid2);
   // Si cambian los datos del partido, sus goles los siguen
@@ -5387,8 +5402,8 @@ function renderContentConvocatoria(){
   content.appendChild(sectionTitle("Datos de la citación", "navy"));
   const logGrid = document.createElement("div"); logGrid.className = "grid5 no-print";
   logGrid.appendChild(makeCard("Jornada", textInput(m,"jornada")));
-  logGrid.appendChild(makeCard("Hora del partido", textInput(m,"hora","HH:MM")));
-  logGrid.appendChild(makeCard("Hora de citación", textInput(m,"horaSalida","HH:MM")));
+  logGrid.appendChild(makeCard("Hora del partido", horaInput(m,"hora")));
+  logGrid.appendChild(makeCard("Hora de citación", horaInput(m,"horaSalida")));
   logGrid.appendChild(makeCard("Lugar de concentración", textInput(m,"lugarConcentracion")));
   logGrid.appendChild(makeCard("Campo", textInput(m,"campo")));
   const gPrev = golesDe(m); logGrid.addEventListener("change", () => { if(gPrev.length) fijarGoles(m, gPrev); syncLiga(m); content.querySelector(".conv-bar")?.replaceWith(barraConv(m)); });
@@ -6220,8 +6235,9 @@ function renderContentHojaPartidoTab(){
   rivalInp2.setAttribute("list", rivalDL2.id);
   rivalCard.appendChild(rivalInp2); rivalCard.appendChild(rivalDL2);
   editGrid.appendChild(rivalCard);
-  editGrid.appendChild(makeCard("Fecha", textInput(m,"fecha","DD/MM/AAAA")));
-  editGrid.appendChild(makeCard("Hora", textInput(m,"hora","HH:MM")));
+  editGrid.appendChild(makeCard("Fecha", fechaInput(m,"fecha",{dia:true, alCambiar:() => { renderSidebarHojaPartido(); syncShell(); }})));
+  editGrid.appendChild(makeCard("Hora", horaInput(m,"hora")));
+  const gHoja = golesDe(m); editGrid.addEventListener("change", () => { if(gHoja.length) fijarGoles(m, gHoja); syncLiga(m); scheduleSave(); });
   content.appendChild(editGrid);
 
   // ---- Selector de jugadores (quién va en la hoja) ----
@@ -6968,7 +6984,7 @@ function openGolModal(original, fin){
   }
 
   const grid1 = document.createElement("div"); grid1.className = "modal-grid";
-  if(!ligado) grid1.appendChild(field("Fecha", mkInput("fecha")));
+  if(!ligado) grid1.appendChild(field("Fecha", fechaInput(gol,"fecha",{dia:true})));
   if(!ligado) grid1.appendChild(field("Jornada", mkInput("jornada")));
   if(!ligado) grid1.appendChild(field("Rival", mkInput("rival","rivalesList")));
   if(!ligado) grid1.appendChild(field("Tipo de partido", mkSelect("tipoPartido", TIPOS_PARTIDO)));
@@ -7382,7 +7398,7 @@ function renderDiagramEditor(bloque){
 
 // Normaliza fecha (dd/mm/aaaa o aaaa-mm-dd) a aaaa-mm-dd para ordenar bien
 function fechaSortKey(f){
-  f = (f||"").trim(); if(!f) return "";
+  f = (f||"").trim(); if(!f) return ""; const iso = fechaISO(f); if(iso) return iso;
   if(/^\d{4}-/.test(f)) return f;
   const p = f.split("/");
   return p.length===3 ? p[2].padStart(4,"0")+"-"+p[1].padStart(2,"0")+"-"+p[0].padStart(2,"0") : f;
@@ -7442,7 +7458,7 @@ function renderSidebarSesiones(){
   if(totalSesAll > 0){
     const counter = document.createElement("div");
     counter.style.cssText = "background:var(--green);color:#fff;border-radius:6px;padding:7px 10px;margin-bottom:8px;font-size:12px;font-weight:700;";
-    counter.innerHTML = `📊 Total temporada: <strong>${totalSesAll}</strong> sesión${totalSesAll!==1?"es":""}`;
+    counter.innerHTML = `📊 Total temporada: <strong>${totalSesAll}</strong> ${totalSesAll!==1?"sesiones":"sesión"}`;
     if(totalSesSinFecha > 0){
       counter.innerHTML += ` <span style="font-size:10px;opacity:0.85;">(${totalSesSinFecha} sin fecha)</span>`;
     }
@@ -7473,7 +7489,7 @@ function openAsistenciasMes(){
   overlay.addEventListener("click", e => { if(e.target===overlay) overlay.remove(); });
 
   const normF = f => {
-    if(!f) return "";
+    if(!f) return ""; const iso = fechaISO(f); if(iso) return iso;
     if(/^\d{4}-/.test(f)) return f;
     const p = f.split("/");
     return p.length===3 ? p[2]+"-"+p[1].padStart(2,"0")+"-"+p[0].padStart(2,"0") : f;
@@ -7517,8 +7533,8 @@ function openAsistenciasMes(){
 
   // Date inputs
   const dRow=document.createElement("div");dRow.style.cssText="display:flex;gap:8px;align-items:center;margin-bottom:12px;";
-  fromInp=document.createElement("input");fromInp.type="date";fromInp.style.cssText="flex:1;";
-  toInp=document.createElement("input");toInp.type="date";toInp.style.cssText="flex:1;";
+  fromInp=fechaSuelta();fromInp.style.cssText="flex:1;";
+  toInp=fechaSuelta();toInp.style.cssText="flex:1;";
   fromInp.value=normF(sesOrdenadas[0].fecha);
   toInp.value=normF(sesOrdenadas[sesOrdenadas.length-1].fecha);
   const sp=document.createElement("span");sp.textContent="hasta";sp.style.fontSize="12px";
@@ -7555,7 +7571,7 @@ function getEstadoAsist(det, enList){
 }
 
 function verResumenAsistencias(desde, hasta, equipoFilter){
-  const normF = f=>{if(!f)return "";if(/^\d{4}-/.test(f))return f;const p=f.split("/");return p.length===3?p[2]+"-"+p[1].padStart(2,"0")+"-"+p[0].padStart(2,"0"):f;};
+  const normF = f=>{if(!f)return "";const iso=fechaISO(f);if(iso)return iso;if(/^\d{4}-/.test(f))return f;const p=f.split("/");return p.length===3?p[2]+"-"+p[1].padStart(2,"0")+"-"+p[0].padStart(2,"0"):f;};
   const sesiones = DATA.sesiones.filter(s=>s.fecha&&normF(s.fecha)>=desde&&normF(s.fecha)<=hasta)
     .sort((a,b)=>normF(a.fecha).localeCompare(normF(b.fecha)));
   if(!sesiones.length){alert("No hay sesiones en ese período.");return;}
@@ -7605,7 +7621,7 @@ function verResumenAsistencias(desde, hasta, equipoFilter){
     const bg=i%2===0?"#f9f9f9":"#fff";
     const tr=document.createElement("tr");tr.style.background=bg;
     tr.innerHTML=`
-      <td style="padding:6px 8px;font-weight:700;">${p.dorsal?" <span style='color:#888;font-size:10px;'>${p.dorsal}</span> ":""}${p.nombre}</td>
+      <td style="padding:6px 8px;font-weight:700;">${p.dorsal?`<span style="color:#888;font-size:10px;">${p.dorsal}</span> `:""}${p.nombre}</td>
       <td style="text-align:center;font-weight:800;font-size:13px;color:#0b6b43;">${asi||"—"}</td>
       <td style="text-align:center;font-weight:800;font-size:13px;color:#a35a08;">${toc||"—"}</td>
       <td style="text-align:center;font-weight:800;font-size:13px;color:#b71c1c;">${noA||"—"}</td>
@@ -7705,7 +7721,7 @@ function verResumenAsistencias(desde, hasta, equipoFilter){
 }
 
 function imprimirAsistenciasMes(desde, hasta, equipoFilter){
-  const normF = f=>{if(!f)return "";if(/^\d{4}-/.test(f))return f;const p=f.split("/");return p.length===3?p[2]+"-"+p[1].padStart(2,"0")+"-"+p[0].padStart(2,"0"):f;};
+  const normF = f=>{if(!f)return "";const iso=fechaISO(f);if(iso)return iso;if(/^\d{4}-/.test(f))return f;const p=f.split("/");return p.length===3?p[2]+"-"+p[1].padStart(2,"0")+"-"+p[0].padStart(2,"0"):f;};
   const DIAS=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
   const MESES_ES=["","Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   const sesiones=DATA.sesiones.filter(s=>s.fecha&&normF(s.fecha)>=desde&&normF(s.fecha)<=hasta).sort((a,b)=>normF(a.fecha).localeCompare(normF(b.fecha)));
@@ -7839,7 +7855,7 @@ function renderContentSesiones(){
   content.appendChild(sesNumBar);
 
   const metaGrid = document.createElement("div"); metaGrid.className = "grid5";
-  metaGrid.appendChild(makeCard("Fecha", textInput(s,"fecha","DD/MM/AAAA")));
+  metaGrid.appendChild(makeCard("Fecha", fechaInput(s,"fecha",{dia:true, alCambiar:() => { renderSidebarSesiones(); syncShell(); titles.querySelector("strong").textContent = getSesionLabel(s).full; }})));
   metaGrid.appendChild(makeCard("Lugar", textInput(s,"lugar")));
   metaGrid.appendChild(makeCard("Duración total (min)", textInput(s,"duracionTotal")));
   metaGrid.appendChild(makeCard("Objetivo de la sesión", textInput(s,"objetivo")));
@@ -8711,8 +8727,8 @@ function openMicrociclosModal(){
       function field(labelText, el){ const f = document.createElement("div"); f.className = "modal-field";
         const l = document.createElement("label"); l.textContent = labelText; f.appendChild(l); f.appendChild(el); return f; }
       grid.appendChild(field("Nombre", textInput(mc,"nombre")));
-      grid.appendChild(field("Fecha inicio", textInput(mc,"fechaInicio","DD/MM/AAAA")));
-      grid.appendChild(field("Fecha fin", textInput(mc,"fechaFin","DD/MM/AAAA")));
+      grid.appendChild(field("Fecha inicio", fechaInput(mc,"fechaInicio",{dia:true})));
+      grid.appendChild(field("Fecha fin", fechaInput(mc,"fechaFin",{dia:true})));
       // Exigencia (carga) del microciclo 1-5
       const exigField = document.createElement("div"); exigField.className = "modal-field";
       const exigLbl = document.createElement("label"); exigLbl.textContent = "Exigencia (carga)";
@@ -9182,9 +9198,7 @@ function renderContentCalendario(){
     col.appendChild(sel);
     // Hour input (only for entrenamiento/recuperacion)
     if(d.tipo === "entrenamiento" || d.tipo === "recuperacion"){
-      const horaInp = document.createElement("input"); horaInp.type = "time"; horaInp.value = d.hora || "";
-      horaInp.style.cssText = "width:100%;font-size:11px;border-radius:5px;padding:3px;border:1px solid var(--border);";
-      horaInp.onchange = () => { d.hora = horaInp.value; scheduleSave(); };
+      const horaInp = horaInput(d,"hora");
       col.appendChild(horaInp);
     }
     // Color indicator
@@ -9198,8 +9212,8 @@ function renderContentCalendario(){
   const genRow = document.createElement("div"); genRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;";
   const genLbl = document.createElement("span"); genLbl.style.cssText = "font-weight:700;font-size:12px;";
   genLbl.textContent = "Generar en calendario:";
-  const fromInp = document.createElement("input"); fromInp.type = "date"; fromInp.style.cssText = "font-size:12px;border-radius:5px;border:1px solid var(--border);padding:4px 6px;";
-  const toInp   = document.createElement("input"); toInp.type   = "date"; toInp.style.cssText = fromInp.style.cssText;
+  const fromInp = fechaSuelta(); fromInp.style.cssText = "width:150px";
+  const toInp = fechaSuelta(); toInp.style.cssText = "width:150px";
   // Default: next Monday to 8 weeks later
   const nextMon = new Date(); nextMon.setDate(nextMon.getDate() + ((7 - nextMon.getDay() + 1) % 7 || 7));
   fromInp.value = nextMon.toISOString().slice(0,10);
@@ -9309,7 +9323,7 @@ function renderContentCalendario(){
     const hasTrainingHoy = evsDia.some(e => e.tipo === "Entrenamiento");
     if(hasTrainingHoy){
       const sesionHoy = DATA.sesiones.find(s => {
-        const f = s.fecha||""; const iso = /^\d{4}-/.test(f) ? f : (f.split("/").length===3 ? f.split("/")[2]+"-"+f.split("/")[1].padStart(2,"0")+"-"+f.split("/")[0].padStart(2,"0") : f);
+        const iso = fechaISO(s.fecha);
         return iso === fechaCelda;
       });
       if(sesionHoy){
@@ -9453,7 +9467,7 @@ function openDiaModal(year, month, day){
   overlay.addEventListener("click", (e) => { if(e.target === overlay) close(); });
   function close(){ overlay.remove(); renderContentCalendario(); }
 
-  box.innerHTML = `<h3>${fecha} — eventos</h3>`;
+  box.innerHTML = `<h3>${mayus(fLarga(fecha))}</h3>`;
   const list = document.createElement("div");
   box.appendChild(list);
 
@@ -9468,7 +9482,7 @@ function openDiaModal(year, month, day){
       const tipoSel = selectInput(ev, "tipo", EVENTO_TIPOS);
       tipoSel.addEventListener("change", () => { scheduleSave(); redrawList(); });
       grid.appendChild(field("Tipo", tipoSel));
-      grid.appendChild(field("Hora", textInput(ev,"hora","HH:MM")));
+      grid.appendChild(field("Hora", horaInput(ev,"hora")));
 
       const isMatch = !["Entrenamiento","Descanso"].includes(ev.tipo);
       if(isMatch){
@@ -9504,7 +9518,7 @@ function openDiaModal(year, month, day){
       // If it's a training, link to / create its sesión
       if(ev.tipo === "Entrenamiento"){
         const sesionExist = DATA.sesiones.find(s => {
-          const f = s.fecha||""; const iso = /^\d{4}-/.test(f) ? f : (f.split("/").length===3 ? f.split("/")[2]+"-"+f.split("/")[1].padStart(2,"0")+"-"+f.split("/")[0].padStart(2,"0") : f);
+          const iso = fechaISO(s.fecha);
           return iso === fecha;
         });
         const sesBtn = document.createElement("button");
@@ -9605,6 +9619,7 @@ function renderContentEquipaciones(){
 // MÓDULO ESTADÍSTICAS
 // ===================================================================
 function parseFechaDDMMAAAA(str){
+  const iso = fechaISO(str); if(iso) return +iso.replace(/-/g,"");
   if(!str) return null;
   const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
   if(!m) return null;
@@ -10813,6 +10828,95 @@ function sacarConv(m, img){
   else B("imp").onclick = () => { ov.remove(); imprimirPapel(convocatoriaHTML(m,o), nom); };
   ver();
 }
+
+// ===================================================================
+// FECHAS Y HORAS: se eligen con el calendario y se guardan como siempre (DD/MM/AAAA y HH:MM)
+// ===================================================================
+function fechaISO(f){
+  const t = String(f == null ? "" : f).trim(); let a, m, d, r;
+  if((r = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:T.*)?$/))) [, a, m, d] = r.map(Number);
+  else if((r = t.match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4}|\d{2})$/))){ [, d, m, a] = r.map(Number); if(a < 100) a += a > 50 ? 1900 : 2000; }
+  else return "";
+  const x = new Date(a, m - 1, d); if(a < 1900 || x.getMonth() !== m - 1 || x.getDate() !== d) return "";
+  return `${a}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+function horaISO(h){
+  const r = String(h == null ? "" : h).trim().match(/^(\d{1,2})(?:\s*[:.,hH']\s*(\d{2})|(\d{2}))?\s*(?:h|hs|hrs|horas?)?\.?$/i);
+  if(!r) return ""; const a = +r[1], b = +(r[2] || r[3] || 0);
+  return a < 24 && b < 60 ? `${String(a).padStart(2,"0")}:${String(b).padStart(2,"0")}` : "";
+}
+// Lo que se teclea: vale 10/01/2027, 10-1-27, 10012027 y 10/1 (toma el año más cercano a hoy)
+function leeFechaEscrita(v, sinAno){
+  const t = v.trim(); let r = t.match(/^(\d{2})(\d{2})(\d{4}|\d{2})$/), f = fechaISO(r ? r.slice(1).join("/") : t);
+  if(!f && !sinAno && (r = t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-]?$/))){
+    const y = new Date().getFullYear(), hoy = Date.now();
+    f = [y-1,y,y+1].map(a => fechaISO(`${r[1]}/${r[2]}/${a}`)).filter(Boolean).sort((a,b) => Math.abs(new Date(a) - hoy) - Math.abs(new Date(b) - hoy))[0] || "";
+  }
+  return f;
+}
+let selAbierto = null;
+function cierraSel(){ if(selAbierto){ selAbierto.caja.remove(); selAbierto = null; } }
+function colocaSel(){
+  if(!selAbierto) return; const {i, caja} = selAbierto; if(!i.isConnected) return cierraSel();
+  const r = i.getBoundingClientRect(), h = caja.offsetHeight, w = caja.offsetWidth, abajo = r.bottom + 6 + h <= innerHeight;
+  caja.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px";
+  caja.style.top = (abajo ? r.bottom + 6 : r.top - 6 - h >= 0 ? r.top - 6 - h : Math.max(8, innerHeight - h - 8)) + "px";
+}
+addEventListener("scroll", colocaSel, true); addEventListener("resize", colocaSel);
+document.addEventListener("pointerdown", e => { if(selAbierto && !selAbierto.caja.contains(e.target) && e.target !== selAbierto.i) cierraSel(); }, true);
+
+function campoTiempo(obj, key, op){
+  const hora = op.hora, lee = hora ? horaISO : fechaISO, escrito = v => hora ? horaISO(v) : leeFechaEscrita(v, op.nac);
+  const ve = v => hora || op.iso ? v : v.split("-").reverse().join("/"), muestra = v => hora ? v : v.split("-").reverse().join("/");
+  const w = document.createElement("span"); w.className = "fch " + (hora ? "h" : "d");
+  const i = document.createElement("input"); i.autocomplete = "off"; i.placeholder = hora ? "hh:mm" : "dd/mm/aaaa"; i.inputMode = matchMedia("(pointer:coarse)").matches ? "none" : "numeric";
+  const n = document.createElement("small"); w.append(i, n);
+  const nota = () => {
+    const v = String(obj[key] || "").trim(), ok = lee(v); n.className = v && !ok ? "mal" : "";
+    n.textContent = v && !ok ? (hora ? "No es una hora. Elígela." : "No es una fecha. Elígela.") : ok && op.dia ? mayus(new Date(ok + "T12:00:00").toLocaleDateString("es-ES", {weekday:"long"})) : "";
+  };
+  const pon = () => { const v = String(obj[key] || ""), ok = lee(v); i.value = ok ? muestra(ok) : v; nota(); };
+  const guarda = v => { if(lee(obj[key]) === v && (v || !obj[key])) return; obj[key] = v ? ve(v) : ""; scheduleSave(); };
+  const elige = v => { guarda(v); pon(); i.dispatchEvent(new Event("change", {bubbles:true})); };
+  // Al teclear se guarda en cuanto está completa; al salir, si no se entiende, vuelve lo que había
+  i.addEventListener("input", () => { const v = escrito(i.value); if(v && (hora ? /^\d\d:?\d\d$/ : /\d{4}$/).test(i.value.trim())){ guarda(v); nota(); if(selAbierto) selAbierto.pinta(v); } });
+  i.addEventListener("change", () => { const t = i.value.trim(), v = escrito(t); if(!t || v) guarda(v); pon(); if(op.alCambiar) op.alCambiar(); });
+  i.addEventListener("keydown", e => { if(e.key === "Escape" && selAbierto){ e.stopPropagation(); cierraSel(); } if(e.key === "Enter"){ i.blur(); cierraSel(); } if(e.key === "Tab") cierraSel(); });
+  const abre = () => {
+    if(selAbierto && selAbierto.i === i) return; cierraSel();
+    const caja = document.createElement("div"); caja.className = "selt no-print " + (hora ? "h" : "d"); caja.addEventListener("mousedown", e => { if(e.target.tagName !== "SELECT") e.preventDefault(); });
+    const hoy = new Date().toLocaleDateString("sv-SE"), d2 = x => String(x).padStart(2,"0"); let act = lee(obj[key]), [ano, mes] = (act || (op.nac ? "2000-01-01" : hoy)).split("-").map(Number);
+    const pinta = v => {
+      if(v !== undefined){ act = v; if(v && !hora) [ano, mes] = v.split("-").map(Number); }
+      if(hora){
+        const [H, M] = act ? act.split(":") : ["",""], b = (k,v,on) => `<button type="button" data-${k}="${v}" class="${on ? "on" : ""}">${k === "m" ? ":" : ""}${v}</button>`;
+        caja.innerHTML = `<b>Hora</b><div class="g">${Array.from({length:24}, (_,x) => b("h", d2(x), d2(x) === H)).join("")}</div><b>Minutos</b><div class="g">${Array.from({length:12}, (_,x) => b("m", d2(x*5), d2(x*5) === M)).join("")}</div><div class="p"><button type="button" data-v="">Borrar</button><button type="button" data-x>Hecho</button></div>`;
+      } else {
+        const hueco = (new Date(ano, mes-1, 1).getDay() + 6) % 7, tot = new Date(ano, mes, 0).getDate(), y = new Date().getFullYear(), ys = []; for(let a = op.nac ? y : Math.max(y+3, ano); a >= Math.min(op.nac ? y-80 : y-5, ano); a--) ys.push(a);
+        caja.innerHTML = `<div class="c"><button type="button" data-p="-1" aria-label="Mes anterior">‹</button><select aria-label="Mes">${Array.from({length:12}, (_,x) => `<option value="${x+1}" ${x+1 === mes ? "selected" : ""}>${mayus(new Date(2024,x,1).toLocaleDateString("es-ES",{month:"long"}))}</option>`).join("")}</select><select aria-label="Año">${ys.map(a => `<option ${a === ano ? "selected" : ""}>${a}</option>`).join("")}</select><button type="button" data-p="1" aria-label="Mes siguiente">›</button></div>
+          <div class="g">${"LMXJVSD".split("").map(x => `<i>${x}</i>`).join("")}${"<span></span>".repeat(hueco)}${Array.from({length:tot}, (_,x) => { const f = `${ano}-${d2(mes)}-${d2(x+1)}`; return `<button type="button" data-v="${f}" class="${f === act ? "on" : f === hoy ? "hoy" : ""}">${x+1}</button>`; }).join("")}</div>
+          <div class="p"><button type="button" data-v="">Borrar</button>${op.nac ? "" : `<button type="button" data-v="${hoy}">Hoy</button>`}</div>`;
+        const [sm, sa] = caja.querySelectorAll("select"); sm.onchange = () => { mes = +sm.value; pinta(); }; sa.onchange = () => { ano = +sa.value; pinta(); };
+      }
+      colocaSel();
+    };
+    caja.addEventListener("click", e => {
+      const t = e.target.closest("button"), D = t && t.dataset; if(!t) return;
+      if("x" in D) return cierraSel();
+      if(D.p){ mes += +D.p; if(mes < 1){ mes = 12; ano--; } if(mes > 12){ mes = 1; ano++; } return pinta(); }
+      if("v" in D){ cierraSel(); return elige(D.v); }
+      const [H, M] = act ? act.split(":") : ["12","00"]; elige(D.h ? `${D.h}:${M}` : `${H}:${D.m}`); if(D.m) cierraSel(); else pinta(lee(obj[key]));
+    });
+    document.body.appendChild(caja); selAbierto = {i, caja, pinta}; pinta();
+  };
+  i.addEventListener("click", abre);
+  Object.defineProperty(w, "value", {get:() => lee(obj[key]), set:v => { obj[key] = v ? ve(lee(v)) : ""; pon(); }});
+  pon(); return w;
+}
+function fechaInput(obj, key, op){ return campoTiempo(obj, key, op || {}); }
+function horaInput(obj, key){ return campoTiempo(obj, key, {hora:true}); }
+// Campo suelto, sin dato detrás (rangos "desde / hasta"): se lee con .value en AAAA-MM-DD
+function fechaSuelta(){ return campoTiempo({v:""}, "v", {iso:true, dia:true}); }
 
 // ===================================================================
 // MI CLUB: configuración inicial y ajustes
