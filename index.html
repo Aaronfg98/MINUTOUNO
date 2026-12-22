@@ -561,37 +561,61 @@ body.con-papel{background:#fff!important}
 body.con-papel #papel{display:block}
 @page{size:A4 portrait;margin:11mm 12mm 12mm}
 }
-#papel{font:10.5pt/1.4 Barlow,Arial,sans-serif;color:#14211b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#papel *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#papel .ses+.ses{break-before:page;page-break-before:always}
-#papel h1,#papel h2,#papel h3,#papel b.n{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
-#papel header{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:1.2mm solid #0b2a20}
-#papel header img{width:17mm;height:17mm;object-fit:contain}
-#papel header div{flex:1}#papel header h1{font-size:25pt}#papel header p{margin:1mm 0 0;font-size:11pt;color:#43544b}
-#papel header .club{flex:none;text-align:right;font-weight:600;max-width:58mm}
-#papel .meta{display:flex;margin:4mm 0;border:.3mm solid #b9c6bf;border-radius:1.5mm}
-#papel .meta div{flex:1;padding:2mm 3mm;border-left:.3mm solid #b9c6bf}#papel .meta div:first-child{border:0}
-#papel .meta span,#papel dt{display:block;font-size:8.5pt;color:#53645b}#papel .meta b{font-size:12pt;font-weight:600}
-#papel .obj{background:#e8f1ec;border-radius:1.5mm;padding:3mm 4mm;margin:0 0 4mm;font-size:12pt}#papel .obj b{font-weight:600}
-#papel h2{font-size:15pt;margin:5mm 0 2.5mm;break-after:avoid;page-break-after:avoid}
-#papel .plan{display:flex;gap:.8mm;margin-bottom:1mm}#papel .plan div{min-width:0;background:#0b6b43;color:#fff;padding:1.6mm 2mm;font-size:8.5pt;line-height:1.2;overflow:hidden}
-#papel .plan div:first-child{border-radius:1.5mm 0 0 1.5mm}#papel .plan div:last-child{border-radius:0 1.5mm 1.5mm 0}
-#papel .plan b{display:block;font-size:11pt}#papel .plan div:nth-child(even){background:#0f3d2c}#papel .plan span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#papel .tar{border:.3mm solid #b9c6bf;border-radius:1.5mm;margin-bottom:3.5mm;break-inside:avoid;page-break-inside:avoid}
-#papel .tar>.cab{display:flex;gap:3mm;align-items:center;padding:2mm 3mm;border-bottom:.3mm solid #b9c6bf;background:#f1f5f2}
-#papel .cab b.n{width:8mm;height:8mm;border-radius:50%;background:#0b2a20;color:#fff;font-size:14pt;display:grid;place-items:center;flex:none}
-#papel .cab div{flex:1}#papel .cab h3{font-size:15pt}#papel .cab small{font-size:9pt;color:#53645b}#papel .cab .min{flex:none;text-align:right;font-weight:600;font-size:12pt}#papel .cab .min small{display:block;font-weight:400}
-#papel .cue{display:grid;grid-template-columns:82mm 1fr;gap:4mm;padding:3mm}#papel .cue.solo{display:block}
-#papel .cue svg,#papel .cue img{width:100%;display:block;border-radius:1mm}#papel .cue img{max-height:62mm;object-fit:contain;object-position:left top}#papel .cue img+svg,#papel .cue svg+img{margin-top:2mm}
-#papel dl{margin:0}#papel dd{margin:0 0 2.2mm;white-space:pre-line}#papel dt{font-weight:600}
-#papel .eqs{display:grid;gap:3mm;break-inside:avoid;page-break-inside:avoid}#papel .tar .eqs{padding:0 3mm 3mm}
-#papel .eq{border:.3mm solid #b9c6bf;border-radius:1.2mm;overflow:hidden}#papel .eq b{display:flex;justify-content:space-between;color:#fff;padding:1mm 2mm;font-size:10pt}
-#papel .eq ol{list-style:none;margin:0;padding:1mm 2mm;font-size:10pt;columns:1}#papel .eq li{padding:.4mm 0}#papel .eq i{font-style:normal;font-weight:600;display:inline-block;width:6.5mm;color:#53645b}
-#papel .tar .eq ol{font-size:9.5pt}
-#papel .cierre{break-inside:avoid;page-break-inside:avoid}#papel .fila{margin:0 0 1.5mm}#papel .fila b{font-weight:600}
-#papel .rayas i{display:block;height:8mm;border-bottom:.25mm solid #b9c6bf}
-#papel footer{margin-top:5mm;padding-top:2mm;border-top:.3mm solid #b9c6bf;font-size:8.5pt;color:#53645b;display:flex;justify-content:space-between}
-#papel .eqs.dos ol{columns:2;column-gap:3mm}#papel .eq li{break-inside:avoid}
+.hojap{font:10.5pt/1.4 Barlow,Arial,sans-serif;color:#14211b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hojap *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hojap .ses+.ses{break-before:page;page-break-before:always}
+.hojap h1,.hojap h2,.hojap h3,.hojap b.n{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.hojap header{display:flex;align-items:center;gap:5mm;padding-bottom:4mm;border-bottom:1.2mm solid #0b2a20}
+.hojap header img{width:17mm;height:17mm;object-fit:contain}
+.hojap header div{flex:1}.hojap header h1{font-size:25pt}.hojap header p{margin:1mm 0 0;font-size:11pt;color:#43544b}
+.hojap header .club{flex:none;text-align:right;font-weight:600;max-width:58mm}
+.hojap .meta{display:flex;margin:4mm 0;border:.3mm solid #b9c6bf;border-radius:1.5mm}
+.hojap .meta div{flex:1;padding:2mm 3mm;border-left:.3mm solid #b9c6bf}.hojap .meta div:first-child{border:0}
+.hojap .meta span,.hojap dt{display:block;font-size:8.5pt;color:#53645b}.hojap .meta b{font-size:12pt;font-weight:600}
+.hojap .obj{background:#e8f1ec;border-radius:1.5mm;padding:3mm 4mm;margin:0 0 4mm;font-size:12pt}.hojap .obj b{font-weight:600}
+.hojap h2{font-size:15pt;margin:5mm 0 2.5mm;break-after:avoid;page-break-after:avoid}
+.hojap .plan{display:flex;gap:.8mm;margin-bottom:1mm}.hojap .plan div{min-width:0;background:#0b6b43;color:#fff;padding:1.6mm 2mm;font-size:8.5pt;line-height:1.2;overflow:hidden}
+.hojap .plan div:first-child{border-radius:1.5mm 0 0 1.5mm}.hojap .plan div:last-child{border-radius:0 1.5mm 1.5mm 0}
+.hojap .plan b{display:block;font-size:11pt}.hojap .plan div:nth-child(even){background:#0f3d2c}.hojap .plan span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hojap .tar{border:.3mm solid #b9c6bf;border-radius:1.5mm;margin-bottom:3.5mm;break-inside:avoid;page-break-inside:avoid}
+.hojap .tar>.cab{display:flex;gap:3mm;align-items:center;padding:2mm 3mm;border-bottom:.3mm solid #b9c6bf;background:#f1f5f2}
+.hojap .cab b.n{width:8mm;height:8mm;border-radius:50%;background:#0b2a20;color:#fff;font-size:14pt;display:grid;place-items:center;flex:none}
+.hojap .cab div{flex:1}.hojap .cab h3{font-size:15pt}.hojap .cab small{font-size:9pt;color:#53645b}.hojap .cab .min{flex:none;text-align:right;font-weight:600;font-size:12pt}.hojap .cab .min small{display:block;font-weight:400}
+.hojap .cue{display:grid;grid-template-columns:82mm 1fr;gap:4mm;padding:3mm}.hojap .cue.solo{display:block}
+.hojap .cue svg,.hojap .cue img{width:100%;display:block;border-radius:1mm}.hojap .cue img{max-height:62mm;object-fit:contain;object-position:left top}.hojap .cue img+svg,.hojap .cue svg+img{margin-top:2mm}
+.hojap dl{margin:0}.hojap dd{margin:0 0 2.2mm;white-space:pre-line}.hojap dt{font-weight:600}
+.hojap .eqs{display:grid;gap:3mm;break-inside:avoid;page-break-inside:avoid}.hojap .tar .eqs{padding:0 3mm 3mm}
+.hojap .eq{border:.3mm solid #b9c6bf;border-radius:1.2mm;overflow:hidden}.hojap .eq b{display:flex;justify-content:space-between;color:#fff;padding:1mm 2mm;font-size:10pt}
+.hojap .eq ol{list-style:none;margin:0;padding:1mm 2mm;font-size:10pt;columns:1}.hojap .eq li{padding:.4mm 0}.hojap .eq i{font-style:normal;font-weight:600;display:inline-block;width:6.5mm;color:#53645b}
+.hojap .tar .eq ol{font-size:9.5pt}
+.hojap .cierre{break-inside:avoid;page-break-inside:avoid}.hojap .fila{margin:0 0 1.5mm}.hojap .fila b{font-weight:600}
+.hojap .rayas i{display:block;height:8mm;border-bottom:.25mm solid #b9c6bf}
+.hojap footer{margin-top:5mm;padding-top:2mm;border-top:.3mm solid #b9c6bf;font-size:8.5pt;color:#53645b;display:flex;justify-content:space-between}
+.hojap .eqs.dos ol{columns:2;column-gap:3mm}.hojap .eq li{break-inside:avoid}
+.hojap .cv{--h:9mm}
+.hojap .due{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4mm;margin:4mm 0 0;text-align:center}
+.hojap .due div{display:grid;justify-items:center;gap:1.5mm;font-weight:600;font-size:13pt;line-height:1.15}.hojap .due img{width:17mm;height:17mm;object-fit:contain}.hojap .due i{font:700 17pt/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:#53645b}
+.hojap .cv header{padding-bottom:3mm}.hojap .cv .meta{margin:3.5mm 0 1mm}.hojap .cv .meta div{padding:1.6mm 2.6mm}
+.hojap .gr h2{font-size:12.5pt;margin:2.6mm 0 .6mm;color:#0b6b43}
+.hojap .jg{display:flex;align-items:center;gap:3mm;height:var(--h);border-bottom:.25mm solid #b9c6bf;break-inside:avoid;page-break-inside:avoid}
+.hojap .jg .ft{width:calc(var(--h) - 1mm);height:calc(var(--h) - 1mm);border-radius:50%;object-fit:cover;object-position:center top;flex:none;background:#e3ebe6;display:grid;place-items:center;font-size:8pt;font-weight:600;color:#53645b}
+.hojap .jg .dn{width:9mm;text-align:center;font:700 15pt/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;flex:none}
+.hojap .jg .nm{flex:1;font-size:12pt;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hojap .jg .fi{width:62mm;height:100%;border-left:.25mm solid #b9c6bf;padding:1mm 2mm;font-size:7.5pt;color:#8a9890;flex:none}
+.hojap .sinf{columns:2;column-gap:8mm}.hojap .sinf .gr h2{margin-top:0;padding-top:2.6mm}
+.hojap .bj{margin:3mm 0 0;padding:2mm 3mm;background:#f1f5f2;border-radius:1.5mm;font-size:9.5pt}
+.hojap .cv footer{margin-top:3mm}
+@media screen{
+.conv-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:#fff;border:1px solid #dfe5e1;border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.conv-bar b{font:700 25px/1.1 var(--hf)}.conv-bar p{margin:2px 0 0;color:var(--mut);font-size:14px}.conv-bar div{flex:1 1 220px}
+.conv-bar button,.sacar .ops~.modal-actions button{min-height:46px}
+.conv-bar button{padding:0 24px;font-size:15px;font-weight:600;border-radius:8px;border:1px solid #c3cec8;background:#fff;color:var(--ink)}.conv-bar button.p{background:var(--pri);border-color:var(--pri);color:#fff}.conv-bar button:disabled{opacity:.45;cursor:default}
+.sacar{max-width:820px!important}.sacar .dos-c{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
+.ops{display:grid;gap:4px}.ops label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}.ops input{width:20px;height:20px;accent-color:var(--pri);flex:none}
+.vista{background:#dfe5e1;border-radius:10px;padding:14px;max-height:60vh;overflow:auto}.vista .marco{margin:auto;background:#fff;box-shadow:0 2px 12px #0002;overflow:hidden}.vista .hojap{width:210mm;min-height:297mm;padding:11mm 12mm 12mm;transform-origin:0 0;background:#fff;color:#14211b}
+.vista>img{display:block;width:100%;max-width:400px;margin:auto;border-radius:6px}
+}
+@media screen and (max-width:640px){.sacar .dos-c{grid-template-columns:1fr;gap:12px}.ops{grid-template-columns:1fr 1fr}.vista{max-height:46vh;padding:10px}.conv-bar button{flex:1}}
 @media screen{
 .resu{background:#fff;border:1px solid #dfe5e1;border-radius:12px;padding:18px;margin-bottom:16px}
 .resu h3{font:700 23px/1.1 var(--hf);margin:0 0 12px}
@@ -2198,189 +2222,6 @@ function exportAlineacionPNG(m){
   link.click();
 }
 
-function exportConvocatoriaPNG(m){
-  const convocados = (m.lineup || []).filter(l => l.nombre && !["No convocado","Sancionado","Lesionado"].includes(l.estado));
-  const esVisitante = m.sede === "Visitante";
-  const W = 600;
-  const ITEM_H = 44;
-  const GROUP_H = 22; // altura de cada cabecera de grupo (PORTEROS, DEFENSAS…)
-  // Calcular cuántos grupos hay para sumar su altura al canvas
-  const POS_ORDER_PRE = {"Portero":0,"Defensa central":1,"Lateral derecho":1,"Lateral izquierdo":1,"Defensa":1,"Mediocentro defensivo":2,"Mediocentro":2,"Interior derecho":2,"Interior izquierdo":2,"Mediapunta":2,"Extremo derecho":2,"Extremo izquierdo":2,"Centrocampista":2,"Delantero centro":3,"Delantero":3};
-  const gruposUsados = new Set(convocados.map(l => { const p = DATA.plantilla.find(x=>x.nombre===l.nombre); return POS_ORDER_PRE[(p&&p.posicion)||""] ?? 4; }));
-  const numGrupos = gruposUsados.size;
-  // Cabecera dinámica: más alta si hay datos logísticos
-  const tieneLogistica = m.horaSalida || m.hora || m.lugarConcentracion || (esVisitante && m.campo);
-  const HEADER_H = tieneLogistica ? 160 : 120;
-  const FOOTER_H = 36;
-  // Altura total = cabecera + grupos + filas jugadores + pie
-  const H = HEADER_H + (numGrupos * GROUP_H) + (convocados.length * ITEM_H) + FOOTER_H + 10;
-  const canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d");
-
-  // Fondo
-  ctx.fillStyle = "#0d1b2a"; ctx.fillRect(0,0,W,H);
-
-  // Cabecera azul oscuro
-  ctx.fillStyle = "#0f3d2c"; ctx.fillRect(0,0,W,HEADER_H);
-  // Franja inferior de cabecera
-  ctx.fillStyle = "#0f1a40"; ctx.fillRect(0, HEADER_H-28, W, 28);
-
-  const crestSrc = DATA.clubCrest;
-  const drawHeader = () => {
-    const rival = m.rival || "Rival";
-    const jornada = m.jornada ? "J" + m.jornada + "  ·  " : "";
-    const sedeTag = esVisitante ? "✈️ VISITANTE" : "🏠 LOCAL";
-
-    // ── Nombre club (grande)
-    ctx.fillStyle = "#fff"; ctx.textAlign = "center";
-    ctx.font = "bold 24px Arial";
-    ctx.fillText((DATA.clubName||"Mi club").toUpperCase(), W/2, 34);
-
-    // ── vs Rival + sede
-    ctx.font = "15px Arial"; ctx.fillStyle = "#a8c8ff";
-    ctx.fillText(jornada + "vs " + rival + "  ·  " + sedeTag, W/2, 56);
-
-    // ── Fecha y hora partido
-    if(m.fecha || m.hora){
-      ctx.font = "13px Arial"; ctx.fillStyle = "#c8d8e8";
-      const partes = [];
-      if(m.fecha) partes.push(m.fecha);
-      if(m.hora)  partes.push("Partido: " + m.hora);
-      ctx.fillText(partes.join("  ·  "), W/2, 74);
-    }
-
-    // ── Bloque logístico: fondo semitransparente, fuente grande y clara
-    if(tieneLogistica){
-      const BX = 12, BW = W - 24;
-      let logY = (m.fecha || m.hora) ? 84 : 78;
-
-      // Dibuja una "tarjeta" por dato
-      function infoBox(icon, label, value, x, y, maxW){
-        // Fondo pastilla
-        ctx.fillStyle = "rgba(0,0,0,0.30)";
-        ctx.fillRect(x, y, maxW, 28);
-        // Icono + label en gris claro
-        ctx.font = "11px Arial"; ctx.fillStyle = "#90b8e0"; ctx.textAlign = "left";
-        ctx.fillText(icon + " " + label, x + 8, y + 11);
-        // Valor en blanco grande y negrita
-        ctx.font = "bold 16px Arial"; ctx.fillStyle = "#ffffff";
-        // Truncar si es muy largo
-        let val = String(value);
-        while(val.length > 2 && ctx.measureText(val).width > maxW - 14) val = val.slice(0,-1);
-        if(val !== String(value)) val += "…";
-        ctx.fillText(val, x + 8, y + 25);
-      }
-
-      const halfW = (BW - 8) / 2;
-
-      // Fila 1: citación/salida + hora partido (si aplica)
-      if(m.horaSalida){
-        const citLabel = esVisitante ? "HORA DE SALIDA" : "HORA DE CITACIÓN";
-        infoBox(esVisitante ? "🚌" : "⏰", citLabel, m.horaSalida, BX, logY, m.hora && m.fecha ? halfW : BW);
-        if(m.hora && m.fecha){
-          infoBox("⚽", "HORA PARTIDO", m.hora, BX + halfW + 8, logY, halfW);
-        }
-        logY += 36;
-      } else if(m.hora && m.fecha){
-        infoBox("⚽", "HORA PARTIDO", m.hora, BX, logY, BW);
-        logY += 36;
-      }
-
-      // Fila 2: lugar concentración (ancho completo)
-      if(m.lugarConcentracion){
-        infoBox("📍", "LUGAR DE CONCENTRACIÓN", m.lugarConcentracion, BX, logY, BW);
-        logY += 36;
-      }
-
-      // Fila 3 (solo visitante): campo
-      if(esVisitante && m.campo){
-        infoBox("🏟", "CAMPO", m.campo, BX, logY, BW);
-      }
-    }
-
-    // ── Franja inferior: CONVOCATORIA
-    ctx.fillStyle = "#5cb8ff"; ctx.font = "bold 13px Arial"; ctx.textAlign = "center";
-    ctx.fillText("⚽  CONVOCATORIA  —  " + convocados.length + " JUGADORES", W/2, HEADER_H - 9);
-
-    // Sort players like the printed sheet
-    const POS_ORDER = {"Portero":0,"Defensa central":1,"Lateral derecho":1,"Lateral izquierdo":1,"Defensa":1,"Mediocentro defensivo":2,"Mediocentro":2,"Interior derecho":2,"Interior izquierdo":2,"Mediapunta":2,"Extremo derecho":2,"Extremo izquierdo":2,"Centrocampista":2,"Delantero centro":3,"Delantero":3};
-    const POS_LABEL = {0:"🧤 PORTEROS",1:"🛡 DEFENSAS",2:"⚙️ CENTROCAMPISTAS",3:"⚽ DELANTEROS",4:"—"};
-    const POS_COLOR = {0:"#0b6b43",1:"#0f3d2c",2:"#3d5a4e",3:"#b3261e",4:"#333"};
-    const sorted = convocados.slice().sort((a,b)=>{
-      const pa=DATA.plantilla.find(x=>x.nombre===a.nombre), pb=DATA.plantilla.find(x=>x.nombre===b.nombre);
-      const oa=POS_ORDER[(pa&&pa.posicion)||""]??4, ob=POS_ORDER[(pb&&pb.posicion)||""]??4;
-      if(oa!==ob) return oa-ob;
-      return (parseInt((pa&&pa.dorsal)||"99")||99)-(parseInt((pb&&pb.dorsal)||"99")||99);
-    });
-
-    let y = HEADER_H;
-    let lastGroup = -1;
-    sorted.forEach((entry, i) => {
-      const p = DATA.plantilla.find(x=>x.nombre===entry.nombre);
-      const posOrder = POS_ORDER[(p&&p.posicion)||""]??4;
-      // Group header
-      if(posOrder !== lastGroup){
-        lastGroup = posOrder;
-        ctx.fillStyle = POS_COLOR[posOrder]||"#333";
-        ctx.fillRect(0, y, W, GROUP_H);
-        ctx.fillStyle="#fff"; ctx.font="bold 11px Arial"; ctx.textAlign="left";
-        ctx.fillText(POS_LABEL[posOrder]||"—", 16, y+GROUP_H-6);
-        y += GROUP_H;
-      }
-      // Row background
-      ctx.fillStyle = i%2===0 ? "#0f2236" : "#122438";
-      ctx.fillRect(0, y, W, ITEM_H);
-      // Dorsal badge
-      const dorsal = (p&&p.dorsal)||"·";
-      ctx.fillStyle="#0f3d2c"; ctx.beginPath(); ctx.arc(32, y+ITEM_H/2, 16, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle="#fff"; ctx.font="bold 13px Arial"; ctx.textAlign="center";
-      ctx.fillText(dorsal, 32, y+ITEM_H/2+5);
-      // Nombre
-      ctx.fillStyle="#fff"; ctx.font="bold 15px Arial"; ctx.textAlign="left";
-      const apellido = (entry.nombre||"").toUpperCase();
-      ctx.fillText(apellido, 58, y+ITEM_H/2+5);
-      // Posición
-      const posLabel = (p&&p.posicion)||"";
-      if(posLabel){
-        ctx.font="11px Arial"; ctx.fillStyle="#7cb8e8";
-        ctx.textAlign="right"; ctx.fillText(posLabel, W-16, y+ITEM_H/2+5);
-      }
-      // Divider
-      ctx.strokeStyle="rgba(255,255,255,0.06)"; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(16,y+ITEM_H); ctx.lineTo(W-16,y+ITEM_H); ctx.stroke();
-      y += ITEM_H;
-    });
-
-    // Footer
-    const now = new Date(); const hh=String(now.getHours()).padStart(2,"0"), mm=String(now.getMinutes()).padStart(2,"0");
-    ctx.fillStyle="#7cb8e8"; ctx.font="10px Arial"; ctx.textAlign="center";
-    ctx.fillText("Generado con Rivales App · "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+" "+hh+":"+mm, W/2, H-10);
-
-    // Descarga
-    const rival2=(m.rival||"rival").replace(/[^a-zA-Z0-9]/g,"_");
-    const fecha2=(m.fecha||"").replace(/\//g,"-");
-    const link=document.createElement("a");
-    link.download="convocatoria_"+rival2+"_"+(fecha2||Date.now())+".png";
-    link.href=canvas.toDataURL("image/png");
-    link.click();
-  };
-
-  if(crestSrc){
-    const img = new window.Image();
-    img.onload = () => {
-      // Escudo en esquina superior DERECHA (no interfiere con texto ni info boxes)
-      const cSize = 52;
-      const cX = W - cSize - 10;
-      ctx.drawImage(img, cX, 8, cSize, cSize);
-      drawHeader();
-    };
-    img.onerror = drawHeader;
-    img.src = crestSrc;
-  } else {
-    drawHeader();
-  }
-}
 
 function renderAlineacionEditor(m){
   const container = document.createElement("div");
@@ -4666,184 +4507,6 @@ function renderSidebarPartidoSelector(titulo){
 // ===================================================================
 // CONVOCATORIA PNG — lista de convocados para compartir antes del partido
 // ===================================================================
-function exportConvocatoriaPNG(m){
-  const clubNombre = DATA.clubName || "Mi club";
-  const rival      = m.rival || "Rival";
-  const fecha      = m.fecha ? new Date(m.fecha + "T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}) : "";
-  const hora       = m.hora  || "";
-  const jornada    = m.jornada ? `Jornada ${m.jornada}` : (m.tipo || "Liga");
-
-  // Estados que EXCLUYEN al jugador de la convocatoria
-  const EXCLUIDOS = new Set(["No convocado","Lesionado","Sancionado","Descanso técnico"]);
-
-  // Helper para buscar dorsal en la plantilla
-  function dorsal(nombre){
-    const p = (DATA.plantilla||[]).find(x => x.nombre && x.nombre.trim().toLowerCase() === (nombre||"").trim().toLowerCase());
-    return p ? (p.dorsal || p.num || "") : "";
-  }
-
-  // Separar titulares y banquillo
-  const TITU_ESTADOS = new Set(["Titular"]);
-  const BANQ_ESTADOS = new Set(["Suplente (entró)","Banquillo (no jugó)"]);
-
-  const lineup = (m.lineup || []).filter(l => l.nombre && !EXCLUIDOS.has(l.estado || ""));
-  let titulares = lineup.filter(l => TITU_ESTADOS.has(l.estado));
-  let banquillo = lineup.filter(l => BANQ_ESTADOS.has(l.estado));
-
-  // Si no hay estados definidos, tomar todos por orden
-  if(titulares.length === 0 && banquillo.length === 0){
-    titulares = lineup.slice(0, 11);
-    banquillo = lineup.slice(11);
-  }
-
-  // Todos los convocados ordenados solo por dorsal (sin revelar quién es titular)
-  const byDorsal = (a,b) => (parseInt(dorsal(a.nombre))||99) - (parseInt(dorsal(b.nombre))||99);
-  const convocados = [...titulares, ...banquillo].sort(byDorsal);
-  const nConv      = convocados.length;
-
-  // ── LAYOUT: 1 columna, sin secciones ──
-  const W      = 520;
-  const ROW_H  = 36;
-  const HDR_H  = 220;
-  const INFO_H = 44;
-  const GAP    = 12;
-  const LIST_H = 26 + nConv * ROW_H + GAP * 2;
-  const FOOT_H = 38;
-  // La franja info puede ser de 2 líneas si hay hora de citación Y hora de partido
-  const dobleInfo = !!(m.horaSalida && m.hora);
-  const H = HDR_H + (dobleInfo ? 58 : INFO_H) + LIST_H + FOOT_H;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d");
-
-  function draw(logoImg){
-    // ── FONDO ──
-    const grad = ctx.createLinearGradient(0,0,0,H);
-    grad.addColorStop(0,   "#0b1530");
-    grad.addColorStop(0.45,"#0f3d2c");
-    grad.addColorStop(1,   "#0b1530");
-    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
-
-    // Borde dorado superior
-    ctx.fillStyle = "#f59e0b"; ctx.fillRect(0,0,W,5);
-
-    // ── ESCUDO ──
-    const LOGO_S = 86;
-    const logoX  = W/2 - LOGO_S/2;
-    const logoY  = 18;
-    if(logoImg){
-      // Halo
-      ctx.save();
-      ctx.shadowColor = "rgba(245,158,11,0.4)"; ctx.shadowBlur = 18;
-      ctx.beginPath(); ctx.arc(W/2, logoY + LOGO_S/2, LOGO_S/2 + 5, 0, Math.PI*2);
-      ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
-      ctx.restore();
-      ctx.drawImage(logoImg, logoX, logoY, LOGO_S, LOGO_S);
-    }
-
-
-    // Nombre del club — auto-reduce si es largo
-    ctx.textAlign = "center";
-    const clubText = clubNombre.toUpperCase();
-    let clubSz = 20;
-    ctx.font = "bold " + clubSz + "px Arial";
-    while(clubSz > 12 && ctx.measureText(clubText).width > W - 40){ clubSz--; ctx.font = "bold " + clubSz + "px Arial"; }
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(clubText, W/2, logoY + LOGO_S + 22);
-
-    // "vs RIVAL" — auto-reduce si es largo
-    ctx.textAlign = "center";
-    ctx.font = "13px Arial"; ctx.fillStyle = "rgba(255,255,255,0.45)";
-    ctx.fillText("CONVOCATORIA  ·  vs", W/2, logoY + LOGO_S + 46);
-    const rivalText = rival.toUpperCase();
-    let rivalSz = 24;
-    ctx.font = "bold " + rivalSz + "px Arial";
-    while(rivalSz > 13 && ctx.measureText(rivalText).width > W - 40){ rivalSz--; ctx.font = "bold " + rivalSz + "px Arial"; }
-    ctx.fillStyle = "#eef4f0"; ctx.textAlign = "center";
-    ctx.fillText(rivalText, W/2, logoY + LOGO_S + 74);
-
-    // ── FRANJA INFO (2 líneas si hay citación) ──
-    const horaCitacion = m.horaSalida || "";
-    const esVisitante  = m.sede === "Visitante";
-    const citLabel     = esVisitante ? "Hora de salida" : "Hora de citación";
-    const dobleLinea   = !!(horaCitacion && hora);
-    const INFO_H2      = dobleLinea ? 58 : INFO_H;
-    ctx.fillStyle = "#f59e0b"; ctx.fillRect(0, HDR_H, W, INFO_H2);
-    ctx.textAlign = "center"; ctx.fillStyle = "#1a0f00";
-
-    let linea1 = jornada;
-    if(fecha) linea1 += "  ·  " + fecha.charAt(0).toUpperCase() + fecha.slice(1);
-
-    if(dobleLinea){
-      ctx.font = "bold 13px Arial"; ctx.fillText(linea1, W/2, HDR_H + 20);
-      ctx.font = "bold 13px Arial";
-      ctx.fillText(`${citLabel}: ${horaCitacion}h   ·   Partido: ${hora}h`, W/2, HDR_H + 42);
-    } else {
-      if(hora)         linea1 += "  ·  " + hora + "h";
-      if(horaCitacion) linea1 += "  ·  " + citLabel + ": " + horaCitacion + "h";
-      ctx.font = "bold 13px Arial"; ctx.fillText(linea1, W/2, HDR_H + 28);
-    }
-
-    // ── LISTA DE CONVOCADOS (orden dorsal, sin titular/banquillo) ──
-    let curY = HDR_H + INFO_H2 + GAP;
-
-    // Cabecera lista
-    ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fillRect(0, curY, W, 24);
-    ctx.textAlign = "center"; ctx.font = "bold 10px Arial"; ctx.fillStyle = "#f59e0b";
-    ctx.fillText(`CONVOCADOS (${nConv})`, W/2, curY + 16);
-    curY += 26;
-
-    convocados.forEach((p, i) => {
-      // Fila alterna
-      if(i % 2 === 0){
-        ctx.fillStyle = "rgba(255,255,255,0.035)"; ctx.fillRect(0, curY, W, ROW_H);
-      }
-
-      // Dorsal
-      const d = String(dorsal(p.nombre) || "").padStart(2," ");
-      ctx.textAlign = "right"; ctx.font = "bold 14px Arial"; ctx.fillStyle = "#f59e0b";
-      ctx.fillText(d, 50, curY + ROW_H - 11);
-
-      // Separador vertical
-      ctx.strokeStyle = "rgba(245,158,11,0.2)"; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(55, curY + 7); ctx.lineTo(55, curY + ROW_H - 7); ctx.stroke();
-
-      // Nombre
-      let nombre = p.nombre || "";
-      ctx.textAlign = "left"; ctx.font = "15px Arial"; ctx.fillStyle = "#eef4f0";
-      const maxNW = W - 70;
-      if(ctx.measureText(nombre).width > maxNW){
-        ctx.font = "13px Arial";
-        while(nombre.length > 4 && ctx.measureText(nombre + "…").width > maxNW) nombre = nombre.slice(0,-1);
-        nombre += "…";
-      }
-      ctx.fillText(nombre, 62, curY + ROW_H - 11);
-
-      curY += ROW_H;
-    });
-
-    // Total
-    ctx.textAlign = "center"; ctx.font = "11px Arial"; ctx.fillStyle = "rgba(255,255,255,0.3)";
-    ctx.fillText(`${nConv} convocados`, W/2, curY + 4);
-
-    // ── PIE ──
-    ctx.fillStyle = "#f59e0b"; ctx.fillRect(0, H - FOOT_H, W, FOOT_H);
-    ctx.textAlign = "center"; ctx.fillStyle = "#1a0f00"; ctx.font = "bold 13px Arial";
-    ctx.fillText(clubNombre.toUpperCase(), W/2, H - FOOT_H + 25);
-
-    // Descargar
-    const link = document.createElement("a");
-    link.download = `convocatoria_${(rival||"partido").replace(/\s+/g,"_")}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  }
-
-  const logoSrc = DATA.clubLogo || "";
-  if(logoSrc){ const img = new Image(); img.onload = ()=>draw(img); img.onerror = ()=>draw(null); img.src = logoSrc; }
-  else draw(null);
-}
-
 // PIZARRA TÁCTICA PNG — once inicial en el campo según formación
 // ===================================================================
 function exportPizarraPNG(m){
@@ -5718,67 +5381,17 @@ function renderContentConvocatoria(){
     return;
   }
 
-  const printRow = document.createElement("div"); printRow.className = "no-print";
-  printRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;";
-  const printLabel = document.createElement("span"); printLabel.style.cssText = "font-size:12px;font-weight:700;color:var(--navy);";
-  printLabel.textContent = "🖨 Imprimir convocatoria:";
-  printRow.appendChild(printLabel);
-
-  // Botón PNG compartir (solo lista de nombres, sin revelar el once)
-  const convPngBtn = document.createElement("button");
-  const hasConvPng = (m.lineup || []).some(l => l.nombre && !["No convocado","Lesionado","Sancionado","Descanso técnico"].includes(l.estado || ""));
-  convPngBtn.textContent = "📲 Compartir PNG";
-  convPngBtn.title = "Genera una imagen con la lista de convocados para compartir por WhatsApp (sin mostrar el once titular)";
-  convPngBtn.style.cssText = "background:#2b6f77;color:#fff;padding:6px 14px;font-weight:700;border-radius:6px;font-size:12px;";
-  convPngBtn.disabled = !hasConvPng || !m.rival;
-  if(!hasConvPng || !m.rival) convPngBtn.style.opacity = "0.45";
-  convPngBtn.onclick = () => exportConvocatoriaPNG(m);
-  printRow.appendChild(convPngBtn);
-  [
-    ["Con foto y número", "conv-foto-num"],
-    ["Con foto y sin número", "conv-foto-sinnum"],
-    ["Sin foto (solo número y nombre)", "conv-sin-foto"],
-    ["Sin número (solo nombre)", "conv-sin-num"]
-  ].forEach(([label, mode]) => {
-    const btn = document.createElement("button");
-    btn.style.cssText = "background:var(--navy);color:#fff;padding:6px 12px;font-weight:700;border-radius:6px;font-size:12px;";
-    btn.textContent = label;
-    btn.onclick = () => {
-      const m = DATA.partidos.find(p => p.id === DATA.selectedPartidoId);
-      if(!m){ alert('Selecciona un partido primero'); return; }
-      // Build hoja NOW (before beforeprint, for iOS compatibility)
-      window._setPrintMode(mode);
-      window._printMode = mode;
-      document.body.classList.add('print-conv-only');
-      const newHoja = buildHojaConvocatoriaPrintable(m);
-      const oldHoja = document.querySelector('.hoja-conv');
-      if(oldHoja){ oldHoja.parentNode.replaceChild(newHoja, oldHoja); }
-      else { document.getElementById('content').appendChild(newHoja); }
-      window.print();
-    };
-    printRow.appendChild(btn);
-  });
-  // 📤 Export convocatoria PNG
-  const waBtnConv = document.createElement("button");
-  waBtnConv.style.cssText = "background:#0b6b43;color:#fff;font-weight:700;padding:6px 14px;border-radius:6px;font-size:12px;border:none;cursor:pointer;";
-  waBtnConv.textContent = "📤 Imagen para WhatsApp";
-  waBtnConv.title = "Genera un PNG con la convocatoria para compartir por WhatsApp";
-  waBtnConv.onclick = () => {
-    const mat = DATA.partidos.find(p => p.id === DATA.selectedPartidoId);
-    if(!mat){ alert("Selecciona un partido primero"); return; }
-    exportConvocatoriaPNG(mat);
-  };
-  printRow.appendChild(waBtnConv);
-  content.appendChild(printRow);
+  content.appendChild(barraConv(m));
 
   // ---- Datos logísticos editables ----
-  content.appendChild(sectionTitle("Datos del partido (se imprimirán en la hoja)", "navy"));
+  content.appendChild(sectionTitle("Datos de la citación", "navy"));
   const logGrid = document.createElement("div"); logGrid.className = "grid5 no-print";
   logGrid.appendChild(makeCard("Jornada", textInput(m,"jornada")));
   logGrid.appendChild(makeCard("Hora del partido", textInput(m,"hora","HH:MM")));
   logGrid.appendChild(makeCard("Hora de citación", textInput(m,"horaSalida","HH:MM")));
   logGrid.appendChild(makeCard("Lugar de concentración", textInput(m,"lugarConcentracion")));
   logGrid.appendChild(makeCard("Campo", textInput(m,"campo")));
+  const gPrev = golesDe(m); logGrid.addEventListener("change", () => { if(gPrev.length) fijarGoles(m, gPrev); syncLiga(m); content.querySelector(".conv-bar")?.replaceWith(barraConv(m)); });
   content.appendChild(logGrid);
 
   // ---- Picker de jugadores ----
@@ -6003,157 +5616,7 @@ function renderContentConvocatoria(){
     content.appendChild(noConvCard);
   }
 
-  // ---- Hoja imprimible (oculta en pantalla, visible solo al imprimir) ----
-  content.appendChild(buildHojaConvocatoriaPrintable(m));
 }
-
-function buildHojaConvocatoriaPrintable(m){
-  const hoja = document.createElement("div"); hoja.className = "hoja-conv";
-  const rivalTeam = findRivalTeam(m.rival);
-
-  // ---- Header: escudos + datos logísticos ----
-  const head = document.createElement("div"); head.className = "hoja-teams"; head.style.marginBottom = "16px";
-  function teamCol(crest, name){
-    const col = document.createElement("div"); col.className = "hoja-team";
-    const crestHtml = crest
-      ? `<img src="${crest}">`
-      : `<svg viewBox="0 0 60 70" width="52" height="60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M30 2 L58 14 L58 36 C58 52 44 64 30 68 C16 64 2 52 2 36 L2 14 Z" fill="#e8eaf0" stroke="#9fa8c0" stroke-width="2"/>
-          <text x="30" y="42" text-anchor="middle" font-size="22" fill="#9fa8c0" font-family="Arial">?</text>
-        </svg>`;
-    col.innerHTML = `<div class="hoja-crest">${crestHtml}</div><div>${escapeHtml(name||"")}</div>`;
-    return col;
-  }
-  const esVisitante = m.sede === "Visitante";
-  const nosotrosCol = teamCol(DATA.clubCrest, DATA.clubName || "Mi club");
-  const rivalCol = teamCol(rivalTeam ? rivalTeam.crest : null, m.rival || "Rival");
-  const mid = document.createElement("div"); mid.className = "hoja-mid";
-  mid.innerHTML = `<div style="font-size:18px;font-weight:900;color:#0f3d2c;">CONVOCATORIA</div>
-    <div style="font-size:13px;color:#555;">${m.jornada ? "Jornada " + escapeHtml(m.jornada) + " · " : ""}${m.competicion ? escapeHtml(m.competicion) : escapeHtml(m.tipo||"Liga")}${esVisitante ? " · ✈️ Visitante" : " · 🏠 Local"}</div>`;
-  // When visitor: rival on left (home), us on right (away)
-  if(esVisitante){ head.appendChild(rivalCol); head.appendChild(mid); head.appendChild(nosotrosCol); }
-  else { head.appendChild(nosotrosCol); head.appendChild(mid); head.appendChild(rivalCol); }
-  hoja.appendChild(head);
-
-  // ---- Datos logísticos ----
-  const infoGrid = document.createElement("div"); infoGrid.className = "hoja-info-grid";
-  [["Fecha", m.fecha], ["Hora partido", m.hora], ["Hora de citación", m.horaSalida],
-   ["Lugar de concentración", m.lugarConcentracion], ["Campo", m.campo]
-  ].forEach(([label, val]) => {
-    const cell = document.createElement("div"); cell.className = "hoja-info-cell";
-    cell.innerHTML = `<div class="hoja-info-label">${label}</div><div class="hoja-info-val">${escapeHtml(val||"—")}</div>`;
-    infoGrid.appendChild(cell);
-  });
-  hoja.appendChild(infoGrid);
-
-  // ---- Player list — adapt columns based on print mode ----
-  const convPrintMode = window._printMode || "conv-foto-num";
-  const showFoto = convPrintMode !== "conv-sin-foto" && convPrintMode !== "conv-sin-num";
-  const showNum  = convPrintMode !== "conv-sin-num" && convPrintMode !== "conv-foto-sinnum";
-  const convocados = m.lineup.filter(l => l.nombre && !["No convocado","Sancionado","Lesionado"].includes(l.estado));
-  const titulares = convocados.filter(l => ["Titular","Suplente (entró)","Banquillo (no jugó)","Descanso técnico",""].includes(l.estado));
-
-  function buildPlayerTable(entries, titulo){
-    const wrap = document.createElement("div"); wrap.style.marginBottom = "14px";
-    const th = document.createElement("div"); th.className = "hoja-subtitle"; th.textContent = titulo; wrap.appendChild(th);
-    const table = document.createElement("table"); table.className = "hoja-conv-table";
-    // Build colgroup and header based on mode
-    let colgroup = "<colgroup>";
-    let thead = "<tr class='hoja-conv-thead'>";
-    if(showFoto){ colgroup += '<col style="width:52px">'; thead += "<th>FOTO</th>"; }
-    if(showNum){  colgroup += '<col style="width:38px">'; thead += "<th>Nº</th>"; }
-    colgroup += "<col>"; thead += "<th>NOMBRE</th>";
-    colgroup += '<col style="width:120px">'; thead += "<th>FIRMA</th>";
-    colgroup += "</colgroup>"; thead += "</tr>";
-    table.innerHTML = colgroup + thead;
-    // Sort entries by position group: GK → DEF → MID → FWD → others
-    const POS_ORDER = {
-      "Portero":0,
-      "Defensa central":1,"Lateral derecho":1,"Lateral izquierdo":1,"Defensa":1,
-      "Mediocentro defensivo":2,"Mediocentro":2,"Interior derecho":2,"Interior izquierdo":2,
-      "Mediapunta":2,"Extremo derecho":2,"Extremo izquierdo":2,"Centrocampista":2,
-      "Delantero centro":3,"Delantero":3
-    };
-    const POS_LABEL = {0:"🧤 PORTEROS", 1:"🛡 DEFENSAS", 2:"⚙️ CENTROCAMPISTAS", 3:"⚽ DELANTEROS", 4:"—", 5:"👥 FILIAL / JUVENIL"};
-    const getOrder = (entry) => {
-      if((m.convocadosInvitados||[]).some(i => i.nombre.trim().toLowerCase() === (entry.nombre||"").trim().toLowerCase())) return 5;
-      const p = DATA.plantilla.find(x => x.nombre && x.nombre.trim().toLowerCase() === (entry.nombre||"").trim().toLowerCase());
-      const pos = (p && p.posicion) || entry.puestoPrincipal || "";
-      return POS_ORDER[pos] !== undefined ? POS_ORDER[pos] : 4;
-    };
-    entries = entries.slice().sort((a,b) => {
-      const oa = getOrder(a), ob = getOrder(b);
-      if(oa !== ob) return oa - ob;
-      const pa = DATA.plantilla.find(x=>x.nombre===(a.nombre||"")), pb = DATA.plantilla.find(x=>x.nombre===(b.nombre||""));
-      return (parseInt((pa&&pa.dorsal)||"99")||99) - (parseInt((pb&&pb.dorsal)||"99")||99);
-    });
-    let lastGroup = -1;
-    const colSpan = (showFoto ? 1 : 0) + (showNum ? 1 : 0) + 2; // foto+num+nombre+firma
-    entries.forEach(entry => {
-      const entryGroup = getOrder(entry);
-      if(entryGroup !== lastGroup){
-        lastGroup = entryGroup;
-        const groupRow = document.createElement("tr");
-        const groupTd = document.createElement("td"); groupTd.colSpan = colSpan;
-        groupTd.style.cssText = "background:#0f3d2c;color:#fff;font-weight:800;font-size:10px;padding:3px 8px;letter-spacing:1px;";
-        groupTd.textContent = POS_LABEL[entryGroup] || "—";
-        groupRow.appendChild(groupTd); table.appendChild(groupRow);
-      }
-      const p = DATA.plantilla.find(x => x.nombre && x.nombre.trim().toLowerCase() === (entry.nombre||"").trim().toLowerCase());
-      const foto = p && p.foto;
-      const dorsal = p && p.dorsal ? p.dorsal : "";
-      const tr = document.createElement("tr");
-      if(showFoto){
-        const tdFoto = document.createElement("td"); tdFoto.style.cssText = "text-align:center;vertical-align:middle;padding:3px 5px;";
-        if(foto){
-          const fCirc = document.createElement("div");
-          fCirc.style.cssText = "width:44px;height:44px;border-radius:50%;background:#cfd5e0 no-repeat center top/cover;border:2px solid #0f3d2c;margin:0 auto;";
-          fCirc.style.backgroundImage = `url("${foto}")`;
-          tdFoto.appendChild(fCirc);
-        } else {
-          tdFoto.innerHTML = `<div style="width:44px;height:44px;border-radius:50%;background:#e0e5f0;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto;">👤</div>`;
-        }
-        tr.appendChild(tdFoto);
-      }
-      if(showNum){
-        const tdNum = document.createElement("td"); tdNum.style.cssText = "font-weight:800;text-align:center;font-size:14px;"; tdNum.textContent = dorsal; tr.appendChild(tdNum);
-      }
-      const tdNom = document.createElement("td"); tdNom.style.cssText = "font-weight:700;font-size:12px;";
-      const invEntry = (m.convocadosInvitados||[]).find(i => i.nombre.trim().toLowerCase() === (entry.nombre||"").trim().toLowerCase());
-      if(invEntry && invEntry.sinNombre){ tdNom.innerHTML = `<span style="background:#2b6f77;color:#fff;border-radius:3px;padding:2px 8px;font-size:12px;font-weight:800;letter-spacing:1px;">${escapeHtml(((invEntry.equipo||"Filial").startsWith("Juvenil")?"Juvenil":(invEntry.equipo||"Filial")).toUpperCase())}</span>`; }
-      else if(invEntry){ tdNom.innerHTML = `${escapeHtml(entry.nombre)} <span style="background:#2b6f77;color:#fff;border-radius:3px;padding:0 4px;font-size:9px;font-weight:700;vertical-align:middle;">${escapeHtml(invEntry.equipo)}</span>`; }
-      else { tdNom.textContent = entry.nombre; }
-      tr.appendChild(tdNom);
-      const tdFirma = document.createElement("td"); tdFirma.style.borderLeft = "2px solid #ccc"; tr.appendChild(tdFirma);
-      table.appendChild(tr);
-    });
-    if(entries.length === 0){
-      const tr = document.createElement("tr"); tr.innerHTML = `<td colspan="4" style="text-align:center;color:#888;font-style:italic;padding:10px;">Sin jugadores</td>`;
-      table.appendChild(tr);
-    }
-    wrap.appendChild(table);
-    return wrap;
-  }
-  hoja.appendChild(buildPlayerTable(titulares, "JUGADORES CONVOCADOS"));
-
-  // low-availability players
-  const bajas = m.lineup.filter(l => l.nombre && ["Sancionado","Lesionado","No convocado"].includes(l.estado));
-  if(bajas.length > 0){
-    const bajasDiv = document.createElement("div"); bajasDiv.style.marginTop = "12px";
-    const bajasTitle = document.createElement("div"); bajasTitle.className = "hoja-subtitle"; bajasTitle.textContent = "BAJAS / NO DISPONIBLES"; bajasDiv.appendChild(bajasTitle);
-    const bajasTable = document.createElement("table"); bajasTable.className = "hoja-conv-table";
-    bajasTable.innerHTML = `<tr class="hoja-conv-thead"><th>Nº</th><th>NOMBRE</th><th>MOTIVO</th></tr>`;
-    bajas.forEach(entry => {
-      const p = DATA.plantilla.find(x => x.nombre && x.nombre.trim().toLowerCase() === entry.nombre.trim().toLowerCase());
-      bajasTable.innerHTML += `<tr><td style="text-align:center;">${escapeHtml(p&&p.dorsal||"")}</td><td>${escapeHtml(entry.nombre)}</td><td style="color:var(--red);">${escapeHtml(entry.estado)}</td></tr>`;
-    });
-    bajasDiv.appendChild(bajasTable);
-    hoja.appendChild(bajasDiv);
-  }
-
-  return hoja;
-}
-
 
 function buildFormToks(formKey, isRival){
   const defs = {"4-4-2": [[0.0, [50]], [0.25, [15, 37, 63, 85]], [0.58, [15, 37, 63, 85]], [0.88, [35, 65]]], "4-3-3": [[0.0, [50]], [0.25, [15, 37, 63, 85]], [0.57, [22, 50, 78]], [0.85, [15, 50, 85]]], "3-5-2": [[0.0, [50]], [0.25, [22, 50, 78]], [0.52, [8, 28, 50, 72, 92]], [0.85, [35, 65]]], "4-2-3-1": [[0.0, [50]], [0.23, [15, 37, 63, 85]], [0.48, [33, 67]], [0.67, [15, 50, 85]], [0.9, [50]]], "5-3-2": [[0.0, [50]], [0.22, [8, 28, 50, 72, 92]], [0.55, [22, 50, 78]], [0.85, [35, 65]]], "4-1-4-1": [[0.0, [50]], [0.22, [15, 37, 63, 85]], [0.42, [50]], [0.65, [10, 35, 65, 90]], [0.9, [50]]], "3-4-3": [[0.0, [50]], [0.24, [22, 50, 78]], [0.52, [12, 36, 64, 88]], [0.85, [15, 50, 85]]]};
@@ -10461,18 +9924,6 @@ document.getElementById("fileInput").addEventListener("change", (e) => {
         }
       }
     }
-    else if(_printMode === 'conv' || _printMode === 'conv-foto-num' || _printMode === 'conv-foto-sinnum' || _printMode === 'conv-sin-foto' || _printMode === 'conv-sin-num'){
-      document.body.classList.add('print-conv-only');
-      if(typeof buildHojaConvocatoriaPrintable === 'function' && DATA && DATA.partidos){
-        const selectedPartido = DATA.partidos.find(p => p.id === DATA.selectedPartidoId);
-        if(selectedPartido){
-          const newHoja = buildHojaConvocatoriaPrintable(selectedPartido);
-          const oldHoja = document.querySelector('.hoja-conv');
-          if(oldHoja){ oldHoja.parentNode.replaceChild(newHoja, oldHoja); }
-          else { document.getElementById('content').appendChild(newHoja); }
-        }
-      }
-    }
     else if(_printMode === 'hoja'){
       document.body.classList.add('hoja-only');
       const selPartido = DATA.partidos.find(p => p.id === DATA.selectedPartidoId);
@@ -11049,7 +10500,7 @@ function pulir(raiz){
       if(k){ const e = document.createElement("i"); if(k[0] === "#"){ e.className = "dt"; e.style.background = k; } else e.className = k; f.append(e); } else if(t[i] === " ") i++; }
     f.append(t.slice(i)); n.replaceWith(f); });
   (raiz.matches("button") ? [raiz] : raiz.querySelectorAll("button")).forEach(b => {
-    if(b.closest("#pagehead,.hero,.pan,.aviso,.rail,.bottom,.mas") || b.id === "listToggle") return;
+    if(b.closest("#pagehead,.hero,.pan,.aviso,.rail,.bottom,.mas,.conv-bar,.sacar,.resu") || b.id === "listToggle") return;
     const bg = b.style.background || b.style.backgroundColor, t = b.textContent.replace(/^[\s↻↺]+/,"").trim(); let k = "";
     if(/^(Eliminar|Borrar|Vaciar|Limpiar|Quitar|✕ (Limpiar|Quitar|Eliminar))/.test(t)) k = "d";
     else if(/^(Imprimir|Compartir|Imagen|Tarjeta|Pizarra t|Exportar|Con foto|Sin |Guardar imagen|Duplicar|Importar|Repartir|Reparar|Personalizar|Resumen|Generar desde)/.test(t)) k = "s";
@@ -11107,7 +10558,7 @@ function sesionHTML(s){
   const jug = van.length ? `<div class="cierre"><h2>Jugadores</h2>${GR.map(g => con(g[0], disp.filter(n => gr(n) === g[1]))).join("")}${con("Sin posición", disp.filter(n => !GR.some(g => g[1] === gr(n))))}${con("Recuperación", rec)}${con("Tocados", toc)}</div>` : "";
   return `<article class="ses">${cabecera("Sesión " + lbl.global, lbl.mcNombre ? `${lbl.mcNombre}, sesión ${lbl.sesNumEnMc}` : "Entrenamiento")}<div class="meta">${meta.map(x => `<div><span>${x[0]}</span><b>${E(String(x[1]))}</b></div>`).join("")}</div>${txt(s.objetivo) ? `<p class="obj"><b>Objetivo:</b> ${E(s.objetivo)}</p>` : ""}${plan}${mat.length ? `<p class="fila" style="margin-top:3mm"><b>Material:</b> ${E(mat.join(", "))}</p>` : ""}${eq ? `<h2>Equipos</h2>${eq}` : ""}<h2>Tareas</h2>${tareas || '<div class="rayas"><i></i><i></i><i></i><i></i><i></i><i></i></div>'}${jug}<div class="cierre"><h2>Notas</h2>${txt(s.notaEntreno) ? `<p style="white-space:pre-line;margin:0">${E(s.notaEntreno)}</p>` : '<div class="rayas"><i></i><i></i></div>'}</div>${pie(`${DATA.clubName} · Sesión ${lbl.global}${s.fecha ? " · " + s.fecha : ""}`)}</article>`;
 }
-function montarPapel(html){ let p = document.getElementById("papel"); if(!p){ p = document.createElement("div"); p.id = "papel"; document.body.appendChild(p); } p.innerHTML = html; document.body.classList.add("con-papel"); return p; }
+function montarPapel(html){ let p = document.getElementById("papel"); if(!p){ p = document.createElement("div"); p.id = "papel"; p.className = "hojap"; document.body.appendChild(p); } p.innerHTML = html; document.body.classList.add("con-papel"); return p; }
 async function imprimirPapel(html, titulo){
   const p = montarPapel(html), t = document.title; document.title = titulo; // el título es el nombre del PDF
   await Promise.all([...p.querySelectorAll("img")].map(i => i.decode().catch(() => {}))); await document.fonts?.ready;
@@ -11124,7 +10575,11 @@ function imprimirMicrociclos(ids){
   imprimirPapel(l.map(sesionHTML).join(""), nomArch(mc ? mc.nombre || "Microciclo" : "Sesiones"));
 }
 // Imprimir desde el menú del navegador en una sesión también saca la hoja buena
-addEventListener("beforeprint", () => { if(DATA.currentModule !== "sesiones" || window._printMode || document.body.classList.contains("con-papel")) return; const s = DATA.sesiones.find(x => x.id === DATA.selectedSesionId); if(s){ montarPapel(sesionHTML(s)); addEventListener("afterprint", () => document.body.classList.remove("con-papel"), {once:true}); } });
+addEventListener("beforeprint", () => {
+  if(window._printMode || document.body.classList.contains("con-papel")) return;
+  const s = DATA.currentModule === "sesiones" && DATA.sesiones.find(x => x.id === DATA.selectedSesionId), m = DATA.currentModule === "convocatoria" && DATA.partidos.find(x => x.id === DATA.selectedPartidoId);
+  if(s || m){ montarPapel(s ? sesionHTML(s) : convocatoriaHTML(m, opConv())); addEventListener("afterprint", () => document.body.classList.remove("con-papel"), {once:true}); }
+});
 
 // Recuento tras recuperar una copia: compara el archivo con lo que ha quedado guardado en el dispositivo
 async function comprobarCopia(orig){
@@ -11285,6 +10740,78 @@ function revisarLiga(){
   const con = DATA.partidos.filter(jugado), mal = con.filter(m => enLiga(m).mal); let n = 0; con.forEach(m => { if(syncLiga(m)) n++; });
   scheduleSave(); renderAll();
   alert((n ? (n === 1 ? "He corregido 1 resultado" : `He corregido ${n} resultados`) + " de tu equipo en Liga." : "Los resultados de tu equipo ya coincidían.") + (mal.length ? `\n\nNo he tocado ${mal.map(m => "la jornada " + m.jornada).join(", ")}: el rival no coincide con el de Liga.` : ""));
+}
+
+// ===================================================================
+// CONVOCATORIA: una hoja para imprimir y una imagen para compartir
+// ===================================================================
+const VAN = ["","Titular","Suplente (entró)","Banquillo (no jugó)"];
+const opConv = () => Object.assign({foto:true, dorsal:true, firma:true, bajas:true}, DATA.config?.conv);
+const jugadorDe = n => DATA.plantilla.find(p => p.nombre.trim().toLowerCase() === txt(n).toLowerCase());
+function convocados(m){
+  return m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado || "")).map(l => {
+    const p = jugadorDe(l.nombre), i = (m.convocadosInvitados||[]).find(x => txt(x.nombre).toLowerCase() === txt(l.nombre).toLowerCase()), eq = i && (/^Juvenil/.test(i.equipo||"") ? "juvenil" : "filial");
+    return {n: i && i.sinNombre ? "Jugador del " + eq : txt(l.nombre), d: p ? txt(p.dorsal) : "", foto: p && /^data:image\//.test(p.foto||"") ? p.foto : "", g: i ? "Filial y juvenil" : ({Portero:"Porteros",Defensa:"Defensas",Centrocampista:"Centrocampistas",Delantero:"Delanteros"})[grupoPosicion((p && p.posicion) || l.puestoPrincipal)] || "Otros", eq: i && !i.sinNombre ? eq : ""};
+  }).sort((a,b) => (parseInt(a.d)||999) - (parseInt(b.d)||999) || a.n.localeCompare(b.n));
+}
+const bajasDe = m => m.lineup.filter(l => txt(l.nombre) && !VAN.includes(l.estado || ""));
+function datosConv(m){
+  const iso = fISO(m.fecha), ok = /^\d{4}-\d\d-\d\d$/.test(iso), h = v => txt(v) + (/^\d{1,2}[:.]\d\d$/.test(txt(v)) ? " h" : "");
+  return [["Fecha", ok ? mayus(fLarga(iso)) : txt(m.fecha)], [m.sede === "Visitante" ? "Hora de salida" : "Citación", h(m.horaSalida)], ["Partido", h(m.hora)], ["Punto de encuentro", txt(m.lugarConcentracion)], ["Campo", txt(m.campo)]].filter(x => x[1]);
+}
+const escudoOk = s => /^data:image\//.test(s||"") ? s : "";
+const subConv = m => [m.jornada && "Jornada " + m.jornada, txt(m.competicion) || m.tipo || "Liga"].filter(Boolean).join(" · ");
+function convocatoriaHTML(m, o){
+  const E = escapeHtml, l = convocados(m), baj = o.bajas ? bajasDe(m) : [], G = ["Porteros","Defensas","Centrocampistas","Delanteros","Otros","Filial y juvenil"].filter(g => l.some(x => x.g === g)), rt = findRivalTeam(m.rival), riv = escudoOk(rt && rt.crest), nos = escudoOk(DATA.clubCrest);
+  const eq = (n,s) => `<div>${s ? `<img src="${s}" alt="">` : ""}<span>${E(n)}</span></div>`, a = eq(DATA.clubName, nos), b = eq(m.rival || "Rival", riv);
+  // Alto de fila para que entre en una página; con listas muy largas pasa a la siguiente
+  const cab = 47 + (nos || riv ? 20 : 0) + (baj.length ? 12 : 0) + 12, filas = o.firma ? l.length : Math.ceil(l.length/2) + 1, h = Math.min(o.foto ? 13 : 10, Math.max(6.6, (272 - cab - G.length * (o.firma ? 8.2 : 5)) / Math.max(1, filas)));
+  const fila = x => `<div class="jg">${o.foto ? (x.foto ? `<img class="ft" src="${x.foto}" alt="">` : `<span class="ft">${E(x.n.split(/\s+/).map(t => t[0]).slice(0,2).join("").toUpperCase())}</span>`) : ""}${o.dorsal ? `<span class="dn">${E(x.d)}</span>` : ""}<span class="nm">${E(x.n)}${x.eq ? ` <small>(${x.eq})</small>` : ""}</span>${o.firma ? '<span class="fi">Firma</span>' : ""}</div>`;
+  return `<article class="ses cv" style="--h:${h.toFixed(2)}mm"><header><div><h1>Convocatoria</h1><p>${E(subConv(m))}</p></div><span class="club">${l.length} jugadores</span></header><div class="due">${m.sede === "Visitante" ? b : a}<i>–</i>${m.sede === "Visitante" ? a : b}</div><div class="meta">${datosConv(m).map(x => `<div><span>${x[0]}</span><b>${E(x[1])}</b></div>`).join("")}</div><div class="${o.firma ? "" : "sinf"}">${G.map(g => `<section class="gr"><h2>${g}</h2>${l.filter(x => x.g === g).map(fila).join("")}</section>`).join("")}</div>${baj.length ? `<p class="bj"><b>No convocados:</b> ${baj.map(x => E(txt(x.nombre)) + (["No convocado","Otro"].includes(x.estado) ? "" : ` (${E(x.estado.toLowerCase())})`)).join(", ")}</p>` : ""}${pie(`${DATA.clubName} · ${subConv(m)}`)}</article>`;
+}
+const cargaImg = s => new Promise(r => { if(!s) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
+// La imagen va por dorsal y nunca señala quién es titular
+async function convocatoriaCanvas(m, o){
+  const f = '"Barlow Condensed","Arial Narrow",Arial,sans-serif', t = 'Barlow,Arial,sans-serif'; try{ await Promise.all([document.fonts.load("700 60px Barlow Condensed"), document.fonts.load("600 30px Barlow")]); }catch(e){}
+  const l = convocados(m), d = datosConv(m), rt = findRivalTeam(m.rival), fuera = m.sede === "Visitante", W = 1080, P = 60, dos = l.length > 11, nf = dos ? Math.ceil(l.length/2) : l.length, FH = 74;
+  let [e1,e2] = await Promise.all([cargaImg(escudoOk(DATA.clubCrest)), cargaImg(escudoOk(rt && rt.crest))]), n1 = DATA.clubName, n2 = m.rival || "Rival"; if(fuera){ [e1,e2] = [e2,e1]; [n1,n2] = [n2,n1]; }
+  const hayE = e1 || e2, HC = hayE ? 500 : 340, dl = d.filter(x => x[0] !== "Fecha"), fec = d.find(x => x[0] === "Fecha"), HI = (fec ? 74 : 0) + Math.ceil(dl.length/2) * 104 + 26, H = HC + HI + 96 + nf*FH + 96, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const pon = (s,X,Y,max,peso,tam,fam,col,al) => { x.textAlign = al || "left"; x.fillStyle = col; let z = tam; do{ x.font = `${peso} ${z}px ${fam}`; z -= 2; }while(z > 20 && x.measureText(s).width > max); let q = s; while(q.length > 3 && x.measureText(q).width > max) q = q.replace(/…$/, "").slice(0,-1).trimEnd() + "…"; x.fillText(q, X, Y); };
+  x.fillStyle = "#fff"; x.fillRect(0,0,W,H); x.fillStyle = "#0b2a20"; x.fillRect(0,0,W,HC); x.strokeStyle = "#ffffff1c"; x.lineWidth = 6; x.beginPath(); x.arc(W/2, HC, 210, Math.PI, 0); x.moveTo(W/2, 150); x.lineTo(W/2, HC); x.stroke();
+  pon("Convocatoria", P, 104, 700, 700, 84, f, "#fff"); pon(subConv(m), W-P, 98, 360, 600, 32, t, "#ffe14a", "right");
+  const esc = (im,cx) => { if(!im) return; const k = Math.min(190/im.width, 190/im.height), w = im.width*k, h = im.height*k; x.drawImage(im, cx-w/2, 270-h/2, w, h); }; esc(e1, 285); esc(e2, W-285);
+  const Y = HC - 72; pon(n1, 285, Y, 420, 700, 56, f, "#fff", "center"); pon(n2, W-285, Y, 420, 700, 56, f, "#fff", "center"); pon("–", W/2, Y, 60, 700, 56, f, "#ffe14a", "center");
+  x.fillStyle = "#ffe14a"; x.fillRect(0,HC,W,HI); let y = HC + 26; if(fec){ pon(fec[1], P, y + 40, W-2*P, 700, 50, f, "#14211b"); y += 74; }
+  dl.forEach((v,i) => { const X = i%2 ? W/2 + 20 : P, yy = y + Math.floor(i/2)*104; pon(v[0], X, yy + 26, 420, 600, 27, t, "#5c5000"); pon(v[1], X, yy + 72, 440, 700, 46, f, "#14211b"); });
+  y = HC + HI + 66; pon(l.length + " convocados", P, y, 700, 700, 44, f, "#0b6b43"); y += 30;
+  l.forEach((j,i) => { const col = dos && i >= nf ? 1 : 0, X = col ? W/2 + 20 : P, w = dos ? W/2 - P - 20 : W - 2*P, yy = y + (col ? i-nf : i)*FH; x.fillStyle = "#d5dfd8"; x.fillRect(X, yy+FH-2, w, 2); let k = 0; if(o.dorsal){ pon(j.d || "", X + 26, yy + 51, 56, 700, 42, f, "#0b6b43", "center"); k = 70; } pon(j.n + (j.eq ? ` (${j.eq})` : ""), X + k, yy + 50, w - k, 600, 36, t, "#14211b"); });
+  x.fillStyle = "#0b2a20"; x.fillRect(0,H-60,W,60); pon(DATA.clubName, P, H-21, 700, 600, 28, t, "#fff"); pon("Minuto Uno", W-P, H-21, 240, 600, 26, t, "#b9cdc3", "right");
+  return c;
+}
+function barraConv(m){
+  const w = document.createElement("div"); w.className = "conv-bar no-print"; const n = convocados(m).length;
+  const pinta = () => { const f = [[!txt(m.rival),"el rival"],[!txt(m.fecha),"la fecha"],[!txt(m.horaSalida),m.sede === "Visitante" ? "la hora de salida" : "la hora de citación"],[!txt(m.hora),"la hora del partido"]].filter(x => x[0]).map(x => x[1]);
+    w.innerHTML = `<div><b>${n} ${n === 1 ? "convocado" : "convocados"}</b><p>${!n ? "Añade jugadores para poder sacarla." : f.length ? "Falta " + f.join(", ").replace(/, ([^,]*)$/," y $1") + "." : "Lista para salir."}</p></div><button class="p" ${n ? "" : "disabled"} data-s="i">Imprimir</button><button ${n ? "" : "disabled"} data-s="c">Compartir</button>`;
+    w.querySelectorAll("button").forEach(b => b.onclick = () => sacarConv(m, b.dataset.s === "c")); };
+  pinta(); return w;
+}
+function sacarConv(m, img){
+  const o = opConv(), ov = document.createElement("div"); ov.className = "modal-overlay"; const op = img ? [["dorsal","Dorsal"]] : [["foto","Foto"],["dorsal","Dorsal"],["firma","Espacio para firmar"],["bajas","No convocados y motivo"]];
+  const nom = nomArch(["Convocatoria", m.jornada && "J" + m.jornada, m.rival].filter(Boolean).join(" ")), copia = img && !!(navigator.clipboard && window.ClipboardItem);
+  ov.innerHTML = `<div class="modal-box sacar"><h3>${img ? "Compartir convocatoria" : "Imprimir convocatoria"}</h3><div class="dos-c"><div class="ops">${op.map(([k,t]) => `<label><input type="checkbox" data-o="${k}" ${o[k] ? "checked" : ""}>${t}</label>`).join("")}${img ? '<p class="note">La lista va por dorsal y no dice quién es titular.</p>' : ""}</div><div class="vista"></div></div><div class="modal-actions" style="flex-wrap:wrap"><button class="btn-close" data-b="x">Cancelar</button>${img ? `<button class="btn-close" data-b="env" hidden>Enviar</button>${copia ? '<button class="btn-close" data-b="cop">Copiar imagen</button>' : ""}<button class="btn-confirm" data-b="des">Descargar</button>` : '<button class="btn-confirm" data-b="imp">Imprimir o guardar PDF</button>'}</div></div>`;
+  document.body.appendChild(ov); const v = ov.querySelector(".vista"), B = k => ov.querySelector(`[data-b=${k}]`); let blob = null, turno = 0;
+  const ver = async () => {
+    if(!img){ v.innerHTML = '<div class="marco"><div class="hojap"></div></div>'; const h = v.querySelector(".hojap"); h.innerHTML = convocatoriaHTML(m,o); const k = Math.min(1, (v.clientWidth - 30) / h.offsetWidth); h.style.transform = `scale(${k})`; v.firstChild.style.cssText = `width:${h.offsetWidth*k}px;height:${h.offsetHeight*k}px`; return; }
+    if(!v.firstChild) v.textContent = "Preparando la imagen";
+    const t = ++turno, c = await convocatoriaCanvas(m,o), b = await new Promise(r => c.toBlob(r,"image/png")); if(t !== turno) return; blob = b; const i = new Image(); i.alt = "Convocatoria"; i.src = URL.createObjectURL(b); v.replaceChildren(i);
+    const f = new File([b], nom + ".png", {type:"image/png"}); if(navigator.canShare?.({files:[f]})){ B("env").hidden = false; B("env").onclick = () => navigator.share({files:[f]}).catch(() => {}); }
+  };
+  ov.querySelectorAll("[data-o]").forEach(i => i.onchange = () => { o[i.dataset.o] = i.checked; if(!DATA.config) DATA.config = {}; DATA.config.conv = o; scheduleSave(); ver(); });
+  B("x").onclick = () => ov.remove();
+  if(img){ B("des").onclick = () => { if(!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom + ".png"; a.click(); };
+    if(copia) B("cop").onclick = async () => { if(!blob) return; try{ await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]); B("cop").textContent = "Copiada: pégala en WhatsApp"; }catch(e){ B("cop").textContent = "No se puede copiar aquí"; } }; }
+  else B("imp").onclick = () => { ov.remove(); imprimirPapel(convocatoriaHTML(m,o), nom); };
+  ver();
 }
 
 // ===================================================================
