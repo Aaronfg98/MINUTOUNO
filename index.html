@@ -705,6 +705,75 @@ body.con-papel #papel{display:block}
 @media screen{.cpa{margin-top:16px}}
 @media screen{.tapa{position:fixed;inset:0;z-index:200000;background:#0b2a20;color:#fff;display:grid;place-items:center;padding:24px;text-align:center}.tapa div{max-width:480px}.tapa h2{font:700 32px/1.1 var(--hf);margin:0 0 12px;color:#fff}.tapa p{font-size:17px;line-height:1.5;margin:0 0 22px;color:#d5e3dc}.tapa button{min-height:50px;padding:0 24px;border:0;border-radius:10px;background:#ffe14a;color:#14211b;font-size:17px;font-weight:700}.tapada{overflow:hidden}
 .camb .gl select{min-height:40px;border:1px solid #c3cec8;border-radius:8px;background:#fff;font-size:14px;padding:0 8px;color:var(--ink)}}
+
+@media screen{
+.cfa{display:flex;flex-wrap:wrap;gap:10px;align-items:end;border-top:1px solid #e6ebe8;padding-top:14px;margin-top:14px}.cfa label{flex:1 1 190px;font-size:14px;font-weight:600;color:var(--mut)}.cfa [hidden]{display:none}.cfa input,.cfa select{display:block;width:100%;margin-top:4px;min-height:44px!important;font-size:16px!important}.cfa button{min-height:44px;padding:0 18px;border:1px solid var(--pri);border-radius:8px;background:var(--pri);color:#fff;font-size:15px;font-weight:600}.cfa .err{flex:1 0 100%;margin:0}
+.camb form+.err+.gl{margin-top:14px;border-top:1px solid #e6ebe8}.camb .gl select{min-height:38px;max-width:190px}
+.sidebar .item-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-height:1.3;overflow-wrap:anywhere}.sidebar .item-tag{flex:none}
+.rep-l{background:#fff6d6;border:1px solid #ecd27a;border-radius:10px;padding:12px;margin:10px 0;font-size:14px;color:#3d3000;line-height:1.4}.rep-l b{display:block}.rep-l button{width:100%;margin-top:10px;min-height:40px;border:1px solid #c9b25c;border-radius:8px;background:#fff;color:#14211b;font-size:14px;font-weight:600}
+.header-titles{flex:1;min-width:0}
+.aviso span{flex:1 1 260px}.content input[placeholder^="Nota"]{min-width:0}
+.grid5:has(>.stat-box)+.grid4:has(>.stat-box){margin-top:12px}
+.cruce select{min-width:0;text-overflow:ellipsis}.cruce>:is(input,button,span){flex:none}.cruce input{width:58px!important;-moz-appearance:textfield;appearance:textfield}.cruce input::-webkit-inner-spin-button{display:none}.cruce button{white-space:nowrap}
+.goal-toolbar{gap:10px;flex-wrap:wrap}.goal-toolbar h2{margin-right:auto}.goal-summary-table .tipo-cell{white-space:nowrap}
+}
+@media screen and (min-width:861px){
+.content,.content.wide{max-width:1720px}
+.grid5:not(:has(>.stat-box)),.grid6:not(:has(>.stat-box)){grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pitch-wrap{max-width:1080px;margin-left:auto;margin-right:auto}
+.tarea-n{grid-column:span 2}
+.t-conv :is(td,th):first-child{min-width:158px}.t-conv td:nth-child(2),.t-conv td:nth-child(3),.t-conv td:nth-child(4){min-width:96px}
+.t-conv.t-min :is(td,th):is(:nth-child(5),:nth-child(8),:nth-child(9),:nth-child(11)){width:52px;min-width:52px}.t-conv td input:not([type=checkbox]){padding:6px}.t-conv td select{padding:6px 2px}
+}
+@media screen and (min-width:861px) and (max-width:1300px){
+.sidebar{width:236px}.content,.content.wide{padding-left:20px;padding-right:20px}
+.goal-summary-table{font-size:12.5px}.goal-summary-table td:first-child{white-space:nowrap}.goal-summary-table .btn-edit{padding:0 8px!important;font-size:13px!important}.goal-summary-table th{font-size:12px!important}.goal-summary-table :is(td,th){padding:5px!important}.stat-box .num{font-size:27px!important}
+.t-conv{font-size:12.5px}.t-conv th{padding:6px 4px;font-size:12px}.t-conv :is(td,th):first-child{min-width:126px}.t-conv td:nth-child(2),.t-conv td:nth-child(3),.t-conv td:nth-child(4){min-width:74px}.t-conv.t-min :is(td,th):is(:nth-child(5),:nth-child(8),:nth-child(9),:nth-child(11)){width:38px;min-width:38px}.t-conv td input:not([type=checkbox]){padding:6px 4px}.t-conv td :is(input,select){font-size:14px!important}
+.cruce select{font-size:12px!important}
+}
+@media screen and (min-width:861px) and (max-width:1240px){
+.rail{width:102px;padding:14px 5px}.main{margin-left:102px}.rail .id{justify-content:center;padding:0 0 12px}.rail .id>span{display:none}
+.rail nav button,.rail nav a{flex-direction:column;gap:3px;justify-content:center;text-align:center;font-size:11.5px;letter-spacing:-.1px;min-height:50px;padding:5px 2px}.rail .save-status{font-size:10.5px;padding:10px 2px 0;text-align:center;overflow-wrap:anywhere}
+}
+@media screen and (min-width:861px) and (max-width:1240px) and (max-height:620px){.rail nav button,.rail nav a{min-height:43px;gap:1px}.rail{padding-top:8px}.rail .id{padding-bottom:4px}.rail hr{margin:4px 8px}.rail .save-status{display:none}}
+@media screen{
+[class^=grid]:has(>.stat-box)+[class^=grid],.note+[class^=grid]:has(>.stat-box){margin-top:12px}
+.chart-card h4{margin-top:0}.chart-card{margin-top:0}
+.grid3:has(>.chart-card){grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sidebar-header button,.sidebar-header>button{font-size:14px!important}
+.content textarea{field-sizing:content;min-height:76px;max-height:420px}
+.content label+select,.note+label{margin-top:6px}.content label+select{margin-left:8px}.sidebar .item-tag,.list-items .item-tag{font-size:11px!important}
+}
+@media screen and (max-width:1300px){.camb .gl:has(select){flex-wrap:wrap}.camb .gl:has(select)>span{flex:1 0 240px}}
+@media screen and (max-width:860px){
+.camb .gl:has(select)>span{flex:1 0 60%}.camb .gl select{flex:1 1 45%;max-width:none;min-height:42px}
+.tarea-n{grid-column:1/-1;order:-1}
+.fila-w{flex-wrap:wrap}.fila-w>input[type=text]{flex:1 1 60%!important;min-height:38px}.fila-w>select{flex:0 1 158px!important}.fila-w>span:first-child{flex:1 1 100px;min-width:0!important}.fila-w>input[type=text]{order:3}.fila-w>button{order:4}
+.table-actions button,#content .no-print>button,#content button{min-height:38px}#content .t-conv .row-del{min-width:40px;min-height:40px;font-size:16px}#content button[style*="background: none"]{min-width:34px}.fila-w+button,.fila-w+button+button{margin-top:10px}#content table:not(.t-conv) .row-del{min-width:26px;padding:0 4px}.content>table:not(.t-conv,.t-goles,.t-prox),.content>div>table:not(.t-conv,.t-goles,.t-prox){display:block;overflow-x:auto}
+/* convocados: una ficha por jugador */
+.t-conv,.t-conv tbody{display:block}.t-conv tr:first-child{display:none}
+.t-conv tr{display:flex;flex-wrap:wrap;gap:8px 6px;background:#fff;border:1px solid #dfe5e1;border-radius:10px;padding:10px;margin-bottom:10px}
+.content table.t-conv td{border:0;background:none!important;padding:0;flex:1 1 34px;min-width:0;order:2;font-size:15px}
+.content table.t-conv td:first-child{flex:1 0 calc(100% - 60px);order:0}.content table.t-conv td:first-child input{font-weight:600}.content table.t-conv td:last-child{flex:0 0 40px;order:1;text-align:right}
+.content table.t-conv td:has(select){flex:1 1 45%}.content table.t-conv.t-min td:nth-child(4){flex:1 0 100%}
+.content table.t-conv td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mut);text-align:left;margin-bottom:2px;white-space:nowrap}
+.content table.t-conv td :is(input:not([type=checkbox]),select){border:1px solid #c9d2cd!important;border-radius:7px!important;min-height:40px;padding:6px!important;width:100%}
+.content table.t-conv td:not(:has(select)):not(:first-child) input:not([type=checkbox]){text-align:center;padding:6px 2px!important}.content table.t-conv td input[type=checkbox]{width:24px!important;height:24px!important;margin:8px 0}.content table.t-conv td.fijo{line-height:30px}.content table.t-conv td.fijo::before{line-height:1.45;text-align:center!important}
+.content table.t-conv td input::placeholder{color:transparent}
+/* goles: una ficha por gol */
+.t-goles,.t-goles tbody{display:block}.t-goles tr:first-child{display:none}
+.t-goles tr{display:grid;grid-template-columns:92px 1fr auto auto;gap:2px 8px;align-items:center;background:#fff;border:1px solid #dfe5e1;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.content table.t-goles td{border:0;background:none!important;padding:0!important;font-size:14px;color:var(--mut);grid-column:2/-1}.t-goles td:empty{display:none}
+.t-goles td:nth-child(1){grid-column:1!important;grid-row:2}.t-goles td:nth-child(2){grid-column:1!important;grid-row:3}.t-goles td:nth-child(2)::before{content:"Jornada "}
+.content table.t-goles td:nth-child(7){grid-column:1!important;grid-row:1;font:700 22px/1.2 var(--hf);color:var(--ink)}.t-goles td:nth-child(7)::after{content:"'"}
+.content table.t-goles td:nth-child(4){grid-column:2!important;grid-row:1;font-size:15px}.content table.t-goles td:nth-child(5){grid-row:2;grid-column:2!important;font-size:16px;font-weight:600;color:var(--ink)}.content table.t-goles td:nth-child(6)::before{content:"Asistencia: "}
+.content table.t-goles td:nth-child(11){grid-column:3!important;grid-row:1/3}.content table.t-goles td:nth-child(12){grid-column:4!important;grid-row:1/3}.t-goles .btn-edit{padding:0 14px!important;font-size:14px!important}
+/* calendario */
+.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}.cal-grid>div{min-width:0;padding:3px!important}
+#content .cal-grid>div>div+div{font-size:9.5px!important;line-height:1.3;padding:2px 1px!important;border-left-width:2px!important;text-overflow:clip!important}.cal-grid .nl{display:none}.cal-grid .ir .nl{display:block;overflow:hidden;text-overflow:ellipsis}.cal-grid i.dt{display:none}
+#content .cal-grid>div>div+div.ses-r{font-size:0!important;text-align:center}.cal-grid .ses-r::after{content:"Ses.";font-size:10px}
+.t-prox :is(td,th):nth-child(5){display:none}.t-prox td:nth-child(2) span{display:inline-block;border-radius:8px!important}.t-prox td{padding:8px 5px!important}
+}
 </style>
 </head>
 <body>
@@ -1426,6 +1495,7 @@ function makeEditableTable(container, columns, rows, onChange, opts={}){
   container.innerHTML = "";
   const table = document.createElement("table"); table.className = "edit-table";
   const thead = document.createElement("tr");
+  if(columns.some(c => c.key === "puestoPrincipal")) table.className += " t-conv" + (columns[4] && columns[4].key === "minutos" && columns.length === 11 ? " t-min" : "");
   columns.forEach(c => { const th = document.createElement("th"); th.textContent = c.label; thead.appendChild(th); });
   thead.appendChild(document.createElement("th"));
   table.appendChild(thead);
@@ -1433,7 +1503,7 @@ function makeEditableTable(container, columns, rows, onChange, opts={}){
   rows.forEach((row, ri) => {
     const tr = document.createElement("tr");
     columns.forEach(col => {
-      const td = document.createElement("td");
+      const td = document.createElement("td"); td.dataset.l = col.key === "da" ? "2ª am." : col.label;
       if(col.type === "select"){
         const sel = document.createElement("select");
         col.options.forEach(o => { const opt = document.createElement("option"); opt.value = o; opt.textContent = o || "—";
@@ -2269,7 +2339,7 @@ function exportAlineacionPNG(m){
   ctx.fillStyle = "#7cb8e8"; ctx.font = "bold 11px Arial"; ctx.textAlign = "left";
   ctx.fillText("SUPLENTES", PX+12, BENCH_Y+18);
 
-  const bench = m.alineacion.banquillo || [];
+  const bench = bancoDe(m);
   const BR = 18;
   const maxBench = Math.min(bench.length, 9);
   const bSpacing = maxBench > 0 ? Math.min((PW-40) / maxBench, 76) : 76;
@@ -2303,6 +2373,8 @@ function exportAlineacionPNG(m){
 }
 
 
+// En el banquillo solo salen los que siguen convocados
+function bancoDe(m){ const b = (m.alineacion||{}).banquillo || [], v = (m.lineup||[]).filter(l => txt(l.nombre) && VAN.includes(l.estado||"")).map(l => txt(l.nombre).toLowerCase()); return v.length ? b.filter(p => v.includes(txt(p.nombre).toLowerCase())) : b; }
 function renderAlineacionEditor(m){
   const container = document.createElement("div");
 
@@ -2320,10 +2392,11 @@ function renderAlineacionEditor(m){
     return col;
   }
   const rivalTeam = findRivalTeam(m.rival);
-  vsHeader.appendChild(crestCol(DATA.clubCrest, DATA.clubName || "Mi club"));
+  const cols = [crestCol(DATA.clubCrest, DATA.clubName || "Mi club"), crestCol(rivalTeam ? rivalTeam.crest : null, m.rival || "Rival")]; if(m.sede === "Visitante") cols.reverse();
+  vsHeader.appendChild(cols[0]);
   const vsLbl = document.createElement("div"); vsLbl.style.cssText = "font-weight:800;color:#999;font-size:18px;"; vsLbl.textContent = "VS";
   vsHeader.appendChild(vsLbl);
-  vsHeader.appendChild(crestCol(rivalTeam ? rivalTeam.crest : null, m.rival || "Rival"));
+  vsHeader.appendChild(cols[1]);
   container.appendChild(vsHeader);
 
   const sistemaRow = document.createElement("div"); sistemaRow.style.cssText = "display:flex;gap:8px;justify-content:flex-start;align-items:center;margin-bottom:10px;flex-wrap:wrap;padding:0 4px;";
@@ -2420,7 +2493,7 @@ function renderAlineacionEditor(m){
   benchTitle.style.cssText = "font-weight:700;color:var(--navy);margin:10px 0 6px;"; benchTitle.textContent = "SUPLENTES";
   container.appendChild(benchTitle);
   const benchRow = document.createElement("div"); benchRow.className = "bench-row";
-  m.alineacion.banquillo.forEach(p => {
+  bancoDe(m).forEach(p => {
     const item = document.createElement("div"); item.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:4px;";
     const circ = document.createElement("div");
     circ.style.cssText = "width:48px;height:48px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.4);" +
@@ -2435,12 +2508,12 @@ function renderAlineacionEditor(m){
     badge.style.cssText = "position:absolute;bottom:-4px;right:-4px;background:var(--navy);color:#fff;font-size:10px;font-weight:800;" +
       "border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;";
     badge.textContent = p.num || "";
-    circ.appendChild(badge);
+    if(modo === "foto") circ.appendChild(badge); else { circ.textContent = p.num || ""; circ.style.color = "#fff"; circ.style.fontWeight = "700"; circ.style.fontSize = "17px"; }
     const lbl = document.createElement("div"); lbl.style.cssText = "font-size:10px;text-align:center;max-width:70px;"; lbl.textContent = p.nombre;
     item.appendChild(circ); item.appendChild(lbl);
     benchRow.appendChild(item);
   });
-  if(m.alineacion.banquillo.length === 0){
+  if(bancoDe(m).length === 0){
     const note = document.createElement("div"); note.className = "note"; note.textContent = "Sin suplentes generados todavía.";
     benchRow.appendChild(note);
   }
@@ -4244,7 +4317,7 @@ function renderAvisosSanciones(container){
     ciclosRow.innerHTML = `<div style="font-weight:700;margin-bottom:5px;color:#374151;">🔄 Ciclos de amarillas registrados</div>`;
     ciclosGuardados.forEach(c => {
       const r = document.createElement("div"); r.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:3px 0;";
-      r.innerHTML = `<span>${escapeHtml(c.jugador)} <span style="color:#9ca3af">(desde ${c.fecha||"?"})</span></span>`;
+      r.innerHTML = `<span>${escapeHtml(c.jugador)} <span style="color:#9ca3af">(desde ${escapeHtml(/^\d{4}-\d\d-\d\d/.test(c.fecha||"") ? c.fecha.slice(0,10).split("-").reverse().join("/") : c.fecha||"?")})</span></span>`;
       const delBtn = document.createElement("button"); delBtn.textContent = "✕ Limpiar";
       delBtn.style.cssText = "font-size:10px;padding:2px 7px;background:#dc2626;color:#fff;border-radius:4px;";
       delBtn.onclick = () => {
@@ -4285,7 +4358,7 @@ function renderResumenTemporada(content){
   const bLiga  = balance(liga);
 
   // Racha últimos 5 partidos (todos, ordenados por fecha desc o por índice)
-  const ultimos5 = [...todos].slice(0,5);
+  const ultimos5 = [...todos].filter(jugado).sort((a,b) => (fISO(a.fecha)||"").localeCompare(fISO(b.fecha)||"")).slice(-5);
 
   // Top goleadores
   const golesMap = {};
@@ -4499,7 +4572,13 @@ function renderSidebarPartidoSelector(titulo){
   };
   sidebar.appendChild(resumenBtn);
 
-  const _pend = DATA.partidos.filter(m => !jugado(m)).sort((a,b) => (fISO(a.fecha)||"0").localeCompare(fISO(b.fecha)||"0")), _jug = DATA.partidos.filter(jugado).sort((a,b) => (fISO(b.fecha)||"0").localeCompare(fISO(a.fecha)||"0"));
+  const _rep = DATA.partidos.filter(repetidoDe);
+  if(_rep.length){
+    const a = document.createElement("div"); a.className = "rep-l"; a.innerHTML = `<b>${_rep.length === 1 ? "Un partido repetido y vacío" : _rep.length + " partidos repetidos y vacíos"}</b>${_rep.map(m => escapeHtml("J" + m.jornada + " · " + m.rival)).join("<br>")}<button>${_rep.length === 1 ? "Quitar el repetido" : "Quitar los repetidos"}</button>`;
+    a.querySelector("button").onclick = () => { _rep.forEach(borraDelCalendario); DATA.partidos = DATA.partidos.filter(m => !_rep.includes(m)); if(_rep.some(m => m.id === DATA.selectedPartidoId)) DATA.selectedPartidoId = null; scheduleSave(); renderAll(); };
+    sidebar.appendChild(a);
+  }
+  const _pend = DATA.partidos.filter(m => !jugado(m) && !_rep.includes(m)).sort((a,b) => (fISO(a.fecha)||"0").localeCompare(fISO(b.fecha)||"0")), _jug = DATA.partidos.filter(jugado).sort((a,b) => (fISO(b.fecha)||"0").localeCompare(fISO(a.fecha)||"0"));
   [["Por jugar",_pend],["Jugados",_jug]].forEach(([_t,_l]) => { if(!_l.length) return;
   if(_pend.length && _jug.length){ const h = document.createElement("div"); h.className = "grupo-l"; h.textContent = _t; sidebar.appendChild(h); }
   const list = document.createElement("ul"); list.className = "list-items"; sidebar.appendChild(list);
@@ -5153,7 +5232,7 @@ function renderContentPartidos(){
   let datalistJ2 = document.getElementById("playerNamesList2");
   if(!datalistJ2){ datalistJ2 = document.createElement("datalist"); datalistJ2.id = "playerNamesList2"; document.body.appendChild(datalistJ2); }
   datalistJ2.innerHTML = "";
-  DATA.plantilla.forEach(p => { const opt = document.createElement("option"); opt.value = p.nombre; datalistJ2.appendChild(opt); });
+  [...DATA.plantilla, ...otrosInvitados(m)].forEach(p => { const opt = document.createElement("option"); opt.value = p.nombre; datalistJ2.appendChild(opt); });
 
   content.appendChild(sectionTitle("Lista de convocados", "green"));
   const addRowBtn = document.createElement("button"); addRowBtn.className = "no-print";
@@ -5505,7 +5584,7 @@ function renderContentConvocatoria(){
       pickerCard.appendChild(invRow);
     });
     // Add new invitado
-    const addInvRowConv = document.createElement("div"); addInvRowConv.className = "no-print";
+    const addInvRowConv = document.createElement("div"); addInvRowConv.className = "no-print fila-w";
     addInvRowConv.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:6px;";
     const addInvEqConv = document.createElement("select");
     addInvEqConv.style.cssText = "font-size:11px;border-radius:5px;border:1px solid #cfdad4;padding:4px 6px;";
@@ -5612,7 +5691,7 @@ function renderContentConvocatoria(){
     noConvCard.appendChild(noConvNote);
     const MOTIVOS_NC = ["", "Lesionado", "Sancionado", "Descanso técnico", "Decisión técnica", "No disponible", "Otro"];
     const noConvGrid = document.createElement("div");
-    noConvGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;";
+    noConvGrid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:8px;";
     noConvPlayers.sort((a,b) => (parseInt(a.dorsal)||999)-(parseInt(b.dorsal)||999)).forEach(p => {
       const row = document.createElement("div");
       row.style.cssText = "display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:#fff;";
@@ -5633,7 +5712,7 @@ function renderContentConvocatoria(){
       notaInp.value = m.motivosNoConv[key].nota || "";
       notaInp.style.cssText = "flex:1;font-size:11px;border:1px solid var(--border);border-radius:5px;padding:3px 6px;min-width:0;";
       notaInp.addEventListener("input", () => { m.motivosNoConv[key].nota = notaInp.value; scheduleSave(); });
-      row.appendChild(nameSpan); row.appendChild(motSel); row.appendChild(notaInp);
+      row.className = "fila-w"; row.appendChild(nameSpan); row.appendChild(motSel); row.appendChild(notaInp);
       noConvGrid.appendChild(row);
     });
     noConvCard.appendChild(noConvGrid);
@@ -5959,7 +6038,7 @@ function renderContentOnceInicial(){
 
   // Row 5: Claves + Instrucciones individuales
   const r5=document.createElement("div"); r5.className="grid2";
-  r5.appendChild(makeCard("🔑 3 claves del partido", taP("claves","1. \\n2. \\n3. ")));
+  r5.appendChild(makeCard("🔑 3 claves del partido", taP("claves","1.\n2.\n3.")));
   r5.appendChild(makeCard("👤 Instrucciones individuales", taP("indiv","Nombre · Lo que le pedimos específicamente a ese jugador...")));
   content.appendChild(r5);
 
@@ -6233,7 +6312,7 @@ function renderContentGoles(){
   toolbar.appendChild(title); toolbar.appendChild(addBtn); toolbar.appendChild(repairBtn);
   content.appendChild(toolbar);
 
-  const table = document.createElement("table"); table.className = "goal-summary-table";
+  const table = document.createElement("table"); table.className = "goal-summary-table t-goles";
   table.innerHTML = `<tr><th>Fecha</th><th>Jornada</th><th>Rival</th><th>Tipo</th><th>Jugador</th>
     <th>Asistente</th><th>Min.</th><th>Tipo de gol</th><th>Subtipo</th><th>Amist.</th><th></th><th></th></tr>`;
   DATA.goles.forEach(g => {
@@ -6888,6 +6967,12 @@ function renderSidebarSesiones(){
     sidebar.appendChild(counter);
   }
 
+  const _mal = DATA.sesiones.filter(s => txt(s.fecha) && !/^20\d\d-/.test(fechaISO(s.fecha)));
+  if(_mal.length){
+    const a = document.createElement("div"); a.className = "rep-l"; a.innerHTML = `<b>${_mal.length === 1 ? "Una sesión con la fecha mal escrita" : _mal.length + " sesiones con la fecha mal escrita"}</b>No salen en su día del calendario. Ábrelas y corrige la fecha.`;
+    _mal.forEach(s => { const b = document.createElement("button"); b.textContent = "Abrir " + s.fecha; b.onclick = () => { DATA.selectedSesionId = s.id; scheduleSave(); renderAll(); }; a.appendChild(b); });
+    sidebar.appendChild(a);
+  }
   const list = document.createElement("ul"); list.className = "list-items"; sidebar.appendChild(list);
   DATA.sesiones.forEach(s => {
     const li = document.createElement("li"); li.className = s.id === DATA.selectedSesionId ? "active" : "";
@@ -6919,7 +7004,7 @@ function openAsistenciasMes(){
   };
   const MESES_ES = ["","Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
   const sesOrdenadas = DATA.sesiones.filter(s=>s.fecha).sort((a,b)=>normF(a.fecha).localeCompare(normF(b.fecha)));
-  const meses = [...new Set(sesOrdenadas.map(s=>normF(s.fecha).substring(0,7)))].filter(Boolean);
+  const meses = [...new Set(sesOrdenadas.map(s=>normF(s.fecha).substring(0,7)))].filter(x => /^20\d\d-(0[1-9]|1[0-2])$/.test(x));
 
   box.innerHTML = `<h3 style="margin-bottom:12px;">📊 Resumen de asistencias</h3>`;
 
@@ -7250,7 +7335,7 @@ function renderContentSesiones(){
           s.asistenciaDetalle[p.nombre].nota = noteInp.value;
           scheduleSave();
         });
-        row.appendChild(noteInp);
+        row.className = "fila-w"; row.appendChild(noteInp);
         attCard.appendChild(row);
       });
     });
@@ -7286,7 +7371,7 @@ function renderContentSesiones(){
         scheduleSave(); renderContentSesiones();
       });
       rowInv.appendChild(selInv);
-      const noteInpInv = document.createElement("input"); noteInpInv.type = "text"; noteInpInv.placeholder = "nota…";
+      const noteInpInv = document.createElement("input"); noteInpInv.type = "text"; noteInpInv.placeholder = "nota…"; setTimeout(() => noteInpInv.parentElement && noteInpInv.parentElement.classList.add("fila-w"));
       noteInpInv.value = detInv.nota || ""; noteInpInv.style.cssText = "flex:1;font-size:11px;border-radius:4px;border:1px solid var(--border);padding:2px 6px;";
       noteInpInv.addEventListener("input", () => {
         if(!s.asistenciaDetalle[inv.nombre]) s.asistenciaDetalle[inv.nombre] = {estado:"",nota:""};
@@ -7588,7 +7673,7 @@ function renderContentSesiones(){
     const numLbl = document.createElement("div"); numLbl.style.cssText = "font-weight:800;color:var(--green);font-size:20px;display:flex;align-items:center;";
     numLbl.textContent = (bi+1) + "º";
     topRow.appendChild(numLbl);
-    const nombreCard = makeCard("Nombre de la tarea", textInput(b,"nombre"));
+    const nombreCard = makeCard("Nombre de la tarea", textInput(b,"nombre")); nombreCard.classList.add("tarea-n");
     topRow.appendChild(nombreCard);
     const catCard = makeCard("Categoría"); catCard.appendChild(selectInput(b,"categoria",SESION_CATEGORIAS));
     topRow.appendChild(catCard);
@@ -7808,8 +7893,8 @@ function openLibraryPicker(onSelect){
   }
 
   // Search + filter row
-  const filterRow = document.createElement("div"); filterRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
-  const search = document.createElement("input"); search.placeholder = "🔍 Buscar por nombre o categoría..."; search.style.cssText = "flex:1;";
+  const filterRow = document.createElement("div"); filterRow.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;";
+  const search = document.createElement("input"); search.placeholder = "🔍 Buscar por nombre o categoría..."; search.style.cssText = "flex:1 1 190px;min-width:0;";
   const catFilter = document.createElement("select"); catFilter.style.cssText = "width:160px;";
   const catOpts = ["Todas las categorías",...new Set(DATA.biblioteca.map(t=>t.categoria||"Sin categoría").filter(Boolean))];
   catOpts.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catFilter.appendChild(o); });
@@ -7836,7 +7921,7 @@ function openLibraryPicker(onSelect){
 
     filtered.forEach(t => {
       const card = document.createElement("div");
-      card.style.cssText = "border:2px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:row;align-items:stretch;min-height:110px;transition:border-color .15s,box-shadow .15s;";
+      card.style.cssText = "flex:none;border:2px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:row;align-items:stretch;min-height:110px;transition:border-color .15s,box-shadow .15s;";
       card.onmouseenter = () => { card.style.borderColor = "var(--navy)"; card.style.boxShadow = "0 2px 10px rgba(30,39,97,0.18)"; };
       card.onmouseleave = () => { card.style.borderColor = "var(--border)"; card.style.boxShadow = ""; };
 
@@ -8601,7 +8686,7 @@ function renderContentCalendario(){
         border-left:4px solid ${bg};`;
       const sedeIcon = ev.sede === "Visitante" ? "✈ " : "";
       const label = nombreAg(ev) + (ev.m && jugado(ev.m) ? " " + marcador(ev.m) : "");
-      evTag.textContent = em + " " + (ev.hora && !(ev.m && jugado(ev.m)) ? ev.hora + " " : "") + sedeIcon + label; evTag.title = label;
+      evTag.innerHTML = escapeHtml(em + " " + (ev.hora && !(ev.m && jugado(ev.m)) ? ev.hora + " " : "") + sedeIcon) + `<span class="nl">${escapeHtml(nombreAg(ev))}</span>` + (ev.m && jugado(ev.m) ? " " + escapeHtml(marcador(ev.m)) : ""); evTag.title = label;
       if(ev.m){ evTag.classList.add("ir"); evTag.addEventListener("click", e => { e.stopPropagation(); abreAg(ev); }); }
       cell.appendChild(evTag);
     });
@@ -8609,7 +8694,7 @@ function renderContentCalendario(){
     for(const {s:sesionHoy} of evsDia){
       if(sesionHoy){
         const sesTag = document.createElement("div");
-        sesTag.title = "Sesión de entrenamiento registrada — clic para ver";
+        sesTag.className = "ses-r"; sesTag.title = "Sesión de entrenamiento registrada — clic para ver";
         sesTag.style.cssText = "font-size:9px;color:#1b5e20;margin-top:3px;padding:1px 5px;border-radius:3px;background:#e8f5e9;border:1px solid #a5d6a7;font-weight:700;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
         sesTag.textContent = "📋 Sesión registrada";
         sesTag.addEventListener("click", (e) => {
@@ -8633,7 +8718,7 @@ function renderContentCalendario(){
   const upcomingSection = document.createElement("div"); upcomingSection.className = "no-print";
   const upTitle = sectionTitle("Próximos eventos", "navy"); upcomingSection.appendChild(upTitle);
   const upcoming = agenda(hoyISO()).slice(0, 10);
-  const table = document.createElement("table"); table.className = "goal-summary-table";
+  const table = document.createElement("table"); table.className = "goal-summary-table t-prox";
   table.innerHTML = `<tr><th>Fecha</th><th>Tipo</th><th>Hora</th><th>Rival u objetivo</th><th>Lugar</th><th>Notas</th></tr>`;
   upcoming.forEach(ev => {
     const tr = document.createElement("tr");
@@ -9013,7 +9098,7 @@ function renderContentEstadisticas(){
     const sk = streakBars(resultados);
     const tipoTxt = {V:"victorias", E:"empates", D:"derrotas"};
     const streakGrid = document.createElement("div"); streakGrid.className = "grid4";
-    streakGrid.appendChild(stat("Racha actual", `${sk.current} ${tipoTxt[sk.currentTipo]||""}`,
+    streakGrid.appendChild(stat("Racha actual", `${sk.current} ${sk.current === 1 ? (tipoTxt[sk.currentTipo]||"").slice(0,-1) : tipoTxt[sk.currentTipo]||""}`,
       sk.currentTipo === "V" ? "var(--green)" : sk.currentTipo === "D" ? "var(--red)" : "var(--amber)"));
     streakGrid.appendChild(stat("Mejor racha de victorias", sk.bestWin, "var(--green)"));
     streakGrid.appendChild(stat("Mejor racha sin perder", sk.bestUnbeaten, "var(--teal)"));
@@ -9659,7 +9744,7 @@ function syncShell(){
     h.innerHTML = `<div class="t"><h1>${s.n}</h1><span class="ctx">${escapeHtml(ctx)}</span></div>` + (s.m.length > 1 ? `<div class="tabs">${s.m.map(([k,n]) => `<button data-mod="${k}" class="${k===mod?"on":""}">${n}</button>`).join("")}</div>` : ""); }
   const sin = SIN_LISTA.includes(mod); lay.classList.toggle("nolist", sin);
   if(!sin){ const act = document.querySelector("#sidebar li.active"), n = document.querySelectorAll("#sidebar li").length, op = lay.classList.contains("list-open");
-    document.getElementById("listToggle").innerHTML = `<span>${escapeHtml(act ? (act.querySelector(".item-name")||act).textContent.trim().replace(/\s*✕$/,"") : "Nada seleccionado")}</span><span>${op ? "Cerrar" : n ? "Cambiar o añadir" : "Añadir"}</span>`; }
+    document.getElementById("listToggle").innerHTML = `<span>${escapeHtml(act ? (act.querySelector(".item-name")||act).textContent.trim().replace(/\s*✕$/,"") : DATA.selectedPartidoId === "__resumen__" && DATA.currentModule === "partidos" ? "Resumen de temporada" : "Nada seleccionado")}</span><span>${op ? "Cerrar" : n ? "Cambiar o añadir" : "Añadir"}</span>`; }
 }
 function renderContentInicio(){
   document.getElementById("sidebar").innerHTML = "";
@@ -9727,8 +9812,14 @@ function renderContentClub(){
 const RE_EMO = /[\u{1F000}-\u{1FAFF}\u231A-\u23FF\u2600-\u26FF\u2705\u2708\u270D\u2728\u274C\u2753-\u2757\u2795-\u2797\u2B05-\u2B07\u2B1B-\u2B55]\uFE0F?|\uFE0F/gu;
 const MARCA = {"🟨":"tc y","🟥":"tc r","🔴":"#c62828","🟡":"#e0a800","🟢":"#1f9d55","🟠":"#d9730d","🔵":"#2b6f77","⚫":"#222"};
 const SOLIDO = /^(rgb\((?!2[3-5]\d, 2[3-5]\d, 2[3-5]\d)|var\(--(navy|teal|green|amber|red|pri))/;
+// Los títulos largos bajan de tamaño hasta caber, y al pasar el ratón se lee el nombre entero
+function ajustaTitulo(i){ const k = i.clientWidth + "|" + i.value; if(!i.clientWidth || i._k === k) return; i._k = k; i.style.fontSize = ""; let t = parseFloat(getComputedStyle(i).fontSize); while(i.scrollWidth > i.clientWidth + 1 && t > (i.closest(".tarea-n") ? 11 : 15)) i.style.setProperty("font-size", --t + "px", "important"); }
+document.addEventListener("input", e => { if(e.target.closest?.(".header-titles,.tarea-n")) ajustaTitulo(e.target); });
+addEventListener("resize", () => document.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo));
+document.addEventListener("mouseover", e => { const t = e.target; if(t.matches?.(".item-name")) t.title = t.textContent; else if(t.matches?.("#content .cruce select, #content .edit-table input, #content .edit-table select")) t.title = t.tagName === "SELECT" ? (t.selectedOptions[0]||{}).text || "" : t.disabled ? t.title : t.value; });
 function pulir(raiz){
   if(raiz.nodeType === 3) raiz = raiz.parentElement; if(!raiz || !raiz.closest || raiz.closest("svg,#legacy,[class*=hoja]")) return;
+  if(raiz.id === "content" || raiz.closest("#content")) raiz.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo);
   raiz.querySelectorAll("option").forEach(o => { if(o.text.search(RE_EMO) >= 0){ o.setAttribute("value", o.value); o.textContent = o.text.replace(RE_EMO,"").trim(); } });
   const w = document.createTreeWalker(raiz, 4), l = []; while(w.nextNode()) if(w.currentNode.data.search(RE_EMO) >= 0 && !/^(TEXTAREA|OPTION|STYLE|SCRIPT)$/.test(w.currentNode.parentNode.nodeName) && !w.currentNode.parentNode.closest("[class*=hoja]")) l.push(w.currentNode);
   l.forEach(n => { const f = document.createDocumentFragment(); let i = 0; const t = n.data;
@@ -10155,11 +10246,22 @@ const DUR = m => aNum(m.duracion) || 90;
 const minEv = (m, x) => Math.min(DUR(m), Math.max(0, aNum(x) || 0));
 const titularesDe = m => m.lineup.filter(l => l.nombre && l.estado === "Titular");
 const expulsable = l => l.nombre && ((aNum(l.tr)||0) > 0 || l.da);
+// Los expulsados en el campo hasta el minuto t. Los del banquillo no cuentan: ya no estaban jugando
+const echadosEn = (m, t) => (m.expulsiones||[]).filter(x => !x.banq && aNum(x.min) !== null && minEv(m,x.min) <= t && m.lineup.some(l => l.nombre === x.nombre && expulsable(l))).map(x => x.nombre);
+// Los que faltan en la lista del partido: primero los que ya estaban convocados del filial o el juvenil
+const enLista = (m, n) => m.lineup.some(l => txt(l.nombre).toLowerCase() === txt(n).toLowerCase());
+const invitadosFuera = m => (m.convocadosInvitados||[]).filter(i => txt(i.nombre) && !enLista(m, i.nombre));
+const otrosInvitados = m => { const v = new Map(); DATA.partidos.forEach(x => (x.convocadosInvitados||[]).forEach(i => { const k = txt(i.nombre).toLowerCase(); if(k && !i.sinNombre && !enLista(m, i.nombre) && !v.has(k)) v.set(k, i); })); return [...v.values()]; };
+function meteEnLista(m, nombre, equipo){
+  const l = blankLineupEntry(nombre), p = DATA.plantilla.find(x => x.nombre === nombre); l.estado = "Banquillo (no jugó)"; if(p) l.puestoPrincipal = p.posicion || "";
+  if(equipo){ l.equipoOrigen = equipo; if(!(m.convocadosInvitados||[]).some(i => txt(i.nombre).toLowerCase() === nombre.toLowerCase())) (m.convocadosInvitados = m.convocadosInvitados || []).push({nombre, equipo, sinNombre:false}); }
+  m.lineup.push(l);
+}
 // Recorre el partido minuto a minuto. Devuelve los tramos jugados y lo que no cuadra
 function recorre(m, hasta){
   const D = DUR(m), campo = new Map(titularesDe(m).map(l => [l.nombre, 0])), tramos = {}, mal = [];
   const fuera = (n, t) => { (tramos[n] = tramos[n] || []).push([campo.get(n), t]); campo.delete(n); };
-  const exp = (m.expulsiones||[]).filter(x => aNum(x.min) !== null && m.lineup.some(l => l.nombre === x.nombre && expulsable(l)));
+  const exp = (m.expulsiones||[]).filter(x => !x.banq && aNum(x.min) !== null && m.lineup.some(l => l.nombre === x.nombre && expulsable(l)));
   const ev = [...(m.cambios||[]).map(c => ({t:minEv(m,c.min), c})), ...exp.map(x => ({t:minEv(m,x.min), x}))].filter(e => hasta === undefined || e.t <= hasta).sort((a,b) => a.t - b.t);
   ev.forEach(({t,c,x}) => {
     if(x){ if(campo.has(x.nombre)) fuera(x.nombre, t); return; }
@@ -10187,12 +10289,12 @@ function refrescaCambios(m){ calculaMinutos(m); pintaFijos(); const b = document
 
 function bloqueCambios(m, abierto){
   const w = document.createElement("section"); w.className = "resu camb no-print"; const E = escapeHtml, at = v => E(String(v||"")).replace(/"/g,"&quot;");
-  let editando = abierto === undefined ? null : abierto, cambio = null, aviso = ""; const nom = n => (dorsalDe(n) + " " + n).trim();
+  let editando = abierto === undefined ? null : abierto, cambio = null, aviso = "", falta = false; const nom = n => (dorsalDe(n) + " " + n).trim();
   const aMano = () => m.minAuto === undefined && m.lineup.some(l => (aNum(l.minutos)||0) > 0);
   // Un partido con minutos escritos a mano no se toca sin preguntar
   const activa = () => { if(m.minAuto !== undefined) return m.minAuto; if(aMano()){ if(!confirm("Este partido tiene minutos escritos a mano. ¿Los cambio por los que salen de los titulares y los cambios?")) { m.minAuto = false; return false; } } m.minAuto = true; return true; };
   const juegan = () => Object.keys(recorre(m).tramos);
-  const hecho = fn => { const antes = juegan(); fn(); if(activa()) calculaMinutos(m, antes); scheduleSave(); const y = scrollY, c = document.getElementById("content"), cy = c.scrollTop; w._ed = editando; renderContentPartidos(); const n = document.querySelector("#content .camb"); n?.replaceWith(bloqueCambios(m, editando)); scrollTo(0,y); c.scrollTop = cy; };
+  const hecho = (fn, soloLista) => { const antes = juegan(); fn(); if(soloLista ? m.minAuto : activa()) calculaMinutos(m, antes); scheduleSave(); const y = scrollY, c = document.getElementById("content"), cy = c.scrollTop; w._ed = editando; renderContentPartidos(); const n = document.querySelector("#content .camb"); n?.replaceWith(bloqueCambios(m, editando)); scrollTo(0,y); c.scrollTop = cy; };
   const pinta = () => {
     w._ed = editando;
     const T = porDorsal(titularesDe(m).map(l => l.nombre)), r = recorre(m), hay = jugado(m) || (m.cambios||[]).length > 0, av = [...r.mal], ed = editando === null ? T.length !== 11 : editando;
@@ -10208,19 +10310,33 @@ function bloqueCambios(m, abierto){
         <div class="bt iz">${otroOnce ? `<button data-o class="k">Coger los del Once</button>` : ""}${T.length ? `<button data-l class="k">Listo</button>` : ""}</div></div>`
       : `<div class="gl"><b>${T.length}</b><span><strong>Titulares</strong><small>${E(T.map(nom).join(", "))}</small></span><button data-c>Cambiar</button></div>`}
       ${cs.map(c => `<div class="gl"><b>${E(String(c.min))}'</b><span><strong>${c.entra ? "Entra " + E(c.entra) : "No entra nadie"}</strong><small>Sale ${E(c.sale||"nadie")}</small></span><button data-e="${at(c.id)}">Editar</button><button data-q="${at(c.id)}" class="q">Quitar</button></div>`).join("")}
-      ${exp.map(l => `<div class="gl"><b><input data-x="${at(l.nombre)}" inputmode="numeric" maxlength="5" placeholder="min" value="${at((ex(l.nombre)||{}).min)}" aria-label="Minuto de la expulsión de ${at(l.nombre)}"></b><span><strong>Expulsado ${E(l.nombre)}</strong><small>${aNum((ex(l.nombre)||{}).min) === null ? "Pon el minuto para ajustar lo que jugó" : "Tarjeta apuntada en la lista de convocados"}</small></span>${(aNum(l.tr)||0) > 0 && m.tipo !== "Amistoso" ? `<select data-s="${at(l.nombre)}" aria-label="Partidos de sanción de ${at(l.nombre)}">${Array.from({length:12}, (_,i) => `<option value="${i+1}" ${(aNum((m.sancion||{})[l.nombre])||1) === i+1 ? "selected" : ""}>${i+1} ${i ? "partidos" : "partido"} de sanción</option>`).join("")}</select>` : ""}</div>`).join("")}
+      ${exp.map(l => `<div class="gl"><b><input data-x="${at(l.nombre)}" inputmode="numeric" maxlength="5" placeholder="min" value="${at((ex(l.nombre)||{}).min)}" aria-label="Minuto de la expulsión de ${at(l.nombre)}"></b><span><strong>Expulsado ${E(l.nombre)}</strong><small>${(ex(l.nombre)||{}).banq ? "Ya lo habían cambiado: la roja no le quita minutos" : aNum((ex(l.nombre)||{}).min) === null ? "Pon el minuto para ajustar lo que jugó" : "El equipo se quedó con uno menos"}</small></span><select data-b="${at(l.nombre)}" aria-label="Dónde estaba ${at(l.nombre)} al expulsarlo"><option value="">Estaba jugando</option><option value="1" ${(ex(l.nombre)||{}).banq ? "selected" : ""}>Estaba en el banquillo</option></select>${(aNum(l.tr)||0) > 0 && m.tipo !== "Amistoso" ? `<select data-s="${at(l.nombre)}" aria-label="Partidos de sanción de ${at(l.nombre)}">${Array.from({length:12}, (_,i) => `<option value="${i+1}" ${(aNum((m.sancion||{})[l.nombre])||1) === i+1 ? "selected" : ""}>${i+1} ${i ? "partidos" : "partido"} de sanción</option>`).join("")}</select>` : ""}</div>`).join("")}
       ${T.length ? `<form class="cf" novalidate><label>Minuto<input name="min" inputmode="numeric" maxlength="5" autocomplete="off" value="${at(cambio && cambio.min)}"></label><label>Sale<select name="sale"></select></label><label>Entra<select name="entra"></select></label><button type="submit" class="k p">${cambio ? "Guardar cambio" : "Añadir cambio"}</button></form><p class="err" role="alert">${E(aviso)}</p>` : ""}
-      <div class="cpie"><label>Duración del partido <input data-d inputmode="numeric" maxlength="3" value="${DUR(m)}"> min</label>${m.minAuto ? `<button data-m>Escribir los minutos a mano</button>` : T.length && hay ? `<button data-a>Calcular los minutos</button>` : ""}</div>
+      ${invitadosFuera(m).map((i,k) => `<div class="gl"><b>+</b><span><strong>${E(i.nombre)}</strong><small>Convocado del ${E(txt(i.equipo).toLowerCase())}, pero no está en la lista de este partido</small></span><button data-i="${k}">Añadir a la lista</button></div>`).join("")}
+      ${falta ? `<form class="cfa" novalidate><label>Jugador<select name="quien"><option value="">Elige</option>${(o => o.length ? `<optgroup label="Filial y juvenil">${o.map(i => `<option value="i:${at(txt(i.nombre))}">${E(txt(i.nombre))}</option>`).join("")}</optgroup>` : "")(otrosInvitados(m))}${(o => o.length ? `<optgroup label="Plantilla">${porDorsal(o.map(p => p.nombre)).map(n => `<option value="p:${at(n)}">${E(nom(n))}</option>`).join("")}</optgroup>` : "")(DATA.plantilla.filter(p => txt(p.nombre) && !enLista(m, p.nombre)))}<option value="+">Otro, escribir el nombre</option></select></label><label class="nv" hidden>Nombre<input name="nombre" autocomplete="off"></label><label class="nv" hidden>Equipo<select name="equipo"><option>Filial</option><option>Juvenil</option></select></label><button type="submit" class="k p">Añadir</button><p class="err" role="alert"></p></form>` : ""}
+      <div class="cpie"><button data-f>${falta ? "Cancelar" : "Añadir un jugador que falta"}</button><label>Duración del partido <input data-d inputmode="numeric" maxlength="3" value="${DUR(m)}"> min</label>${m.minAuto ? `<button data-m>Escribir los minutos a mano</button>` : T.length && hay ? `<button data-a>Calcular los minutos</button>` : ""}</div>
       ${m.minAuto && hay && T.length ? `<p>Minutos calculados para ${Object.keys(r.tramos).length} jugadores. Los ves en la lista de convocados.</p>` : m.minAuto && T.length ? `<p>Los minutos salen al poner el resultado o el primer cambio.</p>` : !m.minAuto && m.lineup.some(l => (aNum(l.minutos)||0) > 0) ? "<p>Los minutos de este partido están escritos a mano.</p>" : ""}
       ${av.map(x => `<p class="ojo">${E(x)}</p>`).join("")}`;
-    w.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { editando = true; hecho(() => { const l = m.lineup.find(x => x.nombre === b.dataset.t); l.estado = l.estado === "Titular" ? "Banquillo (no jugó)" : "Titular"; }); });
     const on = (s, f) => { const b = w.querySelector(s); if(b) b.onclick = f; };
-    on("[data-c]", () => { editando = true; pinta(); }); on("[data-l]", () => { editando = false; pinta(); });
+    w.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { editando = true; hecho(() => { const l = m.lineup.find(x => x.nombre === b.dataset.t); l.estado = l.estado === "Titular" ? "Banquillo (no jugó)" : "Titular"; }); });
+        on("[data-c]", () => { editando = true; pinta(); }); on("[data-l]", () => { editando = false; pinta(); });
     on("[data-o]", () => { editando = false; hecho(() => m.lineup.forEach(l => { if(once.includes(l.nombre)) l.estado = "Titular"; else if(l.estado === "Titular") l.estado = "Banquillo (no jugó)"; })); });
     on("[data-a]", () => { if(m.lineup.some(l => (aNum(l.minutos)||0) > 0) && !confirm("¿Cambio los minutos escritos a mano por los que salen de los titulares y los cambios?")) return; m.minAuto = true; hecho(() => {}); }); on("[data-m]", () => { m.minAuto = false; scheduleSave(); renderContentPartidos(); });
     w.querySelectorAll("[data-e]").forEach(b => b.onclick = () => { cambio = m.cambios.find(c => c.id === b.dataset.e); aviso = ""; pinta(); w.querySelector("[name=min]")?.focus(); });
     w.querySelectorAll("[data-q]").forEach(b => b.onclick = () => hecho(() => { m.cambios = m.cambios.filter(c => c.id !== b.dataset.q); }));
-    w.querySelectorAll("[data-x]").forEach(i => i.onchange = () => hecho(() => { m.expulsiones = (m.expulsiones||[]).filter(x => x.nombre !== i.dataset.x); if(aNum(i.value) !== null) m.expulsiones.push({nombre:i.dataset.x, min:i.value.trim()}); }));
+    w.querySelectorAll("[data-x]").forEach(i => i.onchange = () => hecho(() => { const banq = !!(ex(i.dataset.x)||{}).banq; m.expulsiones = (m.expulsiones||[]).filter(x => x.nombre !== i.dataset.x); if(aNum(i.value) !== null || banq) m.expulsiones.push(Object.assign({nombre:i.dataset.x, min:i.value.trim()}, banq ? {banq} : {})); }));
+    w.querySelectorAll("[data-b]").forEach(i => i.onchange = () => hecho(() => { const v = ex(i.dataset.b), min = v ? v.min : ""; m.expulsiones = (m.expulsiones||[]).filter(x => x.nombre !== i.dataset.b); if(i.value || aNum(min) !== null) m.expulsiones.push(Object.assign({nombre:i.dataset.b, min}, i.value ? {banq:true} : {})); }, true));
+    w.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const i = invitadosFuera(m)[+b.dataset.i]; hecho(() => meteEnLista(m, txt(i.nombre), i.equipo), true); });
+    const fa = w.querySelector(".cfa"); on("[data-f]", () => { falta = !falta; pinta(); w.querySelector(".cfa select")?.focus(); });
+    if(fa){
+      const ve = () => fa.querySelectorAll(".nv").forEach(x => x.hidden = fa.quien.value !== "+"); ve(); fa.quien.onchange = () => { ve(); if(fa.quien.value === "+") fa.nombre.focus(); };
+      fa.onsubmit = e => {
+        e.preventDefault(); const v = fa.quien.value, er = fa.querySelector(".err"); let n = v.slice(2), eq = ""; if(!v){ er.textContent = "Elige un jugador."; return; }
+        if(v === "+"){ n = txt(fa.nombre.value); eq = fa.equipo.value; if(!n){ er.textContent = "Escribe el nombre."; return; } if(enLista(m, n)){ er.textContent = n + " ya está en la lista."; return; } const p = DATA.plantilla.find(x => txt(x.nombre).toLowerCase() === n.toLowerCase()); if(p){ n = p.nombre; eq = ""; } }
+        else if(v[0] === "i") eq = (otrosInvitados(m).find(i => txt(i.nombre) === n)||{}).equipo || "Filial";
+        falta = false; hecho(() => meteEnLista(m, n, eq), true);
+      };
+    }
     w.querySelectorAll("[data-s]").forEach(i => i.onchange = () => { if(!m.sancion) m.sancion = {}; m.sancion[i.dataset.s] = +i.value; scheduleSave(); renderContentPartidos(); });
     w.querySelector("[data-d]").onchange = e => { const n = aNum(e.target.value); if(n === null || n < 10 || n > 150){ e.target.value = DUR(m); return; } m.duracion = n; if(m.minAuto) calculaMinutos(m); scheduleSave(); pintaFijos(); pinta(); };
     const f = w.querySelector("form"); if(!f) return;
@@ -10228,7 +10344,8 @@ function bloqueCambios(m, abierto){
     // En cada minuto solo se ofrecen los que están dentro o fuera en ese momento
     const llena = () => {
       const t = aNum(f.min.value), sin = Object.assign({}, m, {cambios:(m.cambios||[]).filter(c => c !== cambio)}), d = recorre(sin, t === null ? DUR(m) : minEv(m,t)).dentro, jugaron = Object.keys(recorre(sin).tramos), s = f.sale.value || (cambio && cambio.sale) || "", n = f.entra.value || (cambio ? cambio.entra || "-" : "");
-      const echados = m.lineup.filter(expulsable).map(l => l.nombre), fu = lista.filter(x => !d.includes(x) && !echados.includes(x)), nuevos = fu.filter(x => !jugaron.includes(x)), vuelven = fu.filter(x => jugaron.includes(x));
+      const tt = t === null ? DUR(m) : minEv(m,t), echados = echadosEn(m, tt), quita = Object.assign({}, sin, {expulsiones:(m.expulsiones||[]).filter(x => !echados.includes(x.nombre))}); recorre(quita, tt).dentro.forEach(x => { if(!d.includes(x)) d.push(x); });
+      const fu = lista.filter(x => !d.includes(x) && !echados.includes(x)), nuevos = fu.filter(x => !jugaron.includes(x)), vuelven = fu.filter(x => jugaron.includes(x));
       f.sale.innerHTML = op("","Elige",s) + porDorsal(d).map(x => op(x,nom(x),s)).join("") + (s && !d.includes(s) ? op(s,nom(s),s) : "");
       f.entra.innerHTML = op("","Elige",n) + nuevos.map(x => op(x,nom(x),n)).join("") + (vuelven.length ? `<optgroup label="Ya han jugado">${vuelven.map(x => op(x,nom(x),n)).join("")}</optgroup>` : "") + op("-","Nadie, nos quedamos con uno menos",n) + (n && n !== "-" && !fu.includes(n) ? op(n,nom(n),n) : "");
     };
@@ -10237,7 +10354,8 @@ function bloqueCambios(m, abierto){
       e.preventDefault(); const t = aNum(f.min.value), err = x => { aviso = x; w.querySelector(".err").textContent = x; };
       if(t === null) return err("Pon el minuto del cambio."); if(t > DUR(m)) return err(`El partido dura ${DUR(m)} minutos.`); if(!f.sale.value) return err("Elige quién sale."); if(!f.entra.value) return err("Elige quién entra.");
       const d = {min:f.min.value.trim(), sale:f.sale.value, entra:f.entra.value === "-" ? "" : f.entra.value}; editando = titularesDe(m).length === 11 ? false : editando;
-      hecho(() => { if(cambio) Object.assign(cambio, d); else (m.cambios = m.cambios || []).push(Object.assign({id:uid()}, d)); });
+      const ec = echadosEn(m, minEv(m,t)).includes(d.sale) && m.expulsiones.find(x => x.nombre === d.sale);
+      hecho(() => { if(ec) ec.banq = true; if(cambio) Object.assign(cambio, d); else (m.cambios = m.cambios || []).push(Object.assign({id:uid()}, d)); });
       const g = document.querySelector("#content .camb [name=min]"); if(g && !cambio) g.focus({preventScroll:true});
     };
   };
@@ -10342,7 +10460,7 @@ function onceHTML(m, o){
   const tk = t => { const d = dorsalEn(m,t.nombre), f = escudoOk((jugadorDe(t.nombre)||{}).foto);
     const fig = modo === "foto" ? `<span class="ci">${f ? `<img src="${f}" alt="">` : E(d)}${f && d ? `<b>${E(d)}</b>` : ""}</span>` : jerseyToken((DATA.clubKits||{}).local, modo === "nombre" ? "" : d, t.nombre, 56);
     return `<div class="tk" style="left:${Math.min(92,Math.max(8,+t.y||0))}%;top:${Math.min(94,Math.max(5,100-(+t.x||0)))}%">${fig}<span class="no">${E(visible(m,t.nombre))}</span></div>`; };
-  const banco = (al.banquillo||[]).map(b => b.nombre).filter(n => txt(n) && !dentro.includes(n)), sup = o.sup ? porNum(m, banco.length ? banco : m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado||"") && !dentro.includes(l.nombre)).map(l => l.nombre)) : [], lz = o.lanz ? lanzadores(m) : [];
+  const banco = bancoDe(m).map(b => b.nombre).filter(n => txt(n) && !dentro.includes(n)), sup = o.sup ? porNum(m, banco.length ? banco : m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado||"") && !dentro.includes(l.nombre)).map(l => l.nombre)) : [], lz = o.lanz ? lanzadores(m) : [];
   const linea = o.verde ? "#ffffffcc" : "#fff", lado = sup.length || lz.length;
   const campo = `<div class="campo ${o.verde ? "verde" : ""}"><svg viewBox="0 0 680 1000" preserveAspectRatio="none" fill="none" stroke="${linea}" stroke-width="5"><path d="M12 12H668V988H12ZM12 500H668M150 12V165H530V12M255 12V70H425V12M150 988V835H530V988M255 988V930H425V988"/><ellipse cx="340" cy="500" rx="92" ry="92"/><path d="M275 165Q340 215 405 165M275 835Q340 785 405 835"/></svg>${T.map(tk).join("")}</div>`;
   const sist = txt(al.sistema) || (FORMATIONS[al.formacionId||"433"]||{}).label || "";
