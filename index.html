@@ -781,6 +781,12 @@ body.con-papel #papel{display:block}
 .nube-a{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:24px;background:#ffd23f;color:#14211b;border:0;border-radius:10px;min-height:46px;padding:0 20px;font-size:15px;font-weight:600;box-shadow:0 6px 24px #0003;white-space:nowrap}
 }
 @media screen and (max-width:860px){.nube-a{bottom:84px}}
+@media screen{
+.vers{max-width:620px!important}.vers .vc p{margin:0 0 12px;line-height:1.45}.vers .vc .err{color:var(--red);margin-top:12px}.vers .err:empty{display:none}.vers h4{margin:18px 0 6px;font-size:16px}
+.modal-box .vf{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dfe5e1;border-radius:10px;padding:12px 14px;margin-bottom:8px;color:var(--ink);font-size:15px;min-height:60px;cursor:pointer}.vf:hover{border-color:var(--pri)}.vf b{display:block}.vf span{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:3px}
+.vk{display:flex!important;gap:12px;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid #e6ebe8;font-size:15px;font-weight:400;cursor:pointer}.vk input{flex:none;width:22px!important;height:22px!important;margin:0}.vk span{min-width:0;overflow-wrap:anywhere}
+.vers details{margin-top:18px;border-top:1px solid #dfe5e1;padding-top:12px}.vers summary{cursor:pointer;font-weight:600;min-height:32px}.modal-box .vt{background:#fff;border:1px solid #d9b8b5;color:var(--red);border-radius:8px;min-height:42px;padding:0 16px;font-weight:600;font-size:15px}.modal-box .vb{background:#fff;border:1px solid #c3cec8;border-radius:8px;padding:0 16px;font-weight:600;font-size:15px;color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -9957,7 +9963,7 @@ async function subeFotos(hs){
 // ---- Guardar a la vez los datos y la base, para que nunca se queden descuadrados
 function guardaTodo(){
   if(TURNO.fuera) return Promise.resolve();
-  const n = {uid:NUBE.ses.uid, base:NUBE.base, desde:NUBE.desde, fotos:[...NUBE.fotos], choques:NUBE.choques}, j = JSON.stringify(DATA);
+  const n = {uid:NUBE.ses.uid, base:NUBE.base, desde:NUBE.desde, fotos:[...NUBE.fotos], choques:NUBE.choques, version:NUBE.version}, j = JSON.stringify(DATA);
   return openIDB().then(db => new Promise((ok, no) => { const tx = db.transaction("appdata", "readwrite"), s = tx.objectStore("appdata"); s.put(j, STORAGE_KEY); s.put(n, "nube"); tx.oncomplete = () => ok(); tx.onerror = tx.onabort = () => no(new ErrNube("disco")); }));
 }
 const ocupado = () => !!document.querySelector(".modal-overlay,.sacar") || Date.now() - NUBE.tecla < 4000 && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "") && !document.activeElement.closest(".nube") || Date.now() - NUBE.dedo < 10000;
@@ -10002,6 +10008,7 @@ async function sincroniza(){
         COLES.forEach(c => { const o = ords[c] || (toca && vivo(NUBE.base["orden~" + c]) && mismoOrden(loc.get("orden~" + c), vivo(NUBE.base["orden~" + c])) ? JSON.parse(vivo(NUBE.base["orden~" + c])) : null); if(o){ const a = DATA[c].map(x => x.id).join(); ordena(c, o); if(a !== DATA[c].map(x => x.id).join()) toca = true; } });
         NUBE.desde = hasta; if(toca) repinta(); await guardaTodo(); if(!sigue()) return;
       } else NUBE.desde = hasta;
+      await versionDeHoy(sigue); if(!sigue()) return;
       const falla = await sube(sigue); if(!sigue() || NUBE.duda) return;
       if(!falla) break; if(v > 3) throw new ErrNube("red"); if(v > 0) NUBE.desde = "";
     }
@@ -10018,7 +10025,8 @@ async function sube(sigue){
   const loc = piezas(DATA), w = [];
   loc.forEach((l,k) => { if(cambiada(k, l, NUBE.base[k])) w.push([k, l]); });
   const quita = Object.keys(NUBE.base).filter(k => vivo(NUBE.base[k]) && !loc.has(k) && !k.startsWith("orden~")), vivas = Object.keys(NUBE.base).filter(k => vivo(NUBE.base[k])).length;
-  if(quita.length > Math.max(8, vivas * .1) && !NUBE.permiso){ NUBE.duda = {tipo:"borrado", n:quita.length}; diNube("duda"); return false; }
+  const media = COLES.some(c => { const q = quita.filter(k => k.startsWith(c + "~")).length; return q >= 8 && q * 2 >= Object.keys(NUBE.base).filter(k => k.startsWith(c + "~") && vivo(NUBE.base[k])).length; });
+  if((media || quita.length > Math.max(8, vivas * .1)) && !NUBE.permiso){ NUBE.duda = {tipo:"borrado", n:quita.length}; diNube("duda"); return false; }
   quita.forEach(k => w.push([k, ""])); if(!w.length){ NUBE.permiso = false; return false; }
   diNube("va", "Guardando en internet"); await subeFotos([...new Set(w.flatMap(x => fotosDe(x[1])))]); if(!sigue()) return false;
   for(let i = 0; i < w.length; i += 200){
@@ -10042,12 +10050,103 @@ async function resuelve(que){
     if(que === "nube"){
       if(!vacio()) guardaCopiaPrevia();
       const nuevos = d.nuevos || Object.entries(NUBE.base).map(([k,b]) => ({k, j:b.j, u:b.u})); await usaLaNube(nuevos, d.hasta || NUBE.desde, sigue);
-    } else { if(d.tipo === "primera"){ d.nuevos.forEach(x => { NUBE.base[x.k] = {j:x.j, u:x.u}; }); NUBE.desde = d.hasta; NUBE.enlazada = true; } NUBE.permiso = true; }
+    } else { if(d.tipo === "primera"){ d.nuevos.forEach(x => { NUBE.base[x.k] = {j:x.j, u:x.u}; }); NUBE.desde = d.hasta; NUBE.enlazada = true; } if(Object.values(NUBE.base).some(vivo)) await guardaVersion(deBase(), "antes"); if(!sigue()) return; NUBE.permiso = true; }
     NUBE.duda = null; NUBE.pend = true;
   }catch(e){ diNube("duda", "No se ha podido. Mira la conexión y prueba otra vez."); }
   finally{ NUBE.va = false; if(!NUBE.duda) sincroniza(); }
 }
 function guardaCopiaPrevia(){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(DATA)], {type:"application/json"})); a.download = `MinutoUno_antes_de_conectar_${hoyISO()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+
+// ---- VERSIONES: una al día en internet, para poder volver atrás
+const VERS_DIAS = 14, VERS_SEMANAS = 10;
+const aB64 = u => { let s = ""; for(let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+async function encoge(t){ if(!window.CompressionStream) return "t:" + t; return "g:" + aB64(new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer())); }
+async function estira(t){ if(t.startsWith("t:")) return t.slice(2); if(!window.DecompressionStream) throw new ErrNube("viejo"); return new Response(new Blob([Uint8Array.from(atob(t.slice(2)), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); }
+const deBase = () => { const o = {}; Object.keys(NUBE.base).forEach(k => { const j = vivo(NUBE.base[k]); if(j) o[k] = j; }); return o; };
+const sVal = v => v.stringValue ?? (v.integerValue !== undefined ? +v.integerValue : v.timestampValue);
+async function listaVersiones(){
+  const r = await fb(casa() + ":runQuery", {structuredQuery:{select:{fields:["f","q","n","r","t"].map(fieldPath => ({fieldPath}))}, from:[{collectionId:"copias"}], orderBy:[{field:{fieldPath:"f"}, direction:"DESCENDING"}]}});
+  return (Array.isArray(r) ? r : [r]).filter(x => x.document).map(({document:d}) => Object.assign({id:d.name.split("/").pop().replace(/_0$/, "")}, Object.fromEntries(Object.entries(d.fields).map(([k,v]) => [k, sVal(v)]))));
+}
+// motivo "dia": solo una por día aunque haya varios aparatos. Las demás se guardan siempre
+async function guardaVersion(P, motivo){
+  const ya = new Date(), dos = n => String(n).padStart(2, "0"), f = hoyISO() + " " + [ya.getHours(), ya.getMinutes(), ya.getSeconds()].map(dos).join(":"), id = motivo === "dia" ? hoyISO() : f.replace(/[ :]/g, "-") + "-" + uid();
+  const b = await encoge(JSON.stringify(P)), n = Math.ceil(b.length / TROZO), c = x => Object.keys(P).filter(k => k.startsWith(x + "~")).length;
+  const r = `${c("partidos")} partidos, ${c("sesiones")} sesiones, ${c("plantilla")} jugadores, ${c("goles")} goles`;
+  const w = Array.from({length:n}, (_, i) => ({update:{name:`${casa()}/copias/${id}_${i}`, fields:Object.assign({b:{stringValue:b.slice(i * TROZO, (i + 1) * TROZO)}}, i ? {} : {f:{stringValue:f}, q:{stringValue:motivo}, n:{integerValue:String(n)}, r:{stringValue:r}})}, updateTransforms:i ? [] : [{fieldPath:"t", setToServerValue:"REQUEST_TIME"}], currentDocument:{exists:false}}));
+  // Los trozos van antes que la ficha: si se corta a medias, no aparece una versión incompleta
+  try{ for(const x of w.slice(1)) await fb(FB_DOCS + ":commit", {writes:[Object.assign(x, {currentDocument:undefined})]}); await fb(FB_DOCS + ":commit", {writes:[w[0]]}); }
+  catch(e){ if(motivo === "dia" && ["ALREADY_EXISTS","FAILED_PRECONDITION"].includes(e.c)) return false; throw e; }
+  return true;
+}
+// Se quedan las de los últimos 14 días y luego una por semana
+function sobran(l){
+  const dia = v => v.f.slice(0, 10), hoy = Date.parse(hoyISO()), sem = new Set(), fuera = [];
+  l.forEach(v => { const d = Math.round((hoy - Date.parse(dia(v))) / 864e5), s = Math.floor((Date.parse(dia(v)) / 864e5 + 3) / 7); if(d < VERS_DIAS) return; if(d > VERS_SEMANAS * 7 || sem.has(s)) fuera.push(v); else sem.add(s); });
+  return fuera;
+}
+async function versionDeHoy(sigue){
+  if(NUBE.version === hoyISO() || !Object.values(NUBE.base).some(vivo)) return;
+  try{
+    const nueva = await guardaVersion(deBase(), "dia"); if(!sigue()) return; NUBE.version = hoyISO();
+    if(nueva){ const w = sobran(await listaVersiones()).flatMap(v => Array.from({length:v.n}, (_, i) => ({delete:`${casa()}/copias/${v.id}_${i}`}))); if(w.length) await fb(FB_DOCS + ":commit", {writes:w.slice(0, 200)}); }
+  }catch(e){ if(["red","sesion","UNAUTHENTICATED"].includes(e.c)) throw e; NUBE.version = hoyISO(); console.warn("versión", e.c || e); }
+}
+async function traeVersion(v){
+  const d = await fb(FB_DOCS + ":batchGet", {documents:Array.from({length:v.n}, (_, i) => `${casa()}/copias/${v.id}_${i}`)}), t = {};
+  d.forEach(x => { if(x.found) t[+x.found.name.split("_").pop()] = x.found.fields.b.stringValue; }); let s = ""; for(let i = 0; i < v.n; i++){ if(t[i] === undefined) throw new ErrNube("incompleta"); s += t[i]; }
+  return JSON.parse(await estira(s));
+}
+const COSA_PL = {teams:"Rival", plantilla:"Jugador", goles:"Gol", partidos:"Partido", sesiones:"Sesión", biblioteca:"Tarea", microciclos:"Microciclo", calendario:"Calendario"};
+const DATO_NOMBRE = {liga:"Liga: resultados y clasificación", clubKits:"Equipaciones", clubCrest:"Escudo del club", clubName:"Nombre del club", equiposAmistosos:"Equipos de amistosos", microcicloTipo:"Microciclo tipo", config:"Ajustes de tarjetas", ciclosSanciones:"Ciclos de amarillas", rojasServidas:"Rojas cumplidas"};
+function nombrePieza(k, j){
+  const c = k.split("~")[0], id = k.slice(c.length + 1); if(c === "dato") return DATO_NOMBRE[id] || "Otros ajustes"; const o = JSON.parse(j), u = (...a) => a.map(x => txt(x)).filter(Boolean).join(" · ");
+  return u(COSA_PL[c], ...({partidos:[o.jornada && "J" + o.jornada, o.rival, o.fecha], sesiones:[o.fecha, o.objetivo], goles:[o.minuto && o.minuto + "'", o.jugador || o.goleador, o.rival, o.fecha], calendario:[o.fecha, o.tipo, o.rival], microciclos:[o.nombre]}[c] || [o.nombre]));
+}
+// Qué hay distinto entre una versión y lo de ahora
+function compara(P){
+  const a = piezas(DATA), borradas = [], cambiadas = []; let nuevas = 0;
+  Object.keys(P).forEach(k => { if(k.startsWith("orden~")) return; const l = a.get(k); if(l === undefined) borradas.push(k); else if(l !== P[k] && !igualSinOrden(JSON.parse(l), JSON.parse(P[k]))) cambiadas.push(k); });
+  a.forEach((_, k) => { if(!k.startsWith("orden~") && !(k in P)) nuevas++; }); return {borradas, cambiadas, nuevas};
+}
+function igualSinOrden(a, b){ if(a === b) return true; if(!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false; const x = Object.keys(a), y = Object.keys(b); return x.length === y.length && x.every(k => k in b && igualSinOrden(a[k], b[k])); }
+// claves = null: volver entero a ese día. Si no, solo esas piezas
+async function vuelveA(P, claves){
+  const yo = NUBE.ses, sigue = () => NUBE.ses === yo && !TURNO.fuera, t0 = Date.now(); while(NUBE.va && Date.now() - t0 < 60000) await new Promise(r => setTimeout(r, 200)); if(NUBE.va || !sigue()) throw new ErrNube("red"); NUBE.va = true; clearTimeout(NUBE.t);
+  try{
+    const ahora = Object.fromEntries(piezas(DATA)); await subeFotos([...new Set(Object.values(ahora).flatMap(fotosDe))]); await guardaVersion(ahora, "antes");
+    const ks = claves || Object.keys(P).filter(k => !k.startsWith("orden~")); await bajaFotos(ks.map(k => P[k])); if(!sigue()) throw new ErrNube("red");
+    if(!claves){ COLES.forEach(c => { DATA[c] = DATA[c].filter(x => P[c + "~" + x.id]); }); Object.keys(DATA).forEach(k => { if(!SOLO_AQUI(k) && !COLES.includes(k) && !(("dato~" + k) in P)) delete DATA[k]; }); NUBE.permiso = true; }
+    const hay = {}; COLES.forEach(c => { hay[c] = DATA[c].map(x => x.id); }); ks.forEach(k => pon(k, P[k]));
+    COLES.forEach(c => { const o = P["orden~" + c]; if(!o) return; const v = JSON.parse(o); if(!claves){ ordena(c, v); return; } if(DATA[c].length === hay[c].length) return; const n = [...hay[c]]; v.forEach((x, j) => { if(n.includes(x) || !DATA[c].some(y => y.id === x)) return; let p = j - 1; while(p >= 0 && !n.includes(v[p])) p--; n.splice(p < 0 ? 0 : n.indexOf(v[p]) + 1, 0, x); }); ordena(c, n); });
+    DATA = normalizeLoadedData(DATA); repinta(); await guardaTodo(); NUBE.pend = true;
+  }finally{ NUBE.va = false; luego(300); }
+}
+const fechaVers = f => { const [d, h] = f.split(" "), ay = new Date(Date.now() - 864e5).toLocaleDateString("sv-SE"); return (d === hoyISO() ? "Hoy" : d === ay ? "Ayer" : mayus(fLarga(d))) + ", " + h.slice(0, 5); };
+const errVers = e => e.c === "red" ? "No hay conexión." : e.c === "viejo" ? "Este navegador es muy antiguo para abrirla. Prueba en el otro aparato." : "No se ha podido (" + (e.c || e.message) + "). Tus datos siguen como estaban.";
+function abreVersiones(){
+  const o = document.createElement("div"); o.className = "modal-overlay"; o.innerHTML = '<div class="modal-box vers" role="dialog" aria-modal="true" aria-label="Versiones anteriores"><h3>Versiones anteriores</h3><div class="vc"></div><div class="modal-actions"></div></div>'; document.body.appendChild(o);
+  const c = o.querySelector(".vc"), a = o.querySelector(".modal-actions"), e = escapeHtml, cierra = () => o.remove(), bts = h => { a.innerHTML = h; a.querySelector(".btn-close").onclick = cierra; }; let l = null;
+  const lista = async () => {
+    c.innerHTML = "<p>Buscando…</p>"; bts('<button class="btn-close">Cerrar</button>');
+    try{ l = l || await listaVersiones(); }catch(x){ c.innerHTML = `<p class="err">${e(errVers(x))}</p>`; return; }
+    c.innerHTML = `<p>Se guarda una cada día, con lo que había antes de los cambios de ese día. Elige una para ver qué ha cambiado desde entonces.</p>${l.length ? l.map((v, i) => `<button class="vf" data-i="${i}"><b>${e(fechaVers(v.f))}</b><span>${v.q === "antes" ? "Antes de recuperar o borrar. " : v.q === "mano" ? "Guardada a mano. " : ""}${e(v.r)}</span></button>`).join("") : "<p><b>Todavía no hay ninguna.</b></p>"}`;
+    bts('<button class="btn-close">Cerrar</button><button class="btn-confirm">Guardar una ahora</button>');
+    c.querySelectorAll(".vf").forEach(b => b.onclick = () => ver(l[+b.dataset.i]));
+    a.querySelector(".btn-confirm").onclick = async ev => { const b = ev.target; b.disabled = true; b.textContent = "Guardando"; try{ const P = Object.fromEntries(piezas(DATA)); await subeFotos([...new Set(Object.values(P).flatMap(fotosDe))]); await guardaVersion(P, "mano"); l = null; if(o.isConnected) lista(); }catch(x){ b.disabled = false; b.textContent = "Guardar una ahora"; alert(errVers(x)); } };
+  };
+  const ver = async v => {
+    c.innerHTML = "<p>Comparando con lo de ahora…</p>"; bts('<button class="btn-close">Cerrar</button>'); let P; try{ P = await traeVersion(v); }catch(x){ c.innerHTML = `<p class="err">${e(errVers(x))}</p>`; return; } if(!o.isConnected) return;
+    const d = compara(P), fila = (k, m) => `<label class="vk"><input type="checkbox" value="${e(k)}" ${m ? "checked" : ""}><span>${e(nombrePieza(k, P[k]))}</span></label>`, igual = !d.borradas.length && !d.cambiadas.length;
+    c.innerHTML = `<p><b>${e(fechaVers(v.f))}</b></p>${igual && !d.nuevas ? "<p>Es igual que lo que tienes ahora.</p>" : igual ? "<p>No falta ni ha cambiado nada desde entonces. Solo has añadido cosas.</p>" : ""}${d.borradas.length ? `<h4>Estaba y ahora no (${d.borradas.length})</h4>${d.borradas.map(k => fila(k, true)).join("")}` : ""}${d.cambiadas.length ? `<h4>Ha cambiado desde entonces (${d.cambiadas.length})</h4><p>Marca solo lo que quieras dejar como estaba ese día.</p>${d.cambiadas.map(k => fila(k, false)).join("")}` : ""}${igual && !d.nuevas ? "" : `<details><summary>Volver entero a ese día</summary><p>Todo queda como estaba. Se quita lo que hayas añadido después${d.nuevas ? " (" + d.nuevas + (d.nuevas === 1 ? " cosa)" : " cosas)") : ""}.</p><button class="vt">Volver entero</button></details>`}<p class="err" role="alert"></p>`;
+    bts(`<button class="btn-close">Cerrar</button><button class="vb">Ver otra</button>${igual ? "" : '<button class="btn-confirm">Recuperar lo marcado</button>'}`); a.querySelector(".vb").onclick = lista;
+    const er = c.querySelector(".err"), bt = a.querySelector(".btn-confirm"), n = () => [...c.querySelectorAll(".vk input:checked")].map(x => x.value), cuenta = () => { if(bt){ const q = n().length; bt.disabled = !q; bt.textContent = q ? `Recuperar lo marcado (${q})` : "Recuperar lo marcado"; } }; cuenta(); c.querySelectorAll(".vk input").forEach(x => x.onchange = cuenta);
+    const hazlo = async ks => { const bs = [...o.querySelectorAll("button,input")]; bs.forEach(b => b.disabled = true); er.textContent = "Recuperando. No cierres la página."; try{ await vuelveA(P, ks); cierra(); avisoVers(); }catch(x){ bs.forEach(b => b.disabled = false); cuenta(); er.textContent = errVers(x); } };
+    if(bt) bt.onclick = () => hazlo(n()); const t = c.querySelector(".vt"); if(t) t.onclick = () => { if(confirm("¿Volver entero a " + fechaVers(v.f).toLowerCase() + "? Afecta a todos tus aparatos. Antes se guarda una versión de lo de ahora.")) hazlo(null); };
+  };
+  lista();
+}
+function avisoVers(){ const d = document.createElement("div"); d.className = "desh no-print"; d.setAttribute("role","status"); d.innerHTML = "<span>Recuperado. Lo de antes está guardado en Versiones anteriores.</span>"; document.body.appendChild(d); setTimeout(() => d.remove(), 7000); }
 
 // ---- Entrar y salir
 const ERR_ENTRA = c => /INVALID|EMAIL_NOT_FOUND|MISSING/.test(c) ? "El correo o la contraseña no son correctos." : /TOO_MANY/.test(c) ? "Demasiados intentos. Espera unos minutos." : /DISABLED/.test(c) && /USER/.test(c) ? "Esa cuenta está desactivada." : /OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED|CONFIGURATION_NOT_FOUND/.test(c) ? "Falta activar la entrada con contraseña en Firebase." : c === "red" ? "No hay conexión." : "No se ha podido entrar (" + c + ").";
@@ -10055,7 +10154,7 @@ async function entra(email, clave){
   const d = await cuenta("signInWithPassword", {email, password:clave, returnSecureToken:true}), g = await idbGet("nube");
   NUBE.ses = {uid:d.localId, email:d.email || email, r:d.refreshToken, t:d.idToken, caduca:Date.now() + d.expiresIn * 1000}; guardaSesion(); cargaNube(g); NUBE.arranque = Date.now(); NUBE.falla = 0; diNube("va", "Conectando"); NUBE.pend = true; sincroniza();
 }
-function cargaNube(g){ const mia = g && NUBE.ses && g.uid === NUBE.ses.uid; Object.assign(NUBE, {base:mia ? g.base : {}, desde:mia ? g.desde : "", fotos:new Set(mia ? g.fotos : []), choques:mia ? g.choques : [], enlazada:!!mia, duda:null}); }
+function cargaNube(g){ const mia = g && NUBE.ses && g.uid === NUBE.ses.uid; Object.assign(NUBE, {base:mia ? g.base : {}, desde:mia ? g.desde : "", fotos:new Set(mia ? g.fotos : []), choques:mia ? g.choques : [], version:mia ? g.version || "" : "", enlazada:!!mia, duda:null}); }
 function sal(){ NUBE.ses = null; clearTimeout(NUBE.t); guardaSesion(); NUBE.duda = null; diNube("fuera"); }
 async function iniciaNube(){
   if(!window.indexedDB) return; let s = null; try{ s = JSON.parse(localStorage.getItem("mu_nube")); }catch(e){}
@@ -10075,7 +10174,7 @@ function htmlNube(){
   if(NUBE.duda) return NUBE.duda.tipo === "primera"
     ? `<p style="margin:0"><b>Aquí hay unos datos y en internet hay otros.</b> Elige cuáles se quedan en los dos aparatos.</p>${NUBE.msg ? `<p class="err">${e(NUBE.msg)}</p>` : ""}<div class="bt"><button class="k p" data-n="nube">Quedarme con los de internet</button><button class="k" data-n="aqui">Quedarme con los de este aparato</button></div><p class="nt">Si eliges los de internet, antes se descarga una copia de lo que hay aquí.</p>`
     : `<p style="margin:0"><b>Aquí faltan ${NUBE.duda.n} fichas que sí están en internet.</b> ¿Las has borrado tú?</p>${NUBE.msg ? `<p class="err">${e(NUBE.msg)}</p>` : ""}<div class="bt"><button class="k p" data-n="nube">No, recuperarlas</button><button class="k" data-n="aqui">Sí, borrarlas en todos</button></div><p class="nt">Al recuperarlas se deshace lo último que hayas cambiado aquí. Antes se descarga una copia.</p>`;
-  return `<div class="ln"><b>Cuenta</b><span>${e(NUBE.ses.email)}</span></div><div class="ln"><b>Estado</b><span>${e(fraseNube())}</span></div><p class="nt">Lo que cambies aquí sale en el otro aparato en unos segundos. Sin conexión puedes seguir usándolo.</p>${NUBE.choques.length ? `<details><summary>${NUBE.choques.length === 1 ? "Un dato cambiado" : NUBE.choques.length + " datos cambiados"} en los dos a la vez</summary>${NUBE.choques.map(c => `<p><b>${e(c.que)}</b>${c.campo ? ", " + e(c.campo) : ""}<br>Se quedó: ${e(c.mio)}<br>Había también: ${e(c.otro)}</p>`).join("")}</details>` : ""}<div class="bt"><button class="k" data-n="ya">Poner al día ahora</button><button class="k" data-n="sal">Cerrar sesión</button></div>`;
+  return `<div class="ln"><b>Cuenta</b><span>${e(NUBE.ses.email)}</span></div><div class="ln"><b>Estado</b><span>${e(fraseNube())}</span></div><p class="nt">Lo que cambies aquí sale en el otro aparato en unos segundos. Sin conexión puedes seguir usándolo.</p>${NUBE.choques.length ? `<details><summary>${NUBE.choques.length === 1 ? "Un dato cambiado" : NUBE.choques.length + " datos cambiados"} en los dos a la vez</summary>${NUBE.choques.map(c => `<p><b>${e(c.que)}</b>${c.campo ? ", " + e(c.campo) : ""}<br>Se quedó: ${e(c.mio)}<br>Había también: ${e(c.otro)}</p>`).join("")}</details>` : ""}<div class="bt"><button class="k" data-n="vers">Versiones anteriores</button><button class="k" data-n="ya">Poner al día ahora</button><button class="k" data-n="sal">Cerrar sesión</button></div>`;
 }
 function pintaNube(){
   const p = document.querySelector(".nube"), firma = [NUBE.estado, NUBE.ses?.email, NUBE.duda?.tipo, NUBE.choques.length].join();
@@ -10088,7 +10187,7 @@ function pintaNube(){
   if(f) f.onsubmit = async ev => { ev.preventDefault(); const b = f.querySelector("[type=submit]"), em = f.email.value.trim(); if(!em || !f.clave.value){ er.textContent = "Escribe el correo y la contraseña."; return; } b.disabled = true; b.textContent = "Entrando"; er.textContent = ""; try{ await entra(em, f.clave.value); }catch(x){ b.disabled = false; b.textContent = "Entrar"; er.textContent = ERR_ENTRA(x.c || x.message); } };
   c.querySelectorAll("[data-n]").forEach(b => b.onclick = async () => {
     const n = b.dataset.n;
-    if(n === "ya"){ NUBE.falla = 0; NUBE.pend = true; sincroniza(); } else if(n === "sal"){ if(NUBE.pend && !confirm("Hay cambios que todavía no se han subido. Se quedan en este aparato. ¿Cerrar sesión?")) return; sal(); }
+    if(n === "vers") abreVersiones(); else if(n === "ya"){ NUBE.falla = 0; NUBE.pend = true; sincroniza(); } else if(n === "sal"){ if(NUBE.pend && !confirm("Hay cambios que todavía no se han subido. Se quedan en este aparato. ¿Cerrar sesión?")) return; sal(); }
     else if(n === "olvido"){ const em = f.email.value.trim(); if(!em){ er.textContent = "Escribe primero el correo."; return; } b.disabled = true; try{ await cuenta("sendOobCode", {requestType:"PASSWORD_RESET", email:em}); er.textContent = "Si esa cuenta existe, le llegará un correo para cambiarla."; }catch(x){ er.textContent = x.c === "red" ? "No hay conexión." : "No se ha podido enviar."; } b.disabled = false; }
     else { c.querySelectorAll("button").forEach(x => x.disabled = true); await resuelve(n); }
   });
