@@ -9805,7 +9805,7 @@ function renderContentClub(){
   const c = document.getElementById("content"); c.className = "content"; const u = DATA.config?.ultimaCopia;
   c.innerHTML = `<div class="cols" style="margin:0"><section class="pan"><h3>${escapeHtml(DATA.clubName)}</h3><div class="ln"><b>Rivales</b><span>${DATA.teams.length}</span></div><div class="ln"><b>Jugadores</b><span>${DATA.plantilla.length}</span></div><div class="ln"><b>Amarillas para sanción</b><span>${DATA.config?.umbralSancion||5}</span></div><div class="bt"><button class="k p" data-do="club">Cambiar datos</button><button class="k" data-do="pegar">Añadir jugadores</button></div></section>
   <section class="pan"><h3>Copias de seguridad</h3><p style="margin:0">${COPIA.estado === "ok" ? "La copia se guarda sola en tu carpeta. Para pasar los datos a otro dispositivo, recupera allí el archivo." : "Los datos se guardan solo en este navegador. Descarga una copia cada semana y úsala para pasarlos a otro dispositivo."}</p><div class="ln" style="margin-top:8px"><b>Última copia</b><span>${u ? new Date(u).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}) : "Ninguna"}</span></div><div class="bt"><button class="k p" data-do="copia">Guardar copia</button><button class="k" data-do="cargar">Recuperar copia</button></div><div class="cpa">${panelCopia()}</div></section>
-  <section class="pan"><h3>Mantenimiento</h3><p style="margin:0">Úsalo si la copia pesa mucho o si aparece algún jugador que ya borraste.</p><div class="bt"><button class="k" data-do="escudos">Quitar el fondo negro a los escudos</button><button class="k" data-do="comprimir">Reducir fotos</button><button class="k" data-do="limpiar">Limpiar jugadores borrados</button></div></section></div>`;
+  <section class="pan"><h3>Usar sin internet</h3><div class="ln"><b>Estado</b><span data-sinred>${textoSinRed()}</span></div><p style="margin:8px 0 0">Cuando ponga «Listo», puedes abrir Minuto Uno sin conexión en este aparato. Las versiones nuevas entran al abrirlo con internet.</p></section><section class="pan"><h3>Mantenimiento</h3><p style="margin:0">Úsalo si la copia pesa mucho o si aparece algún jugador que ya borraste.</p><div class="bt"><button class="k" data-do="escudos">Quitar el fondo negro a los escudos</button><button class="k" data-do="comprimir">Reducir fotos</button><button class="k" data-do="limpiar">Limpiar jugadores borrados</button></div></section></div>`;
   c.querySelectorAll("[data-do]").forEach(b => b.onclick = () => acc(b.dataset));
 }
 // Acabado: quita emojis decorativos y deja tres tipos de botón
@@ -9817,6 +9817,20 @@ function ajustaTitulo(i){ const k = i.clientWidth + "|" + i.value; if(!i.clientW
 document.addEventListener("input", e => { if(e.target.closest?.(".header-titles,.tarea-n")) ajustaTitulo(e.target); });
 addEventListener("resize", () => document.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo));
 document.addEventListener("mouseover", e => { const t = e.target; if(t.matches?.(".item-name")) t.title = t.textContent; else if(t.matches?.("#content .cruce select, #content .edit-table input, #content .edit-table select")) t.title = t.tagName === "SELECT" ? (t.selectedOptions[0]||{}).text || "" : t.disabled ? t.title : t.value; });
+// ---- SIN INTERNET ---- (necesita sw.js al lado de index.html)
+let SINRED = "no";
+const textoSinRed = () => SINRED === "ok" ? "Listo en este aparato" : SINRED === "va" ? "Preparándolo…" : "No disponible";
+function pintaSinRed(v){ SINRED = v; document.querySelectorAll("[data-sinred]").forEach(x => x.textContent = textoSinRed()); }
+async function preparaSinRed(){
+  if(!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  const hay = async () => { try{ return !!await caches.match(new URL("./", location.href).href.split(/[?#]/)[0]); }catch(e){ return false; } };
+  try{
+    pintaSinRed("va");
+    await navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(e => { if(!navigator.serviceWorker.controller) throw e; });
+    const r = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("tarda")), 30000))]);
+    r.active.postMessage("extras"); pintaSinRed(await hay() ? "ok" : "no");
+  }catch(e){ pintaSinRed(await hay() && navigator.serviceWorker.controller ? "ok" : "no"); }
+}
 function pulir(raiz){
   if(raiz.nodeType === 3) raiz = raiz.parentElement; if(!raiz || !raiz.closest || raiz.closest("svg,#legacy,[class*=hoja]")) return;
   if(raiz.id === "content" || raiz.closest("#content")) raiz.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo);
@@ -10922,7 +10936,7 @@ document.getElementById("btnClub").onclick = openClubModal;
 // ===================================================================
 pideTurno().then(ok => { if(!ok){ DATA.currentModule = "inicio"; tapaPestana(); return; } return initData(); }).then(() => {
   if(TURNO.fuera) return;
-  DATA.currentModule = "inicio"; renderAll(); iniciaCopia(); try{ if(window.chrome && navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  preparaSinRed(); DATA.currentModule = "inicio"; renderAll(); iniciaCopia(); try{ if(window.chrome && navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   if(!DATA.selectedId && DATA.teams.length){ DATA.selectedId = DATA.teams[0].id; }
   navigator.storage?.persist?.().catch(() => {});
 });
