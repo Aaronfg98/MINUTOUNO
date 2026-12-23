@@ -796,6 +796,39 @@ body.con-papel #papel{display:block}
 .aviso .cuantos{display:flex;gap:8px;flex-wrap:wrap}.aviso .cuantos button{min-width:46px;padding:0 14px}.aviso+.aviso{margin-top:0}
 }
 @media screen and (max-width:860px){.sl{flex-wrap:wrap}.sl span{flex:1 0 100%}.sl label,.sl select{width:100%}}
+
+@media screen{
+.apt{background:#fff;border:1px solid #dfe5e1;border-radius:12px;margin-bottom:12px}
+.ap-h{display:flex;width:100%;align-items:center;gap:14px;text-align:left;background:none;border:0;border-radius:12px;padding:14px 18px;min-height:66px;color:var(--ink);cursor:pointer}.ap-h:hover{background:#f7faf8}.ap-h>span{flex:1;min-width:0}.ap-h strong{display:block;font:700 22px/1.15 var(--hf)}.ap-h small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:3px;line-height:1.35}
+.ap-h>i,.mes-h>i{flex:none;width:9px;height:9px;border:solid var(--mut);border-width:0 2.4px 2.4px 0;transform:translateY(-3px) rotate(45deg);margin-right:4px}.apt.ab>.ap-h>i,.mes-h.ab>i{transform:translateY(2px) rotate(225deg)}
+.ap-b{padding:4px 18px 18px}.ap-b[hidden]{display:none!important}
+.ap-b>.resu{border:0;padding:0;margin:0}.ap-b>.resu>h3:first-child{display:none}.ap-b>.grid5,.ap-b>.grid2,.ap-b>.grid4,.ap-b>.card:not([data-x]){margin-bottom:10px}
+.ap-b .sesion-attendance-section>.card{border:0;padding:0;margin:0;background:none}
+#pagehead{position:sticky}#pagehead .idx{display:flex;gap:4px;padding:8px 60px 10px 0;overflow-x:auto;scrollbar-width:none}.idx button{flex:none;background:none;border:0;border-radius:8px;padding:0 13px;min-height:36px;font-size:15px;font-weight:600;color:#4a5851;cursor:pointer}.idx button:hover{background:#eef3f0}.idx button.on{background:var(--pri);color:#fff}
+.mas-op{position:absolute;right:24px;top:14px;width:46px;height:44px;border:0;border-radius:9px;background:none;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--ink);cursor:pointer;line-height:1}.mas-op:hover,.mas-op[aria-expanded=true]{background:#eef3f0}
+.menu-op{display:none;position:fixed;z-index:70;background:#fff;border:1px solid #dfe5e1;border-radius:12px;box-shadow:0 10px 34px #0003;padding:6px;min-width:250px}.menu-op.ab{display:block}.menu-op button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;min-height:46px;padding:0 14px;font-size:16px;font-weight:500;color:var(--ink);cursor:pointer}.menu-op button:hover{background:#eef3f0}.menu-op button:disabled{opacity:.4}.menu-op .mal{color:var(--red);border-top:1px solid #e6ebe8;border-radius:0 0 8px 8px;margin-top:4px}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px}.tks:empty{display:none}.tk{display:block;text-align:left;background:#fff;border:1px solid #dfe5e1;border-radius:10px;padding:0;overflow:hidden;color:var(--ink);cursor:pointer}.tk:hover{border-color:var(--pri)}.tk.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}.tf{display:block;height:96px;background:#e7efea}.tf img{width:100%;height:100%;object-fit:cover;display:block}.tx{display:block;padding:10px 12px}.tx b{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.tx small{display:block;font-size:13.5px;font-weight:400;color:var(--mut);margin-top:3px}
+.ap-b>.card[hidden]{display:none}
+.as-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}.as-t{font-size:14px;font-weight:600;color:var(--mut);margin:14px 0 2px}
+.asf{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;border-top:1px solid #e9eeeb;padding:4px 0;min-height:48px;align-content:center}.an{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;min-height:40px;padding:0;color:var(--ink);font-size:15px;cursor:pointer}.an i{font-style:normal;color:var(--mut);width:22px;text-align:right;font-weight:600;flex:none}.an b{font-weight:600;overflow-wrap:anywhere}.an em{font-style:normal;font-size:12px;color:var(--mut);border:1px solid #cfd9d4;border-radius:5px;padding:1px 6px}
+.ae{flex:none;min-width:112px;min-height:38px;border:1px solid #cfd9d4;border-radius:8px;background:#fff;color:var(--mut);font-size:14.5px;font-weight:600;cursor:pointer;padding:0 10px}.asf[data-e=asistio] .ae{background:#e3f3ea;border-color:#e3f3ea;color:#0a5a38}.asf[data-e=falta] .ae{background:#fbe3e1;border-color:#fbe3e1;color:#a4231a}.asf[data-e=tocado] .ae{background:#fff0cf;border-color:#fff0cf;color:#7a4e00}.asf[data-e=recuperacion] .ae{background:#e0eef1;border-color:#e0eef1;color:#1f5660}
+.aq{flex:none;width:34px;min-height:38px;border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer}.am{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px 32px}.am button{min-height:36px;padding:0 12px;border:1px solid #c9d3ce;border-radius:8px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.am button.on{background:var(--ink);border-color:var(--ink);color:#fff}.am input{flex:1 1 130px;min-width:0;min-height:36px;font-size:15px;border:1px solid #c9d3ce;border-radius:8px;padding:0 10px}
+.mes-h{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;border-top:1px solid #e6ebe8;padding:0 6px;min-height:42px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}.mes-h[hidden],.sidebar li[hidden],.sidebar ul[hidden]{display:none!important}.mes-h span{flex:1}.mes-h small{font-size:13.5px;font-weight:500;color:var(--mut)}
+tr.rz{display:none}
+}
+@media print{.ap-h,.idx,.menu-op,.mas-op,tr.rz,.tks{display:none!important}.ap-b[hidden]{display:block!important}}
+@media screen and (min-width:861px) and (max-width:1420px){.ap-b{padding-left:14px;padding-right:14px}.apt .t-conv td select{min-width:0}}
+@media screen and (max-width:1240px){.as-g{column-gap:18px}}
+@media screen and (max-width:860px){
+#pagehead .idx{display:none}.mas-op{right:8px;top:8px}
+.ap-h{padding:12px 14px}.ap-b{padding:2px 14px 14px}.ap-h strong{font-size:21px}
+.as-g{display:block}.tks{grid-template-columns:1fr;gap:8px}.tk{display:flex;align-items:center;min-height:68px}.tf{width:92px;height:68px;flex:none}.tx{flex:1;min-width:0;padding:8px 12px}
+.content table.t-conv tr.rz{display:block;padding:0;margin:0;border:0;border-top:1px solid #e9eeeb;border-radius:0;background:none}.content table.t-conv tr.rz td{display:block;padding:0}.content table.t-conv tr.rz td::before{display:none}
+.rz button{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;background:none;border:0;padding:0 2px;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}.rz i{font-style:normal;color:var(--mut);width:22px;text-align:right;font-weight:600;flex:none}.rz b{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}.rz span{color:var(--mut);font-size:14px;text-align:right}.rz strong{min-width:26px;text-align:right;font-weight:600}.rz em{display:inline-block;width:9px;height:13px;border-radius:2px;background:#f2c200;margin-right:7px;vertical-align:-1px}.rz em.r{background:#cf2a1e}
+.t-conv tr.ce{display:none!important}.t-conv tr.rz.ab+tr{background:#f1f8f4;margin:0 0 10px}
+}
+@media screen and (max-width:860px){.apt[data-k=sanciones] .ap-b div:has(>button){flex-wrap:wrap}.lista-jugadores-wrap [style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))!important}.lista-jugadores-wrap [style*="grid-template-columns"]>*{min-width:0}}
+@media screen and (min-width:861px) and (max-width:960px){.apt[data-k=convocados] .ap-b>div{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -1565,6 +1598,7 @@ function makeEditableTable(container, columns, rows, onChange, opts={}){
       makeEditableTable(container, columns, rows, onChange, opts); onChange();
     };
     tdDel.appendChild(delBtn); tr.appendChild(tdDel);
+    if(estrecho.matches && table.classList.contains("t-conv")) table.appendChild(resumeFila(tr, row, table.classList.contains("t-min")));
     table.appendChild(tr);
   });
   container.appendChild(table);
@@ -5482,6 +5516,7 @@ function renderContentPartidos(){
     noRivalCard.appendChild(noRivalText); noRivalCard.appendChild(goBtn);
     content.appendChild(noRivalCard);
   }
+  apartadosPartido(content, m, [pizarraBtn, resExportBtn, delBtn]);
 }
 
 function renderContentConvocatoria(){
@@ -6985,20 +7020,19 @@ function renderSidebarSesiones(){
     _mal.forEach(s => { const b = document.createElement("button"); b.textContent = "Abrir " + s.fecha; b.onclick = () => { DATA.selectedSesionId = s.id; scheduleSave(); renderAll(); }; a.appendChild(b); });
     sidebar.appendChild(a);
   }
-  const list = document.createElement("ul"); list.className = "list-items"; sidebar.appendChild(list);
-  DATA.sesiones.forEach(s => {
+  listaSesiones(sidebar, (s, corta) => {
     const li = document.createElement("li"); li.className = s.id === DATA.selectedSesionId ? "active" : "";
     const dot = document.createElement("span"); dot.className = "status-dot"; dot.style.background = "#0b6b43";
     const nameSpan = document.createElement("span"); nameSpan.className = "item-name";
     const lbl = getSesionLabel(s);
-    nameSpan.textContent = (s.fecha ? s.fecha + " · " : "") + (s.objetivo || "Sesión sin objetivo");
+    nameSpan.textContent = (s.fecha ? (corta ? fISO(s.fecha).slice(5).split("-").reverse().join("/") : s.fecha) + " · " : "") + (s.objetivo || "Sesión sin objetivo");
     li.appendChild(dot); li.appendChild(nameSpan);
     const tag = document.createElement("span"); tag.className = "item-tag";
     tag.style.cssText = "background:var(--green);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px;white-space:nowrap;";
     tag.textContent = lbl.short;
     li.appendChild(tag);
     li.onclick = () => { DATA.selectedSesionId = s.id; scheduleSave(); renderAll(); };
-    list.appendChild(li);
+    li.dataset.b = [s.fecha, s.objetivo, lbl.full, ...s.bloques.map(b => b.nombre)].join(" "); return li;
   });
 }
 
@@ -7308,48 +7342,10 @@ function renderContentSesiones(){
       }).sort((a,b) => (parseInt(a.dorsal)||999)-(parseInt(b.dorsal)||999));
       if(jugGrupo.length === 0) return;
       const grpLbl = document.createElement("div");
-      grpLbl.style.cssText = "font-weight:700;font-size:11px;color:var(--navy);text-transform:uppercase;margin:10px 0 5px;";
+      grpLbl.className = "as-t";
       grpLbl.textContent = titulo; attCard.appendChild(grpLbl);
-      jugGrupo.forEach(p => {
-        const det = s.asistenciaDetalle[p.nombre] || {estado:"", nota:""};
-        const row = document.createElement("div");
-        row.style.cssText = `display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;border:1px solid ${det.estado==="asistio"?"var(--green)":det.estado==="tocado"?"#a35a08":det.estado?"#ccc":"var(--border)"};background:${det.estado==="asistio"?"#f0faf0":det.estado==="tocado"?"#fff8f0":"#fff"};margin-bottom:4px;`;
-        // Dorsal + nombre
-        const nameSpan = document.createElement("span"); nameSpan.style.cssText = "min-width:130px;font-size:12px;font-weight:700;";
-        nameSpan.textContent = (p.dorsal ? p.dorsal+" · " : "") + p.nombre;
-        row.appendChild(nameSpan);
-        // Estado selector
-        const sel = document.createElement("select"); sel.style.cssText = "font-size:11px;border-radius:5px;padding:2px 4px;border:1px solid var(--border);flex-shrink:0;";
-        const blankOpt = document.createElement("option"); blankOpt.value = ""; blankOpt.textContent = "— pendiente —"; sel.appendChild(blankOpt);
-        ATT_ESTADOS.forEach(({val,label,color}) => {
-          const opt = document.createElement("option"); opt.value = val; opt.textContent = label;
-          if(opt.style) opt.style.color = color;
-          if(det.estado === val) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.addEventListener("change", () => {
-          if(!s.asistenciaDetalle[p.nombre]) s.asistenciaDetalle[p.nombre] = {estado:"",nota:""};
-          s.asistenciaDetalle[p.nombre].estado = sel.value;
-          // Sync asistentes array: asistió OR tocado OR recuperacion = physically attended
-          if(sel.value === "asistio" || sel.value === "tocado" || sel.value === "recuperacion"){
-            if(!s.asistentes.includes(p.nombre)) s.asistentes.push(p.nombre);
-          } else {
-            s.asistentes = s.asistentes.filter(n => n !== p.nombre);
-          }
-          scheduleSave(); renderContentSesiones();
-        });
-        row.appendChild(sel);
-        // Nota
-        const noteInp = document.createElement("input"); noteInp.type = "text"; noteInp.placeholder = "nota (lesión, motivo…)";
-        noteInp.value = det.nota || ""; noteInp.style.cssText = "flex:1;font-size:11px;border-radius:4px;border:1px solid var(--border);padding:2px 6px;";
-        noteInp.addEventListener("input", () => {
-          if(!s.asistenciaDetalle[p.nombre]) s.asistenciaDetalle[p.nombre] = {estado:"",nota:""};
-          s.asistenciaDetalle[p.nombre].nota = noteInp.value;
-          scheduleSave();
-        });
-        row.className = "fila-w"; row.appendChild(noteInp);
-        attCard.appendChild(row);
-      });
+      const gr = document.createElement("div"); gr.className = "as-g"; attCard.appendChild(gr);
+      jugGrupo.forEach(p => gr.appendChild(filaAsistencia(s, p.nombre, p.dorsal)));
     });
     // ── Invitados (filial / juvenil) ──
     if(!s.invitados) s.invitados = [];
@@ -7359,49 +7355,8 @@ function renderContentSesiones(){
     attCard.appendChild(invSep);
 
     s.invitados.forEach((inv, idx) => {
-      const detInv = s.asistenciaDetalle[inv.nombre] || {estado:"", nota:""};
-      const rowInv = document.createElement("div");
-      rowInv.style.cssText = `display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;border:1px solid ${detInv.estado==="asistio"?"var(--green)":detInv.estado==="tocado"?"#a35a08":detInv.estado?"#ccc":"#cfdad4"};background:${detInv.estado==="asistio"?"#f0faf0":detInv.estado==="recuperacion"?"#f5f3ff":detInv.estado==="tocado"?"#fff8f0":"#f8f5ff"};margin-bottom:4px;`;
-      const nameSpanInv = document.createElement("span"); nameSpanInv.style.cssText = "min-width:130px;font-size:12px;font-weight:700;";
-      nameSpanInv.innerHTML = escapeHtml(inv.nombre) + ` <span style="font-size:9px;background:#2b6f77;color:#fff;border-radius:3px;padding:1px 4px;font-weight:600;">${escapeHtml(inv.equipo||"FILIAL")}</span>`;
-      rowInv.appendChild(nameSpanInv);
-      const selInv = document.createElement("select"); selInv.style.cssText = "font-size:11px;border-radius:5px;padding:2px 4px;border:1px solid var(--border);flex-shrink:0;";
-      const blankOptInv = document.createElement("option"); blankOptInv.value = ""; blankOptInv.textContent = "— pendiente —"; selInv.appendChild(blankOptInv);
-      ATT_ESTADOS.forEach(({val,label}) => {
-        const opt = document.createElement("option"); opt.value = val; opt.textContent = label;
-        if(detInv.estado === val) opt.selected = true;
-        selInv.appendChild(opt);
-      });
-      selInv.addEventListener("change", () => {
-        if(!s.asistenciaDetalle[inv.nombre]) s.asistenciaDetalle[inv.nombre] = {estado:"",nota:""};
-        s.asistenciaDetalle[inv.nombre].estado = selInv.value;
-        if(selInv.value === "asistio" || selInv.value === "tocado" || selInv.value === "recuperacion"){
-          if(!s.asistentes.includes(inv.nombre)) s.asistentes.push(inv.nombre);
-        } else {
-          s.asistentes = s.asistentes.filter(n => n !== inv.nombre);
-        }
-        scheduleSave(); renderContentSesiones();
-      });
-      rowInv.appendChild(selInv);
-      const noteInpInv = document.createElement("input"); noteInpInv.type = "text"; noteInpInv.placeholder = "nota…"; setTimeout(() => noteInpInv.parentElement && noteInpInv.parentElement.classList.add("fila-w"));
-      noteInpInv.value = detInv.nota || ""; noteInpInv.style.cssText = "flex:1;font-size:11px;border-radius:4px;border:1px solid var(--border);padding:2px 6px;";
-      noteInpInv.addEventListener("input", () => {
-        if(!s.asistenciaDetalle[inv.nombre]) s.asistenciaDetalle[inv.nombre] = {estado:"",nota:""};
-        s.asistenciaDetalle[inv.nombre].nota = noteInpInv.value;
-        scheduleSave();
-      });
-      rowInv.appendChild(noteInpInv);
-      const rmInvBtn = document.createElement("button"); rmInvBtn.textContent = "✕";
-      rmInvBtn.style.cssText = "background:none;border:none;color:#999;font-size:14px;cursor:pointer;padding:0 4px;flex-shrink:0;";
-      rmInvBtn.title = "Quitar de esta sesión";
-      rmInvBtn.onclick = () => {
-        s.invitados.splice(idx, 1);
-        s.asistentes = s.asistentes.filter(n => n !== inv.nombre);
-        delete s.asistenciaDetalle[inv.nombre];
-        scheduleSave(); renderContentSesiones();
-      };
-      rowInv.appendChild(rmInvBtn);
-      attCard.appendChild(rowInv);
+      let gi = attCard.querySelector(".as-g.inv"); if(!gi){ gi = document.createElement("div"); gi.className = "as-g inv"; attCard.appendChild(gi); }
+      gi.appendChild(filaAsistencia(s, inv.nombre, "", inv.equipo || "Filial", () => { s.invitados.splice(idx, 1); s.asistentes = s.asistentes.filter(n => n !== inv.nombre); delete s.asistenciaDetalle[inv.nombre]; scheduleSave(); renderContentSesiones(); }));
     });
 
     // Formulario añadir invitado
@@ -7435,16 +7390,15 @@ function renderContentSesiones(){
     // Quick buttons
     const qRow = document.createElement("div"); qRow.style.cssText = "display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;";
     const allBtn = document.createElement("button"); allBtn.style.cssText = "background:var(--green);color:#fff;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:700;";
-    allBtn.textContent = "✓ Todos asistieron";
+    allBtn.textContent = "Marcar que asistieron todos"; allBtn.title = "Los que ya tienen algo marcado no cambian";
     allBtn.onclick = () => {
-      DATA.plantilla.forEach(p => { s.asistenciaDetalle[p.nombre] = {estado:"asistio",nota:""}; });
-      s.asistentes = DATA.plantilla.map(p => p.nombre);
+      DATA.plantilla.forEach(p => { const d = s.asistenciaDetalle[p.nombre]; if(d && d.estado) return; s.asistenciaDetalle[p.nombre] = {estado:"asistio", nota:(d && d.nota) || ""}; if(!s.asistentes.includes(p.nombre)) s.asistentes.push(p.nombre); });
       scheduleSave(); renderContentSesiones();
     };
     const noneBtn = document.createElement("button"); noneBtn.style.cssText = "background:var(--light);border:1px solid var(--border);padding:5px 10px;border-radius:5px;font-size:12px;";
     noneBtn.textContent = "✕ Limpiar todo"; noneBtn.onclick = () => { s.asistenciaDetalle = {}; s.asistentes = []; scheduleSave(); renderContentSesiones(); };
     qRow.appendChild(allBtn); qRow.appendChild(noneBtn);
-    attCard.appendChild(qRow);
+    attCard.prepend(qRow);
     attSection.appendChild(attCard);
     content.appendChild(attSection);
   }
@@ -7676,7 +7630,7 @@ function renderContentSesiones(){
   const addBlockBtn = document.createElement("button"); addBlockBtn.className = "no-print";
   addBlockBtn.style.cssText = "background:var(--light);border:1px solid var(--border);padding:6px 12px;border-radius:5px;margin-bottom:10px;";
   addBlockBtn.textContent = "+ Añadir bloque";
-  addBlockBtn.onclick = () => { s.bloques.push(blankBloque()); scheduleSave(); renderContentSesiones(); };
+  addBlockBtn.onclick = () => { s.bloques.push(blankBloque()); APT.tarea[s.id] = s.bloques.length - 1; scheduleSave(); renderContentSesiones(); };
   content.appendChild(addBlockBtn);
 
   s.bloques.forEach((b, bi) => {
@@ -7881,12 +7835,13 @@ function renderContentSesiones(){
 
     const delBlockBtn = document.createElement("button"); delBlockBtn.className = "no-print";
     delBlockBtn.style.cssText = "background:var(--light);color:var(--red);padding:5px 12px;border-radius:5px;font-size:12px;margin-top:4px;display:block;";
-    delBlockBtn.textContent = "✕ Quitar bloque";
-    delBlockBtn.onclick = () => { s.bloques.splice(bi,1); scheduleSave(); renderContentSesiones(); };
+    delBlockBtn.textContent = "✕ Quitar tarea";
+    delBlockBtn.onclick = () => { s.bloques.splice(bi,1); APT.tarea[s.id] = -1; scheduleSave(); renderContentSesiones(); };
     card.appendChild(delBlockBtn);
 
     content.appendChild(card);
   });
+  apartadosSesion(content, s, [content.querySelector(".print-btns button"), asistBtn, dupBtn, delBtn]);
 }
 
 function openLibraryPicker(onSelect){
@@ -9744,6 +9699,7 @@ const fLarga = iso => { const [a,m,d] = iso.split("-").map(Number); return new D
 const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
 const jugado = m => m.golesFavor !== "" && m.golesContra !== "" && m.golesFavor != null && m.golesContra != null;
 function syncShell(){
+  setTimeout(() => { if(!document.querySelector("#pagehead .idx") || !document.querySelector("#content > .apt")) pintaCabecera(); }, 0);
   avisoNube();
   const mod = DATA.currentModule, s = seccDe(mod), lay = document.getElementById("layout");
   document.body.dataset.m = mod;
@@ -9935,7 +9891,7 @@ async function pide(url, op){
   if(r.ok) return d; const e = (Array.isArray(d) ? d[0] : d)?.error || {}; throw new ErrNube(r.status >= 500 ? "red" : e.status && !/identitytoolkit|securetoken/.test(url) ? e.status : e.message || e.status || String(r.status), e.message);
 }
 const cuenta = (que, cuerpo) => pide(`https://identitytoolkit.googleapis.com/v1/accounts:${que}?key=${FB.apiKey}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(cuerpo)});
-const guardaSesion = () => { try{ if(NUBE.ses) localStorage.setItem("mu_nube", JSON.stringify({uid:NUBE.ses.uid, email:NUBE.ses.email, r:NUBE.ses.r})); else localStorage.removeItem("mu_nube"); }catch(e){} };
+const guardaSesion = () => { idbSet("nube_ses", NUBE.ses ? {uid:NUBE.ses.uid, email:NUBE.ses.email, r:NUBE.ses.r} : null).catch(() => {}); try{ if(NUBE.ses) localStorage.setItem("mu_nube", JSON.stringify({uid:NUBE.ses.uid, email:NUBE.ses.email, r:NUBE.ses.r})); else localStorage.removeItem("mu_nube"); }catch(e){} };
 async function pase(){
   const s = NUBE.ses; if(s.t && s.caduca > Date.now() + 60000) return s.t;
   let d; try{ d = await pide(`https://securetoken.googleapis.com/v1/token?key=${FB.apiKey}`, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"grant_type=refresh_token&refresh_token=" + encodeURIComponent(s.r)}); }catch(e){ throw /TOKEN|USER/.test(e.c) ? new ErrNube("sesion") : e; }
@@ -10159,6 +10115,8 @@ function cargaNube(g){ const mia = g && NUBE.ses && g.uid === NUBE.ses.uid; Obje
 function sal(){ NUBE.ses = null; clearTimeout(NUBE.t); guardaSesion(); NUBE.duda = null; diNube("fuera"); }
 async function iniciaNube(){
   if(!window.indexedDB) return; let s = null; try{ s = JSON.parse(localStorage.getItem("mu_nube")); }catch(e){}
+  // La sesión está también en la base de datos: si el navegador pierde una, queda la otra
+  if(!s || !s.r) s = await idbGet("nube_ses");
   if(!s || !s.r){ NUBE.ses = null; diNube("fuera"); return; }
   NUBE.ses = s; cargaNube(await idbGet("nube")); NUBE.arranque = Date.now(); NUBE.pend = true; diNube("va", "Conectando"); piezas(DATA); sincroniza();
 }
@@ -10198,6 +10156,154 @@ function avisoNube(){
   const hace = NUBE.ses && ["duda","caducada"].includes(NUBE.estado) && DATA.currentModule !== "club"; let a = document.querySelector(".nube-a"); if(!hace){ a?.remove(); return; } if(a) return;
   a = document.createElement("button"); a.className = "nube-a no-print"; a.textContent = NUBE.estado === "duda" ? "Elige qué datos se quedan" : "Entra otra vez para seguir conectado"; a.onclick = () => irA("club"); document.body.appendChild(a);
 }
+// ===================================================================
+// APARTADOS: Partido y Sesión plegados, con un resumen en cada título
+// ===================================================================
+const estrecho = matchMedia("(max-width:860px)");
+estrecho.addEventListener("change", () => { if(["partidos","sesiones","convocatoria"].includes(DATA.currentModule) && !document.querySelector(".modal-overlay")) renderAll(); });
+const APT = {pref:{}, idx:[], menu:[], refresca:null, tarea:{}, meses:{}, sucio:false};
+try{ APT.pref = JSON.parse(localStorage.getItem("mu_apt")) || {}; }catch(e){}
+const aptAbierto = (mod, k, def) => APT.pref[mod]?.[k] ?? def;
+function aptGuarda(mod, k, v){ (APT.pref[mod] = APT.pref[mod] || {})[k] = v; try{ localStorage.setItem("mu_apt", JSON.stringify(APT.pref)); }catch(e){} }
+const uno = (n, s, p) => n + " " + (n === 1 ? s : p || s + "s");
+
+// lista: [clave, título, título corto, nodos, resumen(), abierto de inicio, al abrir]
+function montaApartados(content, mod, lista){
+  APT.idx = lista.map(([k,,c]) => [k, c]);
+  lista.forEach(([k, t, , nodos, res, def, alAbrir]) => {
+    const s = document.createElement("section"), h = document.createElement("button"), b = document.createElement("div"); s.className = "apt"; s.dataset.k = k; h.type = "button"; h.className = "ap-h"; b.className = "ap-b"; b.id = "apt-" + k; h.setAttribute("aria-controls", b.id);
+    h.innerHTML = `<span><strong>${escapeHtml(t)}</strong><small></small></span><i aria-hidden="true"></i>`; b.append(...nodos.filter(Boolean)); s.append(h, b); content.appendChild(s);
+    const pon = v => { b.hidden = !v; h.setAttribute("aria-expanded", v); s.classList.toggle("ab", v); if(v){ if(alAbrir) alAbrir(); b.querySelectorAll(".tarea-n input").forEach(ajustaTitulo); } };
+    s._pon = v => { aptGuarda(mod, k, v); pon(v); }; s._res = res; h.onclick = () => s._pon(b.hidden); pon(aptAbierto(mod, k, def));
+  });
+  resumeApartados(); requestAnimationFrame(marcaIndice);
+}
+function resumeApartados(){ document.querySelectorAll("#content > .apt").forEach(s => { let t = ""; try{ t = s._res(); }catch(e){} const m = s.querySelector(".ap-h small"); if(m.textContent !== t) m.textContent = t; }); }
+let _resT = 0; const luegoResume = () => { cancelAnimationFrame(_resT); _resT = requestAnimationFrame(() => { resumeApartados(); refrescaRz(); }); };
+["input","change","click"].forEach(t => document.addEventListener(t, e => { if(document.querySelector("#content > .apt,#content tr.rz")) luegoResume(); }));
+function irApartado(k){
+  const s = document.querySelector(`#content > .apt[data-k="${k}"]`); if(!s) return; if(!s.classList.contains("ab")) s._pon(true);
+  scrollTo({top:s.getBoundingClientRect().top + scrollY - document.getElementById("pagehead").offsetHeight - 14, behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+}
+// Índice y menú de los tres puntos, en la cabecera
+function pintaCabecera(){
+  const h = document.getElementById("pagehead"); if(!h) return; h.querySelector(".idx")?.remove(); h.querySelector(".mas-op")?.remove(); document.querySelectorAll(".menu-op").forEach(x => { if(x !== APT.caja) x.remove(); });
+  const hay = document.querySelector("#content > .apt"); if(!hay){ APT.caja?.remove(); APT.caja = null; APT.idx = []; return; }
+  const n = document.createElement("nav"); n.className = "idx"; n.setAttribute("aria-label", "Apartados"); APT.idx.forEach(([k,c]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = c; b.onclick = () => irApartado(k); n.appendChild(b); }); h.appendChild(n);
+  if(APT.caja){ const b = document.createElement("button"); b.type = "button"; b.className = "mas-op"; b.setAttribute("aria-label", "Más opciones"); b.setAttribute("aria-expanded", "false"); b.textContent = "···"; b.onclick = () => abreMenu(b); h.appendChild(b); }
+  marcaIndice();
+}
+function marcaIndice(){
+  const q = [...document.querySelectorAll("#content > .apt")], n = document.querySelector("#pagehead .idx"); if(!q.length || !n) return; const y = document.getElementById("pagehead").offsetHeight + 60;
+  const fin = innerHeight + scrollY >= document.documentElement.scrollHeight - 4; let s = q[0]; q.forEach(x => { if(x.getBoundingClientRect().top <= y) s = x; }); if(fin && scrollY > 0 && APT.pulsado) s = q.find(x => x.dataset.k === APT.pulsado) || s;
+  n.querySelectorAll("button").forEach(b => { const on = b.dataset.k === s.dataset.k; b.classList.toggle("on", on); if(on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+}
+document.addEventListener("click", e => { const b = e.target.closest?.(".idx button"); APT.pulsado = b ? b.dataset.k : APT.pulsado; });
+addEventListener("scroll", () => requestAnimationFrame(marcaIndice), {passive:true});
+// Los botones de siempre, guardados en el menú. Se mueven de sitio, así que hacen lo mismo que antes
+function ponMenu(botones){
+  document.querySelectorAll(".menu-op").forEach(x => x.remove()); const c = APT.caja = document.createElement("div"); c.className = "menu-op no-print";
+  botones.filter(Boolean).forEach(b => { b.removeAttribute("style"); b.textContent = b.textContent.replace(RE_EMO, "").trim(); b.className = /^Eliminar/.test(b.textContent) ? "mal" : ""; c.appendChild(b); });
+  c.addEventListener("click", e => { if(e.target.closest("button")) cierraMenu(); }); document.body.appendChild(c);
+}
+function cierraMenu(){ APT.caja?.classList.remove("ab"); document.querySelector(".mas-op")?.setAttribute("aria-expanded", "false"); }
+function abreMenu(b){ const c = APT.caja; if(c.classList.contains("ab")) return cierraMenu(); const r = b.getBoundingClientRect(); c.style.top = r.bottom + 6 + "px"; c.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + "px"; c.classList.add("ab"); b.setAttribute("aria-expanded", "true"); c.querySelector("button:not([disabled])")?.focus({preventScroll:true}); }
+document.addEventListener("pointerdown", e => { if(APT.caja?.classList.contains("ab") && !e.target.closest(".menu-op,.mas-op")) cierraMenu(); }, true);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && APT.caja?.classList.contains("ab")){ cierraMenu(); document.querySelector(".mas-op")?.focus(); } });
+addEventListener("scroll", cierraMenu, {passive:true});
+
+// ---- Partido
+function apartadosPartido(content, m, botones){
+  const h = [...content.children], hasta = {}; let k = "arriba"; const cl = {"Datos del partido":"datos", "Lista de convocados":"convocados", "Sanciones y riesgo":"sanciones", "Pizarra táctica":"pizarra", "Informe post-partido":"informe", "Análisis del rival":"rival"};
+  h.forEach(e => { if(botones.includes(e) || e.matches(".no-print") && e.tagName === "BUTTON" && /Eliminar este/.test(e.textContent)) return; if(e.matches(".resu.camb")){ hasta.cambios = [e]; return; } if(e.matches(".resu")){ hasta.resultado = [e]; return; }
+    if(e.matches(".section-title")){ k = Object.entries(cl).find(([t]) => e.textContent.includes(t))?.[1] || "otros"; hasta[k] = []; return; } (hasta[k] = hasta[k] || []).push(e); });
+  const suelto = e => e.classList.contains("note") && /Para imprimir la hoja/.test(e.textContent) || e.querySelector(":scope > button") && /Tarjeta resultado/.test(e.textContent);
+  const arriba = hasta.arriba || []; hasta.datos = hasta.datos.filter(e => !suelto(e)); content.innerHTML = ""; content.append(...arriba);
+  const gol = () => { if(!jugado(m)) return "Sin resultado"; const f = +m.golesFavor, c = +m.golesContra, g = golesDe(m), q = Math.max(0, f + c - g.length); return (f > c ? "Ganado " : f < c ? "Perdido " : "Empate ") + f + "-" + c + (q ? ", " + (q === 1 ? "falta 1 gol" : "faltan " + q + " goles") + " por detallar" : ""); };
+  const conv = () => m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado||""));
+  const futuro = !jugado(m) && fISO(m.fecha) > hoyISO();
+  ponMenu(botones);
+  montaApartados(content, "partidos", [
+    ["resultado","Resultado y goles","Resultado",hasta.resultado,gol,true],
+    ["cambios","Alineación y cambios","Cambios",hasta.cambios,() => { const t = m.lineup.filter(l => l.estado === "Titular" && txt(l.nombre)).length, c = (m.cambios||[]).length, x = (m.convocadosInvitados||[]).filter(i => txt(i.nombre) && !enLista(m, i.nombre)).length; return (t ? uno(t, "titular", "titulares") + ", " + (c ? uno(c, "cambio") : "sin cambios apuntados") : "Sin titulares") + (x ? ". Hay " + uno(x, "invitado") + " fuera de la lista" : ""); },false],
+    ["convocados","Lista de convocados","Convocados",hasta.convocados,() => { const c = conv(), f = jugado(m) ? c.filter(l => jugoEn(l) && !txt(l.puntuacion)).length : 0; return uno(c.length, "jugador", "jugadores") + (f ? ", " + (f === 1 ? "falta 1 puntuación" : "faltan " + f + " puntuaciones") : ""); },!estrecho.matches && !futuro],
+    ["datos","Datos del partido","Datos",hasta.datos,() => [fISO(m.fecha) ? mayus(fLarga(fISO(m.fecha))) : "Sin fecha", m.hora, m.sede === "Visitante" ? "fuera" : "en casa", txt(m.campo)].filter(Boolean).join(", "),futuro || !m.fecha || !m.rival],
+    hasta.sanciones && ["sanciones","Sanciones y riesgo","Sanciones",hasta.sanciones,() => { const a = Object.entries(getTarjetasAcumuladas()), en = n => DATA.plantilla.some(p => p.nombre === n), s = a.filter(([n,t]) => en(n) && (t.tr > 0 || t.ta >= umbralTA())).length, r = a.filter(([n,t]) => en(n) && !(t.tr > 0) && t.ta === umbralTA() - 1).length; return (s ? uno(s, "sancionado") : "Sin sancionados") + ", " + (r ? r + " a una amarilla" : "nadie en riesgo"); },false],
+    ["pizarra","Pizarra táctica","Pizarra",hasta.pizarra,() => { const n = (m.pizarra?.jugadores||[]).length; return n ? uno(n, "jugador", "jugadores") + " en el campo" : "Vacía"; },false],
+    ["informe","Informe del partido","Informe",hasta.informe,() => { const i = m.informe || {}, v = ["resumen","salio_bien","mejorar","destacados"].filter(q => txt(i[q])).length; return v ? v + " de 4 partes escritas" : "Sin escribir"; },false],
+    ["rival","Análisis del rival","Rival",hasta.rival,() => findRivalTeam(m.rival) ? "Con ficha en Rivales" : "Sin ficha en Rivales",false]
+  ].filter(Boolean));
+  pintaCabecera();
+}
+// ---- Sesión
+function apartadosSesion(content, s, botones){
+  const h = [...content.children].filter(e => !botones.includes(e)), g = {datos:[], nota:[], asistencia:[], equipos:[], tareas:[]}; let k = "datos";
+  h.forEach(e => { if(e.matches(".header-block,.print-btns")) return; if(e.matches(".sesion-attendance-section")){ e.querySelector(".section-title")?.remove(); g.asistencia.push(e); return; }
+    if(e.matches(".section-title")){ const t = e.textContent; k = /Nota/.test(t) ? "nota" : /Lista de jugadores/.test(t) ? "equipos" : /Bloques/.test(t) ? "tareas" : k; return; } g[k].push(e); });
+  content.innerHTML = ""; ponMenu(botones); const fichas = g.tareas.filter(e => e.matches(".card")), add = g.tareas.find(e => e.tagName === "BUTTON"); add.textContent = "+ Añadir tarea";
+  const det = () => { const d = s.asistenciaDetalle || {}, l = [...DATA.plantilla.map(p => p.nombre), ...(s.invitados||[]).map(i => i.nombre).filter(n => d[n]?.estado)], c = {}; l.forEach(n => { const e = d[n]?.estado || ""; c[e] = (c[e]||0) + 1; }); return {c, n:l.length, falta:(c["no-trabajo"]||0) + (c["no-otros"]||0)}; };
+  montaApartados(content, "sesiones", [
+    ["datos","Datos de la sesión","Datos",g.datos,() => [fISO(s.fecha) ? mayus(fLarga(fISO(s.fecha))) : txt(s.fecha) || "Sin fecha", txt(s.lugar), txt(s.duracionTotal) && (/^\d+$/.test(txt(s.duracionTotal)) ? s.duracionTotal + " min" : s.duracionTotal), txt(getSesionLabel(s).full)].filter(Boolean).join(", "),!s.fecha],
+    ["tareas","Tareas","Tareas",[tiraTareas(s, fichas), add, ...fichas],() => { const n = s.bloques.length, t = s.bloques.reduce((a,b) => a + (aNum(b.duracion)||0), 0); return n ? uno(n, "tarea") + (t ? ", " + t + " minutos" : "") : "Sin tareas"; },true],
+    ["asistencia","Asistencia","Asistencia",g.asistencia,() => { const {c, n, falta} = det(), v = (c.asistio||0) + (c.recuperacion||0) + (c.tocado||0); if((c[""]||0) === n) return "Sin pasar lista"; return [`${v} de ${n}`, falta && uno(falta, "falta"), c.tocado && uno(c.tocado, "tocado"), c[""] && c[""] + " sin marcar"].filter(Boolean).join(", "); },!estrecho.matches || s.fecha && fISO(s.fecha) === hoyISO()],
+    g.equipos.length && ["equipos","Equipos","Equipos",g.equipos,() => { const e = (s.equiposEntren||[]).filter(q => q.jugadores.length).length; return e ? uno(e, "equipo") + " con jugadores" : "Sin hacer"; },false,() => { if(APT.sucio) setTimeout(() => { if(DATA.currentModule === "sesiones") renderContentSesiones(); }, 0); }],
+    ["nota","Nota del entrenamiento","Nota",g.nota,() => txt(s.notaEntreno) ? txt(s.notaEntreno).slice(0, 60) + (txt(s.notaEntreno).length > 60 ? "…" : "") : "Sin escribir",false]
+  ].filter(Boolean));
+  APT.sucio = false; pintaCabecera();
+}
+// Las tareas en pequeño; al pulsar una se abre su ficha
+function tiraTareas(s, fichas){
+  const t = document.createElement("div"); t.className = "tks"; let n = APT.tarea[s.id] ?? -1; if(n >= s.bloques.length) n = -1;
+  const pinta = () => { t.querySelectorAll(".tk").forEach((b,i) => { b.classList.toggle("on", i === n); b.setAttribute("aria-expanded", i === n); }); fichas.forEach((f,i) => { f.hidden = i !== n; }); };
+  const rotula = (b, x, i) => { b.querySelector("b").textContent = (i + 1) + ". " + (txt(x.nombre) || "Sin nombre"); b.querySelector("small").textContent = [txt(x.categoria), txt(x.duracion) && (/^\d+$/.test(txt(x.duracion)) ? x.duracion + " min" : x.duracion)].filter(Boolean).join(", "); };
+  s.bloques.forEach((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "tk"; b.innerHTML = `<span class="tf"></span><span class="tx"><b></b><small></small></span>`; const f = x.foto && String(x.foto).startsWith("data:") ? x.foto : ""; if(f){ const im = document.createElement("img"); im.src = f; im.alt = ""; im.loading = "lazy"; b.firstChild.appendChild(im); } rotula(b, x, i);
+    b.onclick = () => { n = n === i ? -1 : i; APT.tarea[s.id] = n; pinta(); if(n >= 0){ const y = fichas[n]; y.querySelectorAll(".tarea-n input").forEach(ajustaTitulo); const r = y.getBoundingClientRect(); if(r.top > innerHeight - 160) scrollTo({top:r.top + scrollY - document.getElementById("pagehead").offsetHeight - 12, behavior:"smooth"}); } }; t.appendChild(b); fichas[i].addEventListener("input", () => rotula(b, x, i)); fichas[i].addEventListener("change", () => rotula(b, x, i)); });
+  pinta(); return t;
+}
+// Un jugador en la asistencia. Un toque cambia el estado; el motivo solo sale si hace falta
+const AS_VUELTA = {"":"asistio", asistio:"no-otros", "no-otros":"tocado", "no-trabajo":"tocado", tocado:"", recuperacion:""}, AS_TXT = {"":"Sin marcar", asistio:"Asistió", "no-otros":"Faltó", "no-trabajo":"Faltó, trabajo", tocado:"Tocado", recuperacion:"Recuperación"};
+function filaAsistencia(s, nombre, dorsal, equipo, quitar){
+  const d = document.createElement("div"); d.className = "asf"; let verNota = false; const dt = () => s.asistenciaDetalle[nombre] || {estado:"", nota:""};
+  const pon = e => { const x = s.asistenciaDetalle[nombre] || (s.asistenciaDetalle[nombre] = {estado:"", nota:""}); x.estado = e; const va = ["asistio","tocado","recuperacion"].includes(e); if(va){ if(!s.asistentes.includes(nombre)) s.asistentes.push(nombre); } else s.asistentes = s.asistentes.filter(n => n !== nombre); APT.sucio = true; verNota = e.startsWith("no-") || e === "tocado" || e === "recuperacion"; scheduleSave(); pinta(); const q = document.querySelector('#content > .apt[data-k="equipos"].ab'); if(q || !document.querySelector('#content > .apt[data-k="equipos"]')){ clearTimeout(APT.te); APT.te = setTimeout(() => { if(DATA.currentModule === "sesiones" && DATA.selectedSesionId === s.id && APT.sucio && !document.activeElement?.closest?.(".asf input")) renderContentSesiones(); }, 1500); } };
+  const pinta = () => {
+    const {estado:e, nota} = dt(), falta = e.startsWith("no-"), mal = e === "tocado" || e === "recuperacion", ab = verNota || !!txt(nota);
+    d.dataset.e = falta ? "falta" : mal ? e : e; d.innerHTML = `<button type="button" class="an" title="Escribir una nota"><i>${escapeHtml(dorsal||"")}</i><b>${escapeHtml(nombre)}</b>${equipo ? `<em>${escapeHtml(equipo)}</em>` : ""}</button><button type="button" class="ae" aria-label="${escapeHtml(nombre)}: ${AS_TXT[e]}. Cambiar">${AS_TXT[e]}</button>${quitar ? '<button type="button" class="aq" aria-label="Quitar de esta sesión">✕</button>' : ""}${ab ? `<div class="am">${falta ? `<button type="button" data-v="no-trabajo" class="${e === "no-trabajo" ? "on" : ""}">Trabajo</button><button type="button" data-v="no-otros" class="${e === "no-otros" ? "on" : ""}">Otro motivo</button>` : mal ? `<button type="button" data-v="tocado" class="${e === "tocado" ? "on" : ""}">Tocado o baja</button><button type="button" data-v="recuperacion" class="${e === "recuperacion" ? "on" : ""}">Recuperación</button>` : ""}<input type="text" placeholder="${falta ? "Motivo" : mal ? "Qué tiene" : "Nota"}" aria-label="Nota de ${escapeHtml(nombre)}"></div>` : ""}`;
+    const i = d.querySelector(".am input"); if(i){ i.value = nota || ""; i.oninput = () => { (s.asistenciaDetalle[nombre] || (s.asistenciaDetalle[nombre] = {estado:"", nota:""})).nota = i.value; scheduleSave(); }; }
+    d.querySelector(".ae").onclick = () => { pon(AS_VUELTA[e] ?? ""); d.querySelector(".ae").focus({preventScroll:true}); }; d.querySelectorAll("[data-v]").forEach(b => b.onclick = () => pon(b.dataset.v)); d.querySelector(".an").onclick = () => { verNota = !verNota; pinta(); d.querySelector(".am input")?.focus(); }; const q = d.querySelector(".aq"); if(q) q.onclick = quitar;
+  };
+  pinta(); return d;
+}
+
+// ---- Convocados en el móvil: una línea por jugador, y al tocarla se abren sus casillas
+const RZ_AB = new WeakSet();
+function resumeFila(tr, row, conMin){
+  const r = document.createElement("tr"), c = document.createElement("td"); r.className = "rz"; c.colSpan = 12; c.innerHTML = '<button type="button"><i></i><b></b><span></span><strong></strong></button>'; r.appendChild(c); if(!txt(row.nombre)) RZ_AB.add(row);
+  const b = c.firstChild, ab = v => { tr.classList.toggle("ce", !v); r.classList.toggle("ab", v); b.setAttribute("aria-expanded", v); if(v) RZ_AB.add(row); else RZ_AB.delete(row); }; r._abre = ab; tr._rz = r;
+  r._pinta = () => { const j = jugoEn(row), e = row.estado === "Suplente (entró)" ? "Entró" : row.estado === "Banquillo (no jugó)" ? "No jugó" : row.estado || "Convocado", q = [];
+    const n = (aNum(row.goles)||0); if(conMin && n) q.push(n === 1 ? "1 gol" : n + " goles"); q.push(e); if(conMin && j && txt(row.minutos)) q.push(row.minutos + "'"); if(!conMin && txt(row.puestoPrincipal)) q.push(row.puestoPrincipal);
+    const h = `${dorsalDe(row.nombre)}|${row.nombre}|${q.join(" · ")}|${row.ta}|${row.tr}|${row.da}|${row.puntuacion}`; if(r._h === h) return; r._h = h; b.querySelector("i").textContent = dorsalDe(row.nombre) || ""; b.querySelector("b").textContent = txt(row.nombre) || "Nuevo jugador";
+    const sp = b.querySelector("span"); sp.textContent = q.join(" · "); if((aNum(row.tr)||0) > 0 || row.da) sp.insertAdjacentHTML("afterbegin", '<em class="r"></em>'); else if((aNum(row.ta)||0) > 0) sp.insertAdjacentHTML("afterbegin", '<em></em>'); b.querySelector("strong").textContent = conMin ? txt(row.puntuacion) || (j ? "–" : "") : ""; };
+  b.onclick = () => ab(tr.classList.contains("ce")); r._pinta(); ab(RZ_AB.has(row)); return r;
+}
+function refrescaRz(){ document.querySelectorAll("#content tr.rz").forEach(r => r._pinta()); }
+// Intro baja a la misma casilla del siguiente jugador; con Mayúsculas, sube
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return; const i = e.target; if(!i.matches?.("#content .edit-table td input:not([type=checkbox]):not([list])") || i.closest(".fch")) return;
+  const tr = i.closest("tr"), n = i.closest("td").cellIndex; let s = tr; do{ s = e.shiftKey ? s.previousElementSibling : s.nextElementSibling; }while(s && (s.matches(".rz") || !s.cells[n]?.querySelector("input:not([type=checkbox]):not([disabled])"))); e.preventDefault(); if(!s) return;
+  if(s._rz && s.classList.contains("ce")){ tr._rz?._abre(false); s._rz._abre(true); } const d = s.cells[n].querySelector("input"); d.focus(); d.select?.();
+});
+
+// ---- Sesiones por meses, con buscador
+function listaSesiones(sidebar, hazFila){
+  const MES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"], g = new Map(); let bus = null;
+  DATA.sesiones.forEach(s => { const i = fISO(s.fecha), k = /^20\d\d-/.test(i||"") ? i.slice(0,7) : "sin"; if(!g.has(k)) g.set(k, []); g.get(k).push(s); }); const ks = [...g.keys()].sort((a,b) => a === "sin" ? -1 : b === "sin" ? 1 : b.localeCompare(a)), act = DATA.sesiones.find(s => s.id === DATA.selectedSesionId), kAct = act && ks.find(k => g.get(k).includes(act)), hoyK = ks.find(k => k !== "sin" && k <= hoyISO().slice(0,7)), gr = [];
+  if(DATA.sesiones.length > 12){ bus = document.createElement("input"); bus.className = "search"; bus.placeholder = "Buscar sesión..."; bus.setAttribute("aria-label", "Buscar sesión"); sidebar.appendChild(bus); }
+  ks.forEach(k => { const l = g.get(k), [a, m] = k.split("-"), h = document.createElement("button"), ul = document.createElement("ul"); h.type = "button"; h.className = "mes-h"; ul.className = "list-items"; h.innerHTML = `<span>${k === "sin" ? "Sin fecha" : MES[+m - 1] + (a === hoyISO().slice(0,4) ? "" : " " + a)}</span><small>${l.length}</small><i aria-hidden="true"></i>`;
+    if(k !== "sin") l.sort((x,y) => fISO(y.fecha).localeCompare(fISO(x.fecha))); l.forEach(s => ul.appendChild(hazFila(s, k !== "sin")));
+    const pon = v => { ul.hidden = !v; h.setAttribute("aria-expanded", v); h.classList.toggle("ab", v); }; h.onclick = () => { APT.meses[k] = ul.hidden; pon(ul.hidden); }; const def = () => k === kAct || (APT.meses[k] ?? (k === hoyK || k === "sin" || ks.length === 1)); pon(def()); sidebar.append(h, ul); gr.push({h, ul, pon, def}); });
+  if(bus) bus.oninput = () => { const q = quitaTildes(bus.value); gr.forEach(({h, ul, pon, def}) => { let n = 0; [...ul.children].forEach(li => { const ok = !q || quitaTildes(li.dataset.b).includes(q); li.hidden = !ok; if(ok) n++; }); h.hidden = !!q && !n; if(q) pon(n > 0); else pon(def()); }); };
+}
+const quitaTildes = t => txt(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function pulir(raiz){
   if(raiz.nodeType === 3) raiz = raiz.parentElement; if(!raiz || !raiz.closest || raiz.closest("svg,#legacy,[class*=hoja]")) return;
   if(raiz.id === "content" || raiz.closest("#content")) raiz.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo);
@@ -10208,7 +10314,7 @@ function pulir(raiz){
       if(k){ const e = document.createElement("i"); if(k[0] === "#"){ e.className = "dt"; e.style.background = k; } else e.className = k; f.append(e); } else if(t[i] === " ") i++; }
     f.append(t.slice(i)); n.replaceWith(f); });
   (raiz.matches("button") ? [raiz] : raiz.querySelectorAll("button")).forEach(b => {
-    if(b.closest("#pagehead,.hero,.pan,.aviso,.rail,.bottom,.mas,.conv-bar,.sacar,.resu") || b.id === "listToggle") return;
+    if(b.closest(".ap-h,.tks,.asf,tr.rz,.mes-h,.menu-op,#pagehead,.hero,.pan,.aviso,.rail,.bottom,.mas,.conv-bar,.sacar,.resu") || b.id === "listToggle") return;
     const bg = b.style.background || b.style.backgroundColor, t = b.textContent.replace(/^[\s↻↺]+/,"").trim(); let k = "";
     if(/^(Eliminar|Borrar|Vaciar|Limpiar|Quitar|✕ (Limpiar|Quitar|Eliminar))/.test(t)) k = "d";
     else if(/^(Imprimir|Compartir|Imagen|Tarjeta|Pizarra t|Exportar|Con foto|Sin |Guardar imagen|Duplicar|Importar|Repartir|Reparar|Personalizar|Resumen|Generar desde)/.test(t)) k = "s";
@@ -10765,7 +10871,7 @@ function revierte(cur, antes, tras){
   }
   return antes;
 }
-const NOMBRE_BORRADO = {partidos:"Partido eliminado", sesiones:"Sesión eliminada", plantilla:"Jugador eliminado", bloques:"Bloque quitado", calendario:"Evento eliminado", goles:"Gol quitado", lineup:"Jugador quitado de la lista", lesiones:"Lesión quitada", microciclos:"Microciclo eliminado", biblioteca:"Tarea eliminada", cambios:"Cambio quitado", jornadas:"Jornada eliminada", teams:"Rival eliminado", convocadosInvitados:"Jugador quitado de la lista", invitados:"Invitado quitado"};
+const NOMBRE_BORRADO = {partidos:"Partido eliminado", sesiones:"Sesión eliminada", plantilla:"Jugador eliminado", bloques:"Tarea quitada", calendario:"Evento eliminado", goles:"Gol quitado", lineup:"Jugador quitado de la lista", lesiones:"Lesión quitada", microciclos:"Microciclo eliminado", biblioteca:"Tarea eliminada", cambios:"Cambio quitado", jornadas:"Jornada eliminada", teams:"Rival eliminado", convocadosInvitados:"Jugador quitado de la lista", invitados:"Invitado quitado"};
 // Busca lo primero que falta, de fuera hacia dentro, para ponerle nombre al aviso
 function loBorrado(a, b){
   let capa = [[a,b]];
