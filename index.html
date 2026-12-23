@@ -787,6 +787,15 @@ body.con-papel #papel{display:block}
 .vk{display:flex!important;gap:12px;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid #e6ebe8;font-size:15px;font-weight:400;cursor:pointer}.vk input{flex:none;width:22px!important;height:22px!important;margin:0}.vk span{min-width:0;overflow-wrap:anywhere}
 .vers details{margin-top:18px;border-top:1px solid #dfe5e1;padding-top:12px}.vers summary{cursor:pointer;font-weight:600;min-height:32px}.modal-box .vt{background:#fff;border:1px solid #d9b8b5;color:var(--red);border-radius:8px;min-height:42px;padding:0 16px;font-weight:600;font-size:15px}.modal-box .vb{background:#fff;border:1px solid #c3cec8;border-radius:8px;padding:0 16px;font-weight:600;font-size:15px;color:var(--ink)}
 }
+
+@media screen{
+.sanc{background:#fff;border:1px solid #dfe5e1;border-radius:12px;padding:16px 18px;margin-bottom:14px}.sanc.si{border:2px solid var(--red);background:#fff6f5}.sanc h3{margin:0;font-size:19px}.sanc.si h3{color:var(--red)}.sanc p{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.sl{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0 0;margin-top:10px;border-top:1px solid #e6ebe8}.sl span{min-width:0}.sl strong{display:block;font-size:15px}.sl small{display:block;font-size:14px;color:var(--mut);margin-top:2px;line-height:1.4}.sl label{flex:none;font-size:13px;font-weight:600;color:var(--mut)}.sl select{display:block;margin-top:3px;min-height:42px;font-size:16px!important;min-width:130px}.sanc details{margin-top:12px}.sanc summary{cursor:pointer;font-weight:600;font-size:14px;min-height:30px}
+.chapa{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;margin-top:6px}
+.sidebar li .s-tag{flex:none;background:var(--red);color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.aviso .cuantos{display:flex;gap:8px;flex-wrap:wrap}.aviso .cuantos button{min-width:46px;padding:0 14px}.aviso+.aviso{margin-top:0}
+}
+@media screen and (max-width:860px){.sl{flex-wrap:wrap}.sl span{flex:1 0 100%}.sl label,.sl select{width:100%}}
 </style>
 </head>
 <body>
@@ -2784,7 +2793,7 @@ function renderSidebarPlantilla(){
         dispDot.style.background = esSancionadoTarjetas?"#6b7280":disp==="disponible"?"#22c55e":disp==="tocado"?"#f59e0b":disp==="lesionado"?"#ef4444":"#6b7280";
         dispDot.title = esSancionadoTarjetas?"Sancionado por tarjetas":"Disponibilidad: " + disp.charAt(0).toUpperCase()+disp.slice(1);
         li.appendChild(dot); li.appendChild(nameSpan);
-        if(taBadge.textContent) li.appendChild(taBadge);
+        const _ns = pAcum.tr + (pAcum.ta >= UMBRAL ? 1 : 0); if(_ns){ const t = document.createElement("span"); t.className = "s-tag"; t.textContent = "Sanc. " + _ns; t.title = "Sancionado: le " + (_ns === 1 ? "queda 1 partido" : "quedan " + _ns + " partidos"); li.appendChild(t); } else if(taBadge.textContent) li.appendChild(taBadge);
         li.appendChild(dispDot);
         if(p.equipo === "Filial"){
           const tag = document.createElement("span"); tag.className = "item-tag"; tag.textContent = "Filial";
@@ -3757,6 +3766,7 @@ function renderContentPlantilla(){
   paisSel.addEventListener("change", () => renderContentPlantilla());
   paisCard.appendChild(paisSel);
   datosGrid.appendChild(paisCard);
+  const _cs = cuadroSancion(player); if(_cs) content.appendChild(_cs);
   content.appendChild(datosGrid);
 
   const equipoGrid = document.createElement("div"); equipoGrid.className = "grid5";
@@ -3770,7 +3780,8 @@ function renderContentPlantilla(){
   const dispOpts = [["disponible","✅ Disponible"],["tocado","🟡 Tocado/Molestias"],["lesionado","🔴 Lesionado"],["sancionado","⛔ Sancionado"]];
   const dispSel = document.createElement("select");
   dispOpts.forEach(([val,lbl]) => { const o = document.createElement("option"); o.value=val; o.textContent=lbl; if(player.disponibilidad===val) o.selected=true; dispSel.appendChild(o); });
-  dispSel.addEventListener("change", () => { player.disponibilidad = dispSel.value; scheduleSave(); renderSidebarPlantilla(); renderContentPlantilla(); });
+  const _sanc = sancionDe(player); if(_sanc && _sanc.n && (player.disponibilidad||"disponible") !== "lesionado"){ const o = document.createElement("option"); o.value = "_auto"; o.textContent = "Sancionado por tarjetas"; o.selected = true; dispSel.prepend(o); }
+  dispSel.addEventListener("change", () => { if(dispSel.value !== "_auto") player.disponibilidad = dispSel.value; scheduleSave(); renderSidebarPlantilla(); renderContentPlantilla(); });
   dispCard.appendChild(dispSel);
   equipoGrid.appendChild(dispCard);
   // Yellow card cycle counter — only counts matches AFTER taReinicioCiclo date
@@ -3826,14 +3837,6 @@ function renderContentPlantilla(){
   equipoGrid.appendChild(taAccCard);
   content.appendChild(equipoGrid);
 
-  // Roja directa banner — siempre visible cuando hay TR acumulado pendiente
-  if(trAcum > 0){
-    const trBanner = document.createElement("div");
-    trBanner.style.cssText = "background:#fef2f2;border:2px solid #991b1b;border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:13px;font-weight:700;color:#991b1b;";
-    trBanner.innerHTML = `Sancionado. ${escapeHtml(txtExp(_acumPlayer))}.<br><span style="font-size:11px;font-weight:400;">Se quita solo al poner el resultado del partido que se pierde.</span>`;
-    content.appendChild(trBanner);
-  }
-
   // Disponibilidad banner (only if not available)
   const disp = player.disponibilidad || "disponible";
   if(disp !== "disponible"){
@@ -3845,10 +3848,6 @@ function renderContentPlantilla(){
     content.appendChild(dispBanner);
   }
   if(taAcc >= UMBRAL_TA){
-    const taBanner = document.createElement("div");
-    taBanner.style.cssText = "background:#ffe0e0;border:2px solid var(--red);border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--red);";
-    taBanner.innerHTML = `🟨 ${taAcc} amarillas en ciclo actual — PENDIENTE CUMPLIR 1 PARTIDO DE SANCIÓN.<br><span style="font-size:11px;font-weight:400;">Márcalo como "Sancionado" en disponibilidad y pulsa "✅ Ya cumplió la sanción" para iniciar nuevo ciclo.</span>`;
-    content.appendChild(taBanner);
   } else if(taAcc === UMBRAL_TA-1){
     const taBanner = document.createElement("div");
     taBanner.style.cssText = "background:#fff8e1;border:2px solid #f57f17;border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:13px;font-weight:700;color:#a35a08;";
@@ -9783,11 +9782,13 @@ function renderContentInicio(){
   const cl = computeClasificacion(), pos = cl.findIndex(t => mismoEquipo(t.nombre, DATA.clubName)), hayLiga = pos >= 0 && cl[pos].pj > 0;
   const linea = (n,l) => l.length ? `<div class="ln"><b>${n}</b><span>${l.map(E).join(", ")}</span></div>` : "";
   const pausa = COPIA.estado === "pausa" || COPIA.estado === "error" ? `<div class="aviso"><span>${COPIA.estado === "pausa" ? "La copia automática está en pausa hasta que des permiso." : "La copia automática no puede escribir en su carpeta."}</span><button data-do="${COPIA.estado === "pausa" ? "seguirCopia" : "carpeta"}">${COPIA.estado === "pausa" ? "Reanudar" : "Elegir otra"}</button></div>` : "";
-  c.innerHTML = (pausa || aviso) + hero + `<div class="cols">
+  const rsp = rojasSinPoner(ac), rojas = rsp.map((x, i) => `<div class="aviso"><span><b>${E(x.nombre)}</b> vio la roja contra ${E(x.rival)}. ¿Cuántos partidos le han puesto?</span><div class="cuantos">${[1,2,3,4].map(n => `<button data-r="${i}" data-n="${n}">${n}</button>`).join("")}<button data-r="${i}">Más</button></div></div>`).join("");
+  c.innerHTML = (pausa || aviso) + rojas + hero + `<div class="cols">
     <section class="pan"><h3>Estado de la plantilla</h3><div class="disp"><span><b>${g.disponible.length}</b>disponibles</span><span><b>${g.tocado.length}</b>tocados</span><span><b>${g.lesionado.length}</b>lesionados</span><span><b>${g.sancionado.length}</b>sancionados</span></div>${linea("Sancionados",g.sancionado)}${linea("Lesionados",g.lesionado)}${linea("Tocados",g.tocado)}${linea("A una amarilla",aper)}<div class="bt"><button class="k" data-do="ir" data-a="plantilla">Ver plantilla</button></div></section>
     <section class="pan"><h3>Próximos siete días</h3>${sem.map(x => `<div class="ln"><b>${E(x[1])}</b><span>${mayus(fLarga(x[0]))}${x[2] ? ", " + E(x[2]) : ""}</span></div>`).join("") || "<p>No hay nada apuntado.</p>"}<div class="bt"><button class="k" data-do="sesion">Preparar sesión</button><button class="k" data-do="ir" data-a="calendario">Ver calendario</button></div></section>
     <section class="pan"><h3>Últimos resultados</h3>${ult.map(m => { const f = +m.golesFavor, k = +m.golesContra, r = f > k ? "V" : f < k ? "D" : "E", v = m.sede === "Visitante"; return `<div class="ln"><b style="display:flex;gap:10px;align-items:center"><i class="res ${r}" style="font-style:normal">${r}</i>${E(m.rival||"Rival")}</b><span>${v ? k + "-" + f : f + "-" + k} ${v ? "fuera" : "en casa"}</span></div>`; }).join("") || "<p>Aún no hay resultados.</p>"}<div class="bt"><button class="k" data-do="ir" data-a="${hayLiga ? "liga" : "estadisticas"}">${hayLiga ? `Liga: ${pos+1}.º con ${cl[pos].pts} puntos` : "Ver estadísticas"}</button></div></section></div>`;
   c.querySelectorAll("[data-do]").forEach(b => b.onclick = () => acc(b.dataset));
+  c.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { const x = rsp[+b.dataset.r]; if(b.dataset.n){ ponSancion(x, +b.dataset.n); renderAll(); } else { DATA.plantillaView = "ficha"; DATA.selectedPlayerId = DATA.plantilla.find(p => p.nombre === x.nombre).id; irA("plantilla"); } });
 }
 function acc(d){
   const crear = (l,x,sel,mod) => { DATA[l].unshift(x); DATA[sel] = x.id; irA(mod); };
@@ -11190,18 +11191,21 @@ function getTarjetasAcumuladas(){
     const en = {}; (p.lineup||[]).forEach(l => { if(l.nombre) en[l.nombre] = l; }); const f = fISO(p.fecha), cerrado = jugado(p); Object.keys(por).forEach(n => cierra(n, f));
     // 1. Quien tenía sanción y no estuvo en este partido, la cumple aquí
     if(cerrado) Object.entries(por).forEach(([n,s]) => {
-      const l = en[n]; if(jugoEn(l)){ s.exp = []; return; } if(l && VAN.includes(l.estado||"")) return;
-      if(s.exp.length){ if(--s.exp[0].quedan <= 0) s.exp.shift(); } else if(s.ta >= U){ s.ta = 0; s.solo = true; }
+      const l = en[n]; if(jugoEn(l)){ s.exp.forEach(x => { x.jugo = p; }); s.exp = []; return; } if(l && VAN.includes(l.estado||"")) return;
+      if(s.exp.length){ s.exp[0].en.push(p); if(--s.exp[0].quedan <= 0) s.exp.shift(); } else if(s.ta >= U){ s.ta = 0; s.solo = true; }
     });
     // 2. Tarjetas de este partido
     Object.values(en).forEach(l => {
-      const s = por[l.nombre] || (por[l.nombre] = {ta:0, exp:[]}), t = aNum(l.ta)||0, r = aNum(l.tr)||0;
+      const s = por[l.nombre] || (por[l.nombre] = {ta:0, exp:[], hist:[]}), t = aNum(l.ta)||0, r = aNum(l.tr)||0;
       if(!l.da) s.ta += t;
-      if((r > 0 || l.da) && !(ro[l.nombre] && ro[l.nombre].has(p.id))) s.exp.push({motivo:r > 0 ? "Roja directa" : "Doble amarilla", rival:p.rival || "partido", quedan:r > 0 ? Math.max(1, aNum((p.sancion||{})[l.nombre]) || 1) : 1});
+      if(r > 0 || l.da){
+        const n = r > 0 ? Math.max(1, aNum((p.sancion||{})[l.nombre]) || 1) : 1, x = {motivo:r > 0 ? "Roja directa" : "Doble amarilla", rival:p.rival || "partido", quedan:n, total:n, p, nombre:l.nombre, en:[], aMano:!!(ro[l.nombre] && ro[l.nombre].has(p.id)), sinPoner:r > 0 && (p.sancion||{})[l.nombre] === undefined};
+        s.hist.push(x); if(x.aMano) x.quedan = 0; else s.exp.push(x);
+      }
     });
   });
   Object.keys(por).forEach(n => cierra(n, null));
-  const out = {}; Object.entries(por).forEach(([n,s]) => { out[n] = {ta:s.ta, tr:s.exp.reduce((a,x) => a + x.quedan, 0), trPartidos:s.exp.map(x => x.rival), exp:s.exp}; }); return out;
+  const out = {}; Object.entries(por).forEach(([n,s]) => { out[n] = {ta:s.ta, tr:s.exp.reduce((a,x) => a + x.quedan, 0), trPartidos:s.exp.map(x => x.rival), exp:s.exp, hist:s.hist}; }); return out;
 }
 // Qué puesto ocupa entre los partidos oficiales que quedan (0 es el próximo)
 function turnoOficial(m){ if(m.tipo === "Amistoso") return -1; const f = fISO(m.fecha), h = hoyISO(); return DATA.partidos.filter(x => x.id !== m.id && x.tipo !== "Amistoso" && !jugado(x) && f && fISO(x.fecha) >= h && fISO(x.fecha) < f).length; }
@@ -11211,6 +11215,29 @@ function bajaDe(m, p, ac){
 }
 const txtExp = i => (i.exp||[]).map(x => `${x.motivo} contra ${x.rival}${x.quedan > 1 ? `, le quedan ${x.quedan} partidos` : ""}`).join(". ");
 
+
+// ---- La sanción se ve y se cambia desde la ficha y desde Inicio
+const nPart = n => n + (n === 1 ? " partido" : " partidos"), jDe = m => (m.jornada ? "J" + m.jornada + ", " : "") + (m.rival || "partido");
+function ponSancion(x, n){
+  if(!x.p.sancion) x.p.sancion = {}; x.p.sancion[x.nombre] = n;
+  // Si se había dado por cumplida a mano y ahora se corrige, vuelve a contar
+  if(x.aMano) (DATA.rojasServidas||[]).forEach(r => { if(r.jugador === x.nombre && r.excluirIds) r.excluirIds = r.excluirIds.filter(i => i !== x.p.id); });
+  scheduleSave();
+}
+const sancionDe = (p, ac) => { const k = txt(p.nombre).toLowerCase(), t = (Object.entries(ac || getTarjetasAcumuladas()).find(([n]) => txt(n).toLowerCase() === k) || [])[1]; if(!t) return null; const n = t.tr + (t.ta >= umbralTA() ? 1 : 0); return {n, t}; };
+function fraseSancion(x){
+  if(x.quedan > 0) return x.en.length ? `Ha cumplido ${x.en.length} de ${x.total} (${x.en.map(jDe).join("; ")}). Le ${x.quedan === 1 ? "queda 1" : "quedan " + x.quedan}.` : `Le ${x.total === 1 ? "queda 1 partido" : "quedan " + nPart(x.total)} por cumplir.`;
+  if(x.aMano) return "Marcada a mano como cumplida."; return "Cumplida en " + x.en.map(jDe).join("; ").replace(/\.$/, "") + ".";
+}
+function cuadroSancion(p){
+  const s = sancionDe(p); if(!s || !(s.t.hist||[]).length && s.t.ta < umbralTA()) return null; const E = escapeHtml, l = s.t.hist.slice().reverse(), d = document.createElement("div"); d.className = "sanc" + (s.n ? " si" : "");
+  const fila = x => `<div class="sl"><span><strong>${E(x.motivo)} contra ${E(x.rival)}${x.p.jornada ? " (J" + E(String(x.p.jornada)) + ")" : ""}</strong><small>${E(x.jugo && x.quedan > 0 ? "Volvió a jugar en " + jDe(x.jugo) + "." : fraseSancion(x))}</small></span>${x.motivo === "Roja directa" ? `<label>Sanción<select data-k="${l.indexOf(x)}">${Array.from({length:Math.max(12, x.total)}, (_, i) => `<option value="${i + 1}" ${i + 1 === x.total ? "selected" : ""}>${nPart(i + 1)}</option>`).join("")}</select></label>` : ""}</div>`;
+  const ver = l.filter((x, i) => x.quedan > 0 && !x.jugo || !i), resto = l.filter(x => !ver.includes(x));
+  d.innerHTML = `<h3>${s.n ? "Sancionado: le " + (s.n === 1 ? "queda 1 partido" : "quedan " + nPart(s.n)) : "Sin sanción pendiente"}</h3>${s.t.ta >= umbralTA() ? `<div class="sl"><span><strong>${s.t.ta} amarillas acumuladas</strong><small>Le queda 1 partido por cumplir.</small></span></div>` : ""}${ver.map(fila).join("")}${resto.length ? `<details><summary>Expulsiones anteriores (${resto.length})</summary>${resto.map(fila).join("")}</details>` : ""}${s.n ? "<p>Se descuenta sola al poner el resultado de cada partido que se pierde.</p>" : ""}`;
+  d.querySelectorAll("[data-k]").forEach(q => q.onchange = () => { ponSancion(l[+q.dataset.k], +q.value); renderSidebarPlantilla(); renderContentPlantilla(); }); return d;
+}
+// Rojas de los dos últimos partidos en las que nadie ha dicho cuántos partidos son
+function rojasSinPoner(ac){ const u = oficialesEnOrden().filter(jugado).slice(-2), en = new Set(DATA.plantilla.map(p => p.nombre)); return Object.values(ac).flatMap(t => t.hist||[]).filter(x => x.sinPoner && !x.aMano && u.includes(x.p) && en.has(x.nombre)); }
 // ===================================================================
 // UNA SOLA PESTAÑA: si la app está abierta en dos, solo una puede escribir
 // ===================================================================
