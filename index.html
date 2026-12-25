@@ -829,6 +829,19 @@ tr.rz{display:none}
 }
 @media screen and (max-width:860px){.apt[data-k=sanciones] .ap-b div:has(>button){flex-wrap:wrap}.lista-jugadores-wrap [style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))!important}.lista-jugadores-wrap [style*="grid-template-columns"]>*{min-width:0}}
 @media screen and (min-width:861px) and (max-width:960px){.apt[data-k=convocados] .ap-b>div{overflow-x:auto}}
+
+@media screen{
+.ida button.k{background:#fff;color:var(--ink,#12241c);border:1px solid #cfdad4;border-radius:8px;min-height:40px;padding:0 14px;font-size:15px}.ida button.k:hover{background:#f2f6f4}
+.ir{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:6px}.ir small{display:block;font-size:14px;color:var(--mut)}.ir strong{font:700 30px/1.1 var(--hf)}.ir .bt{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.id{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 34px}.ida h4{margin:18px 0 4px;font-size:16px}.ida p{margin:6px 0 10px;font-size:15px;line-height:1.45;white-space:pre-line}
+.il,.iu,.ig{display:flex;gap:10px;align-items:center;border-top:1px solid #e9eeeb;padding:8px 0;font-size:15px}.il{align-items:flex-start}.il i{font-style:normal;font-weight:700;width:38px;flex:none;color:var(--mut)}.il.n i{color:var(--pri)}.il span,.iu span{flex:1;min-width:0}.il b{font-weight:600}.il small{display:block;font-size:14px;color:var(--mut);margin-top:2px;line-height:1.4}.il strong,.iu strong{font-weight:600;flex:none}
+.iu i{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:13.5px;font-weight:700}.iu .G{background:#e3f3ea;color:#0a5a38}.iu .E{background:#fff0cf;color:#7a4e00}.iu .P{background:#fbe3e1;color:#a4231a}
+.ig{padding:6px 0;min-height:36px}.ig i{font-style:normal;width:22px;text-align:right;color:var(--mut);font-weight:600;flex:none}.ig b{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}.ig span{color:var(--mut);width:36px;text-align:right}.ig strong{width:30px;text-align:right;font-weight:600}.ig em{flex:none;width:9px;height:13px;border-radius:2px;background:#f2c200}.ig em.r{background:#cf2a1e}
+.in{background:#fff6d6;border:1px solid #ecd27a;border-radius:10px;padding:12px 14px;margin-top:16px;font-size:15px;color:#3d3000}.in b{display:block;margin-bottom:4px}.in span{display:block;line-height:1.5}
+}
+@media screen and (max-width:860px){.id{display:block}.ir .bt{width:100%}.ir .bt button{flex:1}}
+.hojap .ida-h .campo.mini{height:92mm}.hojap .ida-h .campo.mini + h2{margin-top:4mm!important}.hojap .ida-h .conc h2:first-child{margin-top:0}.hojap .ida-h tr{break-inside:avoid;page-break-inside:avoid}
+.hojap .ida-h td{padding-top:.75mm;padding-bottom:.75mm;font-size:9pt;line-height:1.2}.hojap .ida-h th{padding-top:.7mm;padding-bottom:.7mm}.hojap .ida-h h2{margin-top:3mm}.hojap .ida-h .conc{margin-top:3mm}.hojap .ida-h .conc .vi h2{margin-top:4mm!important}.hojap .ida-h .vi p{font-size:9.5pt;margin-bottom:1.5mm}.hojap .ida-h .campo.mini{height:88mm}
 </style>
 </head>
 <body>
@@ -9727,7 +9740,7 @@ function renderContentInicio(){
   else if(prox){ const conv = prox.lineup.filter(l => l.nombre && !["No convocado","Lesionado","Sancionado","Descanso técnico"].includes(l.estado)).length, tit = prox.lineup.filter(l => l.estado === "Titular").length;
     const dias = Math.round((new Date(fISO(prox.fecha)) - new Date(hoy))/864e5);
     hero = `<div class="hero"><p>${dias === 0 ? "Hoy" : dias === 1 ? "Mañana" : "Dentro de " + dias + " días"}${prox.jornada ? " · Jornada " + E(String(prox.jornada)) : ""}</p><h2>${prox.sede === "Visitante" ? E(prox.rival||"Rival") + " – " + E(DATA.clubName) : E(DATA.clubName) + " – " + E(prox.rival||"Rival")}</h2><p>${mayus(fLarga(fISO(prox.fecha)))}${prox.hora ? ", " + E(prox.hora) : ""}${prox.campo ? " · " + E(prox.campo) : ""} · ${prox.sede === "Visitante" ? "Fuera" : "En casa"}</p>
-    <div class="go"><button data-do="ir" data-a="convocatoria">Convocatoria: ${conv} en lista</button><button data-do="ir" data-a="onceinicial">Once: ${tit} de 11</button><button data-do="rival">Informe del rival</button></div></div>`; hero = hero.replace(/data-do="(ir|rival)"/g, `data-p="${prox.id}" data-do="$1"`); }
+    <div class="go"><button data-do="ir" data-a="convocatoria">Convocatoria: ${conv} en lista</button><button data-do="ir" data-a="onceinicial">Once: ${tit} de 11</button><button data-do="rival">Informe del rival</button>${anteriores(prox).length ? `<button data-do="ida">${esIda(prox, anteriores(prox)[0]) ? "La ida" : "La última vez"}: ${marcador(anteriores(prox)[0])}</button>` : ""}</div></div>`; hero = hero.replace(/data-do="(ir|rival|ida)"/g, `data-p="${prox.id}" data-do="$1"`); }
   else hero = `<div class="hero"><p>Sin partido a la vista</p><h2>Añade el próximo partido</h2><div class="go"><button data-do="partido">Crear partido</button></div></div>`;
   const ac = getTarjetasAcumuladas(), lim = DATA.config?.umbralSancion || 5, g = {disponible:[],tocado:[],lesionado:[],sancionado:[]};
   DATA.plantilla.forEach(p => { const t = ac[p.nombre] || {ta:0,tr:0}; const k = (t.tr > 0 || t.ta >= lim) ? "sancionado" : (p.disponibilidad||"disponible"); (g[k]||g.disponible).push(p.nombre); });
@@ -9751,6 +9764,7 @@ function acc(d){
   if(d.p) DATA.selectedPartidoId = d.p;
   const C = {carpeta:eligeCarpeta, seguirCopia:sigueCopia, pararCopia:paraCopia, enviarCopia:enviaCopia, escudos:arreglaEscudos}[d.do]; if(C) return C();
   if(d.do === "ir") irA(d.a);
+  else if(d.do === "ida"){ irA("partidos"); setTimeout(() => irApartado("ida"), 60); }
   else if(d.do === "copia"){ document.getElementById("btnSave").click(); setTimeout(renderAll,300); }
   else if(d.do === "cargar") document.getElementById("btnLoad").click();
   else if(d.do === "comprimir") document.getElementById("btnCompressImages").click();
@@ -10222,8 +10236,9 @@ function apartadosPartido(content, m, botones){
   const gol = () => { if(!jugado(m)) return "Sin resultado"; const f = +m.golesFavor, c = +m.golesContra, g = golesDe(m), q = Math.max(0, f + c - g.length); return (f > c ? "Ganado " : f < c ? "Perdido " : "Empate ") + f + "-" + c + (q ? ", " + (q === 1 ? "falta 1 gol" : "faltan " + q + " goles") + " por detallar" : ""); };
   const conv = () => m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado||""));
   const futuro = !jugado(m) && fISO(m.fecha) > hoyISO();
-  ponMenu(botones);
+  ponMenu(botones); const ida = bloqueIda(m), idaL = ida && ["ida", esIda(m, anteriores(m)[0]) ? "La ida" : "La última vez contra ellos", "Ida", [ida], () => resumenIda(m), !jugado(m)]; if(idaL && idaL[1] !== "La ida") idaL[2] = "Última vez";
   montaApartados(content, "partidos", [
+    !jugado(m) && idaL,
     ["resultado","Resultado y goles","Resultado",hasta.resultado,gol,true],
     ["cambios","Alineación y cambios","Cambios",hasta.cambios,() => { const t = m.lineup.filter(l => l.estado === "Titular" && txt(l.nombre)).length, c = (m.cambios||[]).length, x = (m.convocadosInvitados||[]).filter(i => txt(i.nombre) && !enLista(m, i.nombre)).length; return (t ? uno(t, "titular", "titulares") + ", " + (c ? uno(c, "cambio") : "sin cambios apuntados") : "Sin titulares") + (x ? ". Hay " + uno(x, "invitado") + " fuera de la lista" : ""); },false],
     ["convocados","Lista de convocados","Convocados",hasta.convocados,() => { const c = conv(), f = jugado(m) ? c.filter(l => jugoEn(l) && !txt(l.puntuacion)).length : 0; return uno(c.length, "jugador", "jugadores") + (f ? ", " + (f === 1 ? "falta 1 puntuación" : "faltan " + f + " puntuaciones") : ""); },!estrecho.matches && !futuro],
@@ -10231,7 +10246,8 @@ function apartadosPartido(content, m, botones){
     hasta.sanciones && ["sanciones","Sanciones y riesgo","Sanciones",hasta.sanciones,() => { const a = Object.entries(getTarjetasAcumuladas()), en = n => DATA.plantilla.some(p => p.nombre === n), s = a.filter(([n,t]) => en(n) && (t.tr > 0 || t.ta >= umbralTA())).length, r = a.filter(([n,t]) => en(n) && !(t.tr > 0) && t.ta === umbralTA() - 1).length; return (s ? uno(s, "sancionado") : "Sin sancionados") + ", " + (r ? r + " a una amarilla" : "nadie en riesgo"); },false],
     ["pizarra","Pizarra táctica","Pizarra",hasta.pizarra,() => { const n = (m.pizarra?.jugadores||[]).length; return n ? uno(n, "jugador", "jugadores") + " en el campo" : "Vacía"; },false],
     ["informe","Informe del partido","Informe",hasta.informe,() => { const i = m.informe || {}, v = ["resumen","salio_bien","mejorar","destacados"].filter(q => txt(i[q])).length; return v ? v + " de 4 partes escritas" : "Sin escribir"; },false],
-    ["rival","Análisis del rival","Rival",hasta.rival,() => findRivalTeam(m.rival) ? "Con ficha en Rivales" : "Sin ficha en Rivales",false]
+    ["rival","Análisis del rival","Rival",hasta.rival,() => findRivalTeam(m.rival) ? "Con ficha en Rivales" : "Sin ficha en Rivales",false],
+    jugado(m) && idaL
   ].filter(Boolean));
   pintaCabecera();
 }
@@ -10304,6 +10320,63 @@ function listaSesiones(sidebar, hazFila){
   if(bus) bus.oninput = () => { const q = quitaTildes(bus.value); gr.forEach(({h, ul, pon, def}) => { let n = 0; [...ul.children].forEach(li => { const ok = !q || quitaTildes(li.dataset.b).includes(q); li.hidden = !ok; if(ok) n++; }); h.hidden = !!q && !n; if(q) pon(n > 0); else pon(def()); }); };
 }
 const quitaTildes = t => txt(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// ===================================================================
+// LA IDA: lo que pasó la otra vez contra este rival, y cómo llega ahora
+// ===================================================================
+const anteriores = m => { const f = fISO(m.fecha), l = DATA.partidos.filter(x => x !== m && jugado(x) && fISO(x.fecha) && (!f || fISO(x.fecha) < f) && txt(m.rival) && mismoEquipo(x.rival, m.rival)).sort((a,b) => fISO(b.fecha).localeCompare(fISO(a.fecha))); return m.tipo === "Amistoso" ? l : [...l.filter(x => x.tipo !== "Amistoso"), ...l.filter(x => x.tipo === "Amistoso")]; };
+const esIda = (m, p) => m.tipo === "Liga" && p.tipo === "Liga";
+const comoFue = p => { const f = +p.golesFavor, c = +p.golesContra; return f > c ? "Ganamos" : f < c ? "Perdimos" : "Empatamos"; };
+function golesIda(p){
+  const l = golesDe(p), todos = l.length === +p.golesFavor + +p.golesContra; let f = 0, c = 0;
+  return l.map(g => { const n = g.tipo === "A favor"; n ? f++ : c++; const v = [...new Set([g.manera, g.subtipo, g.golpeo].map(txt).filter(Boolean))].join(", ").toLowerCase();
+    return {min:txt(g.minuto), nuestro:n, quien:n ? txt(g.jugador) || "Gol nuestro" : "Gol del rival", asis:n ? txt(g.asistente) : "", como:v ? mayus(v) : "", notas:txt(g.notas), va:todos ? (p.sede === "Visitante" ? `${c}-${f}` : `${f}-${c}`) : ""}; });
+}
+// Quién jugó, con sus minutos y su nota
+function equipoIda(p){
+  const j = p.lineup.filter(jugoEn), r = l => ({n:l.nombre, v:visible(p, l.nombre), d:dorsalEn(p, l.nombre), min:txt(l.minutos), nota:txt(l.puntuacion), ta:(aNum(l.ta)||0) > 0, tr:(aNum(l.tr)||0) > 0 || !!l.da}), o = (a,b) => (+b.min||0) - (+a.min||0) || (parseInt(a.d)||999) - (parseInt(b.d)||999);
+  return {tit:j.filter(l => l.estado === "Titular").map(r).sort(o), ent:j.filter(l => l.estado !== "Titular").map(r).sort(o)};
+}
+function yaNoEstan(m, p){ const ac = getTarjetasAcumuladas(); return p.lineup.filter(l => jugoEn(l) && txt(l.nombre)).map(l => { const q = jugadorDe(l.nombre); return q ? {n:l.nombre, por:bajaDe(m, q, ac)} : (p.convocadosInvitados||[]).some(i => i.nombre === l.nombre) ? {n:l.nombre} : {n:l.nombre, por:"Ya no está en la plantilla"}; }).filter(x => x.por); }
+// Cómo llega el rival, con los resultados de Liga
+function comoLlega(m){
+  const js = [...((DATA.liga||{}).jornadas||[])].sort((a,b) => (a.numero||0) - (b.numero||0)), hay = v => v !== null && v !== undefined && v !== "", l = [], tope = parseInt(m.jornada) || 999;
+  js.forEach(j => { if(m.tipo === "Liga" && (j.numero||0) >= tope) return; (j.partidos||[]).forEach(p => { if(!hay(p.golesLocal) || !hay(p.golesVisitante)) return; const casa = mismoEquipo(p.local, m.rival), fu = !casa && mismoEquipo(p.visitante, m.rival); if(!casa && !fu) return; const f = +(casa ? p.golesLocal : p.golesVisitante), c = +(casa ? p.golesVisitante : p.golesLocal); l.push({j:j.numero, casa, f, c, r:f > c ? "G" : f < c ? "P" : "E", contra:casa ? p.visitante : p.local, m:`${p.golesLocal}-${p.golesVisitante}`}); }); });
+  if(!l.length) return null; const cl = computeClasificacion(), i = cl.findIndex(x => mismoEquipo(x.nombre, m.rival)), enCasa = m.sede === "Visitante", s = l.filter(x => x.casa === enCasa), n = r => s.filter(x => x.r === r).length;
+  return {ult:l.slice(-5).reverse(), pos:i >= 0 && cl[i].pj ? i + 1 : 0, pts:i >= 0 ? cl[i].pts : 0, enCasa, pj:s.length, g:n("G"), e:n("E"), p:n("P"), f:s.reduce((a,x) => a + x.f, 0), c:s.reduce((a,x) => a + x.c, 0)};
+}
+const comoNombre = t => txt(t).split(/\s+/).map(w => /^([A-ZÁÉÍÓÚÑÜ]\.)+$|^"|^\d|^(CF|CD|UD|AD|UB)$/i.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
+const textosIda = p => { const i = p.informe || {}; return [["Qué pasó", i.resumen], ["Cómo jugó el rival", i.sistemaRival], ["Salió bien", i.salio_bien], ["A mejorar", i.mejorar], ["Destacados", i.destacados]].filter(x => txt(x[1])); };
+const balance = v => `${uno(v.g, "victoria")}, ${uno(v.e, "empate")} y ${uno(v.p, "derrota")}`;
+
+// ---- En pantalla
+function bloqueIda(m){
+  const ant = anteriores(m); if(!ant.length) return null; const p = ant[0], E = escapeHtml, d = document.createElement("div"); d.className = "ida";
+  const g = golesIda(p), q = equipoIda(p), no = jugado(m) ? [] : yaNoEstan(m, p), v = comoLlega(m), tx = textosIda(p), casa = p.sede !== "Visitante", faltan = +p.golesFavor + +p.golesContra - g.length;
+  const gente = l => l.map(x => `<div class="ig"><i>${E(x.d)}</i><b>${E(x.v)}</b>${x.tr ? '<em class="r"></em>' : x.ta ? "<em></em>" : ""}<span>${x.min ? E(x.min) + "'" : ""}</span><strong>${E(x.nota.replace(".", ","))}</strong></div>`).join("");
+  d.innerHTML = `<div class="ir"><div><small>${E(mayus(fLarga(fISO(p.fecha))))}, ${casa ? "en casa" : "en su campo"}</small><strong>${E(comoFue(p))} ${E(marcador(p))}</strong></div><div class="bt"><button type="button" class="k" data-i="ver">Abrir aquel partido</button><button type="button" class="k p" data-i="imp">Imprimir</button></div></div>
+  <div class="id"><div>
+    <h4>Goles</h4>${g.length ? g.map(x => `<div class="il ${x.nuestro ? "n" : ""}"><i>${x.min ? E(x.min) + "'" : "–"}</i><span><b>${E(x.quien)}</b>${x.asis ? " (pase de " + E(x.asis) + ")" : ""}${x.como ? `<small>${E(x.como)}</small>` : ""}${x.notas ? `<small>${E(x.notas)}</small>` : ""}</span><strong>${x.va}</strong></div>`).join("") : `<p>${+p.golesFavor + +p.golesContra ? "No están detallados." : "No hubo goles."}</p>`}${g.length && faltan > 0 ? `<p>${faltan === 1 ? "Falta 1 gol" : "Faltan " + faltan + " goles"} por detallar.</p>` : ""}
+    ${v ? `<h4>Cómo llega ${E(m.rival)}</h4><p>${v.pos ? `Va ${v.pos}.º con ${v.pts} puntos. ` : ""}${v.pj ? `${v.enCasa ? "En su campo" : "Fuera de casa"}: ${balance(v)}, ${v.f} goles a favor y ${v.c} en contra.` : ""}</p>${v.ult.map(x => `<div class="iu"><i class="${x.r}" title="${{G:"Ganó",E:"Empató",P:"Perdió"}[x.r]}">${x.r}</i><span>${x.casa ? "En casa" : "Fuera"} contra ${E(comoNombre(x.contra))}</span><strong>${x.m}</strong></div>`).join("")}` : ""}
+    <h4>Tus notas de aquel día</h4>${tx.length ? tx.map(x => `<p><b>${x[0]}.</b> ${E(txt(x[1]))}</p>`).join("") : `<p>No escribiste el informe.</p><button type="button" class="k" data-i="inf">Escribirlo ahora</button>`}
+  </div><div>
+    ${no.length ? `<div class="in"><b>Jugaron y ahora no puedes contar con ellos</b>${no.map(x => `<span>${E(x.n)}: ${E(x.por.toLowerCase())}</span>`).join("")}</div>` : ""}
+    <h4>Titulares${txt((p.alineacion||{}).sistema) ? ", " + E(p.alineacion.sistema) : ""}</h4>${gente(q.tit) || "<p>No están apuntados.</p>"}${q.ent.length ? `<h4>Entraron</h4>${gente(q.ent)}` : ""}
+    ${ant.length > 1 ? `<h4>Más partidos contra ellos</h4>${ant.slice(1, 5).map(x => `<p>${E(x.fecha)}: ${E(comoFue(x).toLowerCase())} ${E(marcador(x))} ${x.sede === "Visitante" ? "en su campo" : "en casa"}${x.tipo === "Amistoso" ? " (amistoso)" : ""}</p>`).join("")}` : ""}
+  </div></div>`;
+  const ir = k => { DATA.selectedPartidoId = p.id; irA("partidos"); if(k) setTimeout(() => irApartado(k), 60); };
+  d.querySelectorAll("[data-i]").forEach(b => b.onclick = () => b.dataset.i === "imp" ? sacarHoja(m, "ida") : ir(b.dataset.i === "inf" ? "informe" : "")); return d;
+}
+function resumenIda(m){ const p = anteriores(m)[0]; if(!p) return ""; const g = golesDe(p).filter(x => x.tipo === "A favor" && txt(x.jugador)).map(x => x.jugador + (txt(x.minuto) ? " " + x.minuto + "'" : "")); return `${comoFue(p)} ${marcador(p)} ${p.sede === "Visitante" ? "en su campo" : "en casa"}${g.length ? ". Marcó " + g.join(", ") : ""}`; }
+
+// ---- En papel. Las bajas van sin el motivo: la hoja la puede ver cualquiera
+function idaHTML(m, o){
+  const p = anteriores(m)[0]; if(!p) return '<article class="ses cv inf"><p class="bj">No hay partidos anteriores contra este rival.</p></article>';
+  const E = escapeHtml, g = golesIda(p), q = equipoIda(p), v = o.viene && comoLlega(m), no = yaNoEstan(m, p), tx = textosIda(p), T = enOnce(p), nT = new Set(q.tit.map(x => x.n)), cu = T.length === 11 && T.every(t => nT.has(t.nombre)), campo = o.campo && cu ? campoPuntos(T.map(t => Object.assign(deOnce(t), {num:dorsalEn(p, t.nombre), nombre:visible(p, t.nombre)}))) : "";
+  const tb = (h, l) => l.length ? `<h2>${h}</h2><table class="ta"><tr><th style="width:9mm">Nº</th><th class="iz">Jugador</th><th style="width:14mm">Min</th><th style="width:20mm">Tarjeta</th>${o.notas ? '<th style="width:12mm">Nota</th>' : ""}</tr>${l.map(x => `<tr><td>${E(x.d)}</td><td class="iz">${E(x.v)}</td><td>${E(x.min)}</td><td>${x.tr ? "Roja" : x.ta ? "Amarilla" : ""}</td>${o.notas ? `<td>${E(x.nota.replace(".", ","))}</td>` : ""}</tr>`).join("")}</table>` : "";
+  const tg = g.length ? `<h2>Goles</h2><table class="ta"><tr><th style="width:12mm">Min</th><th class="iz" style="width:58mm">Gol (pase)</th><th class="iz">Cómo fue</th><th style="width:16mm">Marcador</th></tr>${g.map(x => `<tr><td>${E(x.min)}</td><td class="iz"><b>${E(x.quien)}</b>${x.asis ? `<small> (${E(x.asis)})</small>` : ""}</td><td class="iz">${E([x.como, x.notas].filter(Boolean).join(". "))}</td><td>${x.va}</td></tr>`).join("")}</table>` : "";
+  const tv = v ? `<section class="pa vi"><h2>Cómo llega ${E(m.rival)}</h2><p>${E([v.pos ? `Va ${v.pos}.º con ${v.pts} puntos.` : "", v.pj ? `${v.enCasa ? "En su campo" : "Fuera de casa"}: ${balance(v)}, ${v.f} goles a favor y ${v.c} en contra.` : ""].filter(Boolean).join(" "))}</p></section><table class="ta"><tr><th style="width:8mm">J</th><th class="iz">Últimos partidos</th><th style="width:11mm"></th><th style="width:15mm"></th></tr>${v.ult.map(x => `<tr><td>${x.j||""}</td><td class="iz">${x.casa ? "En casa" : "Fuera"} contra ${E(comoNombre(x.contra))}</td><td>${x.m}</td><td>${{G:"Ganó",E:"Empató",P:"Perdió"}[x.r]}</td></tr>`).join("")}</table>` : "";
+  return `<article class="ses cv inf ida-h">${cabHoja(esIda(m, p) ? "Cómo fue la ida" : "El último partido contra ellos", m, DATA.clubName)}${metaDe([["Resultado", `${marcador(p)} (${comoFue(p).toLowerCase()})`], ["Fecha", mayus(fLarga(fISO(p.fecha)))], ["Dónde", p.sede === "Visitante" ? "En su campo" : "En casa"], ["Nuestro sistema", (p.alineacion||{}).sistema]])}${no.length ? `<p class="obj" style="margin-top:3mm"><b>Jugaron entonces y no están:</b> ${E(no.map(x => x.n).join(", "))}</p>` : ""}${tg}<div class="${campo ? "conc" : ""}">${campo ? `<div>${campo}${tb("Entraron", q.ent)}</div><div>${tb("Titulares", q.tit)}${tv}</div>` : `<div>${tb("Titulares", q.tit)}${tb("Entraron", q.ent)}</div>`}</div>${campo ? "" : tv}${tx.length ? `<h2>Notas de aquel día</h2>${tx.map(x => `<section class="pa"><p><b>${x[0]}.</b> ${E(txt(x[1]))}</p></section>`).join("")}` : ""}${pie(`${DATA.clubName} · ${subConv(m)}`)}</article>`;
+}
 function pulir(raiz){
   if(raiz.nodeType === 3) raiz = raiz.parentElement; if(!raiz || !raiz.closest || raiz.closest("svg,#legacy,[class*=hoja]")) return;
   if(raiz.id === "content" || raiz.closest("#content")) raiz.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo);
@@ -11126,6 +11199,8 @@ function jugadorHTML(p, o){
     ${fil ? `<h2>Partido a partido</h2><table class="ta"><tr><th style="width:9mm">J</th><th class="iz">Rival</th><th style="width:18mm">Resultado</th><th class="iz" style="width:32mm">Papel</th><th style="width:12mm">Min</th><th style="width:12mm">Goles</th><th style="width:14mm">Asist.</th><th style="width:20mm">Tarjetas</th>${o.val ? '<th style="width:12mm">Nota</th>' : ""}</tr>${fil}</table>${pj.length > 14 ? `<p class="fila"><small>Se muestran los últimos 14 de ${pj.length}.</small></p>` : ""}` : ""}
     ${tipos.length ? parr("Cómo marca", tipos.map(x => `${x[0]}: ${x[1]}`).join(", ")) : ""}${o.les && les.length ? parr("Lesiones", les.map(x => [txt(x.fecha), txt(x.tipo), txt(x.zona), txt(x.fechaAlta) && "alta " + txt(x.fechaAlta)].filter(Boolean).join(" · ")).join("\n")) : ""}${o.notas ? parr("Notas del entrenador", p.notas) : ""}${o.hueco ? '<h2>De qué hemos hablado</h2><div class="rayas"><i></i><i></i><i></i></div>' : ""}${pie(`${DATA.clubName} · ${n}`)}</article>`;
 }
+Object.assign(OP_HOJA, {ida:{campo:true, notas:false, viene:true}});
+Object.assign(HOJAS, {ida:{t:"Imprimir la ida", f:idaHTML, n:"La ida", ops:[["campo","El once en el campo"],["viene","Cómo llega el rival"],["notas","Notas de los jugadores"]]}});
 Object.assign(OP_HOJA, {informe:{campo:true, plantilla:false}, plan:{campo:true}, ficha:{mental:true, info:false}, sesion:{texto:true, eq:true, jug:true}, jugador:{val:false, les:false, notas:false, hueco:true}});
 Object.assign(HOJAS, {
   sesion:{t:"Imprimir sesión", f:sesionHTML, nom:s => `Sesión ${getSesionLabel(s).global} ${fechaSortKey(s.fecha)}`, ops:[["texto","Explicación de las tareas"],["eq","Equipos"],["jug","Jugadores"]]},
