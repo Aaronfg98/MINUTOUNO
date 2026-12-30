@@ -210,7 +210,7 @@
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;
     justify-content:center;z-index:200;padding:20px;}
   .modal-box{background:#fff;border-radius:10px;max-width:920px;width:100%;max-height:92vh;overflow-y:auto;padding:20px 24px;}
-  .modal-box h3{color:var(--navy);font-size:18px;margin-bottom:14px;}
+  .modal-box h3:not(.hojap *){color:var(--navy);font-size:18px;margin-bottom:14px;}
   .modal-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;}
   .modal-field label{font-size:10px;font-weight:700;color:var(--navy);text-transform:uppercase;display:block;margin-bottom:3px;}
   .modal-field input,.modal-field select{width:100%;}
@@ -506,7 +506,7 @@ ul.list-items li{font-size:15px;padding:10px;border-radius:8px}ul.list-items li.
 .solo-papel{display:none!important}
 .disp{display:grid!important;grid-template-columns:repeat(4,auto)}
 /* tablas */
-.content table:not([class*=hoja]) th,.modal-box table th{background:#edf2ee!important;color:var(--ink)!important;font-size:14px!important;font-weight:600!important;border-color:#dfe5e1!important}
+.content table:not([class*=hoja]) th,.modal-box table:not(.hojap *) th{background:#edf2ee!important;color:var(--ink)!important;font-size:14px!important;font-weight:600!important;border-color:#dfe5e1!important}
 .content table:not([class*=hoja]) td{font-size:14px;border-color:#e6ebe8}
 /* botones: tres tipos y nada más */
 .content button,.modal-box button,.sidebar button{font-weight:600}
@@ -517,7 +517,7 @@ ul.list-items li{font-size:15px;padding:10px;border-radius:8px}ul.list-items li.
 [data-k]:hover{filter:brightness(.95)}
 [data-k=n]{padding:4px 11px!important;min-height:32px}
 .print-btns{flex-wrap:wrap;margin:0 0 16px}
-.modal-overlay{background:#0b2a20b3}.modal-box{border-radius:14px;padding:24px}.modal-box h3{font:700 26px/1.1 var(--hf);color:var(--ink)}
+.modal-overlay{background:#0b2a20b3}.modal-box{border-radius:14px;padding:24px}.modal-box h3:not(.hojap *){font:700 26px/1.1 var(--hf);color:var(--ink)}
 .empty-state{font-size:16px;color:var(--mut)}
 /* inicio */
 .hero{background:var(--pri);color:#fff;border-radius:14px;padding:26px;position:relative;overflow:hidden}
@@ -807,12 +807,12 @@ body.con-papel #papel{display:block}
 #pagehead{position:sticky}#pagehead .idx{display:flex;gap:4px;padding:8px 60px 10px 0;overflow-x:auto;scrollbar-width:none}.idx button{flex:none;background:none;border:0;border-radius:8px;padding:0 13px;min-height:36px;font-size:15px;font-weight:600;color:#4a5851;cursor:pointer}.idx button:hover{background:#eef3f0}.idx button.on{background:var(--pri);color:#fff}
 .mas-op{position:absolute;right:24px;top:14px;width:46px;height:44px;border:0;border-radius:9px;background:none;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--ink);cursor:pointer;line-height:1}.mas-op:hover,.mas-op[aria-expanded=true]{background:#eef3f0}
 .menu-op{display:none;position:fixed;z-index:70;background:#fff;border:1px solid #dfe5e1;border-radius:12px;box-shadow:0 10px 34px #0003;padding:6px;min-width:250px}.menu-op.ab{display:block}.menu-op button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;min-height:46px;padding:0 14px;font-size:16px;font-weight:500;color:var(--ink);cursor:pointer}.menu-op button:hover{background:#eef3f0}.menu-op button:disabled{opacity:.4}.menu-op .mal{color:var(--red);border-top:1px solid #e6ebe8;border-radius:0 0 8px 8px;margin-top:4px}
-.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px}.tks:empty{display:none}.tk{display:block;text-align:left;background:#fff;border:1px solid #dfe5e1;border-radius:10px;padding:0;overflow:hidden;color:var(--ink);cursor:pointer}.tk:hover{border-color:var(--pri)}.tk.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}.tf{display:block;height:96px;background:#e7efea}.tf img{width:100%;height:100%;object-fit:cover;display:block}.tx{display:block;padding:10px 12px}.tx b{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.tx small{display:block;font-size:13.5px;font-weight:400;color:var(--mut);margin-top:3px}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px}.tks:empty{display:none}.tkt{display:block;text-align:left;background:#fff;border:1px solid #dfe5e1;border-radius:10px;padding:0;overflow:hidden;color:var(--ink);cursor:pointer}.tkt:hover{border-color:var(--pri)}.tkt.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}.tf{display:block;height:96px;background:#e7efea}.tf img{width:100%;height:100%;object-fit:cover;display:block}.tx{display:block;padding:10px 12px}.tx b{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.tx small{display:block;font-size:13.5px;font-weight:400;color:var(--mut);margin-top:3px}
 .ap-b>.card[hidden]{display:none}
 .as-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}.as-t{font-size:14px;font-weight:600;color:var(--mut);margin:14px 0 2px}
 .asf{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;border-top:1px solid #e9eeeb;padding:4px 0;min-height:48px;align-content:center}.an{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;min-height:40px;padding:0;color:var(--ink);font-size:15px;cursor:pointer}.an i{font-style:normal;color:var(--mut);width:22px;text-align:right;font-weight:600;flex:none}.an b{font-weight:600;overflow-wrap:anywhere}.an em{font-style:normal;font-size:12px;color:var(--mut);border:1px solid #cfd9d4;border-radius:5px;padding:1px 6px}
 .ae{flex:none;min-width:112px;min-height:38px;border:1px solid #cfd9d4;border-radius:8px;background:#fff;color:var(--mut);font-size:14.5px;font-weight:600;cursor:pointer;padding:0 10px}.asf[data-e=asistio] .ae{background:#e3f3ea;border-color:#e3f3ea;color:#0a5a38}.asf[data-e=falta] .ae{background:#fbe3e1;border-color:#fbe3e1;color:#a4231a}.asf[data-e=tocado] .ae{background:#fff0cf;border-color:#fff0cf;color:#7a4e00}.asf[data-e=recuperacion] .ae{background:#e0eef1;border-color:#e0eef1;color:#1f5660}
-.aq{flex:none;width:34px;min-height:38px;border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer}.am{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px 32px}.am button{min-height:36px;padding:0 12px;border:1px solid #c9d3ce;border-radius:8px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.am button.on{background:var(--ink);border-color:var(--ink);color:#fff}.am input{flex:1 1 130px;min-width:0;min-height:36px;font-size:15px;border:1px solid #c9d3ce;border-radius:8px;padding:0 10px}
+.aq{flex:none;width:34px;min-height:38px;border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer}.asf .am{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px 32px}.asf .am button{min-height:36px;padding:0 12px;border:1px solid #c9d3ce;border-radius:8px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.asf .am button.on{background:var(--ink);border-color:var(--ink);color:#fff}.asf .am input{flex:1 1 130px;min-width:0;min-height:36px;font-size:15px;border:1px solid #c9d3ce;border-radius:8px;padding:0 10px}
 .mes-h{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;border-top:1px solid #e6ebe8;padding:0 6px;min-height:42px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}.mes-h[hidden],.sidebar li[hidden],.sidebar ul[hidden]{display:none!important}.mes-h span{flex:1}.mes-h small{font-size:13.5px;font-weight:500;color:var(--mut)}
 tr.rz{display:none}
 }
@@ -822,7 +822,7 @@ tr.rz{display:none}
 @media screen and (max-width:860px){
 #pagehead .idx{display:none}.mas-op{right:8px;top:8px}
 .ap-h{padding:12px 14px}.ap-b{padding:2px 14px 14px}.ap-h strong{font-size:21px}
-.as-g{display:block}.tks{grid-template-columns:1fr;gap:8px}.tk{display:flex;align-items:center;min-height:68px}.tf{width:92px;height:68px;flex:none}.tx{flex:1;min-width:0;padding:8px 12px}
+.as-g{display:block}.tks{grid-template-columns:1fr;gap:8px}.tkt{display:flex;align-items:center;min-height:68px}.tf{width:92px;height:68px;flex:none}.tx{flex:1;min-width:0;padding:8px 12px}
 .content table.t-conv tr.rz{display:block;padding:0;margin:0;border:0;border-top:1px solid #e9eeeb;border-radius:0;background:none}.content table.t-conv tr.rz td{display:block;padding:0}.content table.t-conv tr.rz td::before{display:none}
 .rz button{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;background:none;border:0;padding:0 2px;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}.rz i{font-style:normal;color:var(--mut);width:22px;text-align:right;font-weight:600;flex:none}.rz b{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}.rz span{color:var(--mut);font-size:14px;text-align:right}.rz strong{min-width:26px;text-align:right;font-weight:600}.rz em{display:inline-block;width:9px;height:13px;border-radius:2px;background:#f2c200;margin-right:7px;vertical-align:-1px}.rz em.r{background:#cf2a1e}
 .t-conv tr.ce{display:none!important}.t-conv tr.rz.ab+tr{background:#f1f8f4;margin:0 0 10px}
@@ -856,6 +856,32 @@ tr.rz{display:none}
 @media screen and (max-width:860px){.gd{display:block}.gv button{flex:1 1 40%}.gtp summary{grid-template-columns:minmax(0,128px) 1fr 24px;min-height:44px}}
 .hojap .dic{margin:0 0 3mm;padding-left:6mm;font-size:11pt}.hojap .dic li{padding:.5mm 0}.hojap .jug .dic{font-size:10.5pt;margin:3mm 0 0}.hojap .jug .caj{margin-bottom:2mm}.hojap .jug .caj div{padding:1.2mm 3mm}.hojap .jug .caj b{font-size:16pt}.hojap .jug .caj span{font-size:8.5pt}.hojap .jug h2{margin:3mm 0 1mm}
 .hojap .gag{font-size:8.8pt}.hojap .gag td{padding:.55mm 1.5mm;line-height:1.2}.hojap .gag tr{break-inside:avoid;page-break-inside:avoid}
+
+@media screen{
+.falta{background:#fff5d4;border:1px solid #ecd27a;border-radius:12px;padding:14px 18px;margin-bottom:12px;color:#3d3000}.falta b{font:700 22px/1.15 var(--hf);display:block}.falta p{margin:4px 0 0;font-size:15px}.falta>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.falta>div:empty{display:none}
+.falta button{min-height:42px;padding:0 14px;border:1px solid #dcc168;border-radius:8px;background:#fff;color:#3d3000;font-size:15px;font-weight:600;cursor:pointer}.falta button:hover{background:#fffaf0}.falta.ok{background:#e9f5ee;border-color:#b9dcc8;color:#0a4a2f}.falta.ok button{border-color:#a9cfba;color:#0a4a2f}.falta[hidden]{display:none}
+#pagehead .imp-b{position:absolute;right:24px;top:14px;min-height:44px;padding:0 18px;border:1px solid #c3cec8;border-radius:9px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}.imp-b:hover,.imp-b[aria-expanded=true]{background:#eef3f0}#pagehead:has(.imp-b) .mas-op{right:128px}#pagehead:has(.imp-b) .t{padding-right:170px}
+.imp-op{overflow:auto}.imp-op p{margin:8px 14px 4px;font-size:14px;color:var(--mut)}.imp-op p~p{border-top:1px solid #e3e9e6;margin-top:6px;padding-top:12px}.imp-op button{min-height:42px}.imp-op small{float:right;font-size:13.5px;font-weight:400;color:var(--mut);margin-left:14px;line-height:24px}.imp-op button:disabled{opacity:.6;cursor:default}
+.tabs .nf{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#f2c200;color:#2c2300;font-size:13px;font-weight:700;margin-left:6px;padding:0 5px}
+body[data-m=convocatoria] .conv-bar,body[data-m=onceinicial] .conv-bar,body[data-m=hojapartido] .conv-bar{display:none}
+.t-conv tr.mira td{background:#fff5d4}.t-conv.sinsec th:nth-child(4),.t-conv.sinsec td[data-l="Puesto secundario"]{display:none!important}
+.plp{background:#fff;border:1px solid #dfe5e1;border-radius:12px;margin-top:14px}.plp>summary{list-style:none;cursor:pointer;padding:14px 18px;min-height:66px;border-radius:12px}.plp>summary::-webkit-details-marker{display:none}.plp>summary strong{display:block;font:700 22px/1.15 var(--hf)}.plp>summary small{font-size:14px;color:var(--mut)}.plp>div{padding:4px 18px 18px}
+}
+@media screen and (max-width:860px){#pagehead .imp-b{right:12px;top:9px;min-height:42px;padding:0 13px}#pagehead:has(.imp-b) .mas-op{right:98px}#pagehead:has(.imp-b) .t h1{width:100%}#pagehead:has(.imp-b) .t{padding-right:0}#pagehead .tabs:has([data-paso]){gap:17px}.falta{padding:13px 14px}}
+@media print{.falta,.imp-b,.imp-op{display:none!important}}
+@media screen{.plp>summary{position:relative;padding-right:48px}.plp>summary::after{content:"";position:absolute;right:22px;top:26px;width:9px;height:9px;border:solid var(--mut);border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}.plp[open]>summary::after{transform:rotate(225deg);top:31px}}
+@media screen and (max-width:860px){#pagehead .tabs:has([data-paso]){gap:12px}#pagehead .tabs:has([data-paso]) button{font-size:14.5px}.tabs .nf{display:none}}
+
+@media screen{
+#pagehead .tabs.pas{gap:10px;padding-bottom:10px;overflow:visible}#pagehead .tabs.pas button{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 14px;border:1px solid #cfd9d4;border-radius:10px;background:#fff;color:var(--ink);text-align:left}#pagehead .tabs.pas button:hover{background:#f5f9f7}
+.pas i{font:700 17px/28px var(--hf);width:28px;height:28px;border-radius:50%;background:#e6ece9;color:#4a5851;text-align:center;flex:none}.pas .ok i{background:#d8efe2;color:#0a5a38}.pas b{font:700 19px/1.1 var(--hf)}.pas small{font-size:14px;font-weight:500;color:var(--mut);margin-left:auto;white-space:nowrap}.pas .fa small{color:#8a5a00;font-weight:600}
+#pagehead .tabs.pas button.on{background:var(--pri);border-color:var(--pri);color:#fff}#pagehead .tabs.pas button.on small{color:#e0f0e8}#pagehead .tabs.pas button.on i{background:#fff;color:var(--pri)}
+.rot{font:700 19px/1.2 var(--hf);margin:18px 0 8px}.plg{border-top:1px solid #e3e9e6;margin-top:12px}.plg>summary{cursor:pointer;min-height:44px;padding:11px 0;font-size:15px;font-weight:600;color:var(--pri)}
+.cop-l{min-height:42px;padding:0 14px;border:1px solid #c3cec8;border-radius:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:12px;cursor:pointer}.cop-l:hover{background:#f2f6f4}
+}
+@media screen and (max-width:860px){#pagehead .tabs.pas{gap:6px;padding-bottom:9px}#pagehead .tabs.pas button{display:block;text-align:center;padding:5px 3px;min-height:48px}.pas i{display:none}.pas b,.pas small{display:block;margin:0}.pas small{font-size:13px;overflow:hidden;text-overflow:ellipsis}}
+@media print{.cop-l,.plg>summary{display:none!important}}
+@media screen and (max-width:860px){.pas b{font-size:17px}#pagehead .tabs.pas button:last-child{flex-grow:1.25}}
 </style>
 </head>
 <body>
@@ -1745,6 +1771,7 @@ function makePhotoBox(obj, opts={}){
 // Navegación entre módulos
 // ===================================================================
 function renderAll(){
+  sitioNuevo(); if(DATA.currentModule !== "onceinicial") ONS.id = null;
   document.getElementById("brand").textContent = DATA.clubName || "Mi club";
   const dias = (Date.now() - (DATA.config?.ultimaCopia || 0)) / 864e5;
   document.getElementById("btnSave").textContent = (DATA.plantilla.length && dias > 7 ? "⚠️" : "💾") + " Guardar copia";
@@ -1992,7 +2019,7 @@ function generarAlineacionDesdeConvocatoria(m){
   const formation = FORMATIONS[formacionId] || FORMATIONS["433"];
   // Use Titular-marked players; if none, use all convocados up to 11
   let titularesEntries = m.lineup.filter(l => l.estado === "Titular" && l.nombre);
-  if(titularesEntries.length === 0) titularesEntries = m.lineup.filter(l => l.nombre).slice(0, 11);
+  if(titularesEntries.length === 0){ const van = m.lineup.filter(l => l.nombre && VAN.includes(l.estado||"")), por = van.find(l => (jugadorDe(l.nombre)||{}).posicion === "Portero"); titularesEntries = [...(por ? [por] : []), ...van.filter(l => l !== por && (jugadorDe(l.nombre)||{}).posicion !== "Portero")].slice(0, 11); }
   titularesEntries = titularesEntries.slice(0, 11);
   const slots = JSON.parse(JSON.stringify(formation.titulares));
 
@@ -4865,7 +4892,7 @@ function exportPizarraPNG(m){
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `pizarra_${(rival||"rival").replace(/\s+/g,"_")}.png`;
+      a.download = `once_${(rival||"rival").replace(/\s+/g,"_")}.png`;
       document.body.appendChild(a); a.click();
       setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
     }, "image/png");
@@ -5338,6 +5365,7 @@ function renderContentPartidos(){
     });
     refrescaCambios(m); scheduleSave();
   });
+  if(!m.lineup.some(l => txt(l.puestoSecundario))) tableWrap.querySelector(".t-conv")?.classList.add("sinsec");
   content.appendChild(tableWrap);
 
   const tableNote = document.createElement("div"); tableNote.className = "note";
@@ -5356,115 +5384,6 @@ function renderContentPartidos(){
       content.appendChild(avPartidoWrap);
     }
   }
-
-  // ---- PIZARRA TÁCTICA ----
-  content.appendChild(sectionTitle("🟢 Pizarra táctica — Plan de partido", "green"));
-  const pizarraNote = document.createElement("div"); pizarraNote.className = "note"; pizarraNote.style.marginBottom = "8px";
-  pizarraNote.textContent = "Arrastra los jugadores por el campo para colocarlos donde quieras. Pulsa sobre un nombre para cambiarlo.";
-  content.appendChild(pizarraNote);
-
-  if(!m.pizarra) m.pizarra = { jugadores: [] };
-
-  const pizarraWrap = document.createElement("div"); pizarraWrap.style.cssText = "position:relative;width:100%;max-width:500px;margin:0 auto 16px;";
-  const pizarraField = document.createElement("div");
-  pizarraField.style.cssText = "position:relative;width:100%;padding-bottom:145%;background:linear-gradient(to bottom,#0b6b43 0%,#388e3c 50%,#0b6b43 100%);border-radius:8px;border:3px solid #1b5e20;overflow:hidden;";
-
-  // Field markings
-  pizarraField.innerHTML = `<svg style="position:absolute;top:0;left:0;width:100%;height:100%;" viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg">
-    <rect x="2" y="2" width="96" height="141" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <line x1="2" y1="72.5" x2="98" y2="72.5" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <circle cx="50" cy="72.5" r="9" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <rect x="28" y="2" width="44" height="16" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <rect x="38" y="2" width="24" height="8" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <rect x="28" y="127" width="44" height="16" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <rect x="38" y="137" width="24" height="8" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-  </svg>`;
-
-  // Render existing players
-  const pizarraPlayers = m.pizarra.jugadores || [];
-  const renderPizarraTokens = () => {
-    [...pizarraField.querySelectorAll(".piz-tok")].forEach(t=>t.remove());
-    pizarraPlayers.forEach((pl, idx) => {
-      const tok = document.createElement("div"); tok.className = "piz-tok";
-      tok.style.cssText = `position:absolute;left:${pl.x}%;top:${pl.y}%;transform:translate(-50%,-50%);
-        background:#0f3d2c;color:#fff;border-radius:50%;width:34px;height:34px;
-        display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;
-        cursor:grab;user-select:none;border:2px solid #fff;text-align:center;line-height:1.2;z-index:10;`;
-      const name = pl.nombre ? (pl.nombre.split(" ")[0].substring(0,7)) : "Jug.";
-      const num = pl.num || "";
-      tok.innerHTML = num ? `<div>${num}<div style="font-size:7px;font-weight:600;">${name}</div></div>` : `<div style="font-size:8px;">${name}</div>`;
-
-      // Drag
-      let dragging = false, startX, startY, startLeft, startTop;
-      const onStart = e => {
-        e.preventDefault(); dragging = true;
-        const touch = e.touches ? e.touches[0] : e;
-        startX = touch.clientX; startY = touch.clientY;
-        const rect = pizarraField.getBoundingClientRect();
-        startLeft = pl.x/100*rect.width; startTop = pl.y/100*rect.height;
-        tok.style.cursor = "grabbing";
-      };
-      const onMove = e => {
-        if(!dragging) return; e.preventDefault();
-        const touch = e.touches ? e.touches[0] : e;
-        const rect = pizarraField.getBoundingClientRect();
-        const nx = ((startLeft + touch.clientX - startX) / rect.width * 100);
-        const ny = ((startTop + touch.clientY - startY) / rect.height * 100);
-        pl.x = Math.max(4, Math.min(96, nx));
-        pl.y = Math.max(4, Math.min(96, ny));
-        tok.style.left = pl.x + "%"; tok.style.top = pl.y + "%";
-      };
-      const onEnd = e => { if(dragging){ dragging=false; tok.style.cursor="grab"; scheduleSave(); } };
-      tok.addEventListener("mousedown", onStart); tok.addEventListener("touchstart", onStart, {passive:false});
-      window.addEventListener("mousemove", onMove); window.addEventListener("touchmove", onMove, {passive:false});
-      window.addEventListener("mouseup", onEnd); window.addEventListener("touchend", onEnd);
-
-      // Click to rename
-      tok.addEventListener("dblclick", () => {
-        const newName = prompt("Nombre del jugador:", pl.nombre||"");
-        if(newName !== null){ pl.nombre = newName; scheduleSave(); renderPizarraTokens(); }
-      });
-
-      pizarraField.appendChild(tok);
-    });
-  };
-  renderPizarraTokens();
-
-  pizarraWrap.appendChild(pizarraField);
-  content.appendChild(pizarraWrap);
-
-  // Controls
-  const pizarraControls = document.createElement("div"); pizarraControls.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;max-width:500px;margin-left:auto;margin-right:auto;";
-
-  // Add player from lineup
-  const addFromLineup = document.createElement("button"); addFromLineup.className="alt";
-  addFromLineup.textContent = "＋ Añadir desde convocatoria";
-  addFromLineup.onclick = () => {
-    const convocados = m.lineup.filter(l=>l.nombre && !pizarraPlayers.find(p=>p.nombre===l.nombre));
-    if(!convocados.length){ alert("Todos los convocados ya están en la pizarra."); return; }
-    convocados.forEach((l, i) => {
-      const pl2 = DATA.plantilla.find(p=>p.nombre===l.nombre);
-      pizarraPlayers.push({nombre:l.nombre, num:pl2?pl2.dorsal:"", x: 10+Math.random()*80, y: 10+Math.random()*80});
-    });
-    scheduleSave(); renderPizarraTokens();
-  };
-
-  // Add blank token
-  const addBlank = document.createElement("button"); addBlank.className="alt";
-  addBlank.textContent = "＋ Jugador libre";
-  addBlank.onclick = () => {
-    pizarraPlayers.push({nombre:"", num:"", x:50, y:50});
-    scheduleSave(); renderPizarraTokens();
-  };
-
-  // Clear all
-  const clearBtn = document.createElement("button"); clearBtn.className="alt";
-  clearBtn.style.color="var(--red)";
-  clearBtn.textContent = "🗑 Limpiar pizarra";
-  clearBtn.onclick = () => { if(confirm("¿Limpiar la pizarra?")){ m.pizarra.jugadores=[]; scheduleSave(); renderPizarraTokens(); } };
-
-  pizarraControls.appendChild(addFromLineup); pizarraControls.appendChild(addBlank); pizarraControls.appendChild(clearBtn);
-  content.appendChild(pizarraControls);
 
   // ---- INFORME POST-PARTIDO ----
   content.appendChild(sectionTitle("📋 Informe post-partido", "navy"));
@@ -5549,10 +5468,10 @@ function renderContentPartidos(){
     noRivalCard.appendChild(noRivalText); noRivalCard.appendChild(goBtn);
     content.appendChild(noRivalCard);
   }
-  apartadosPartido(content, m, [pizarraBtn, resExportBtn, delBtn]);
+  apartadosPartido(content, m, [delBtn]);
 }
 
-function renderContentConvocatoria(){
+function cuerpoConvocatoria(){
   const content = document.getElementById("content");
   content.className = "content wide";
   content.innerHTML = "";
@@ -5746,7 +5665,7 @@ function renderContentConvocatoria(){
     content.appendChild(tableCard);
 
     const tNote = document.createElement("div"); tNote.className = "note";
-    tNote.textContent = "Solo Titular/Suplente cuentan como partido jugado. Los goles y asistencias se apuntan en la pestaña Datos y aquí salen solos.";
+    tNote.textContent = "Solo Titular/Suplente cuentan como partido jugado. Los goles y asistencias se apuntan en Postpartido y aquí salen solos.";
     content.appendChild(tNote);
     // Note invitados
     if(m.convocadosInvitados && m.convocadosInvitados.length > 0){
@@ -5763,7 +5682,7 @@ function renderContentConvocatoria(){
     !m.lineup.some(l => l.nombre.trim().toLowerCase() === p.nombre.trim().toLowerCase())
   );
   if(noConvPlayers.length > 0){
-    if(!m.motivosNoConv) m.motivosNoConv = {};
+    const MN = m.motivosNoConv || {}, guardaMN = (k, x) => { (m.motivosNoConv = MN)[k] = x; scheduleSave(); };
     content.appendChild(sectionTitle("❌ Bajas y no convocados", "red"));
     const noConvCard = document.createElement("div"); noConvCard.className = "card no-print";
     const noConvNote = document.createElement("div"); noConvNote.className = "note"; noConvNote.style.marginBottom = "10px";
@@ -5779,19 +5698,19 @@ function renderContentConvocatoria(){
       nameSpan.style.cssText = "font-size:12px;font-weight:600;flex-shrink:0;min-width:80px;";
       nameSpan.textContent = (p.dorsal ? "#"+p.dorsal+" " : "") + p.nombre;
       const key = p.nombre.trim().toLowerCase();
-      if(!m.motivosNoConv[key]) m.motivosNoConv[key] = {motivo:"", nota:""};
+      const mot = MN[key] || {motivo:"", nota:""};
       const motSel = document.createElement("select");
       motSel.style.cssText = "font-size:11px;border:1px solid var(--border);border-radius:5px;padding:3px 4px;flex-shrink:0;";
-      MOTIVOS_NC.forEach(opt => { const o = document.createElement("option"); o.value = opt; o.textContent = opt||"— Motivo —"; if(m.motivosNoConv[key].motivo===opt) o.selected=true; motSel.appendChild(o); });
-      motSel.addEventListener("change", () => { m.motivosNoConv[key].motivo = motSel.value; scheduleSave();
+      MOTIVOS_NC.forEach(opt => { const o = document.createElement("option"); o.value = opt; o.textContent = opt||"— Motivo —"; if(mot.motivo===opt) o.selected=true; motSel.appendChild(o); });
+      motSel.addEventListener("change", () => { mot.motivo = motSel.value; guardaMN(key, mot);
         row.style.borderColor = motSel.value ? "var(--red)" : "var(--border)";
         row.style.background = motSel.value ? "#fff5f5" : "#fff";
       });
-      if(m.motivosNoConv[key].motivo){ row.style.borderColor = "var(--red)"; row.style.background = "#fff5f5"; }
+      if(mot.motivo){ row.style.borderColor = "var(--red)"; row.style.background = "#fff5f5"; }
       const notaInp = document.createElement("input"); notaInp.type = "text"; notaInp.placeholder = "Nota…";
-      notaInp.value = m.motivosNoConv[key].nota || "";
+      notaInp.value = mot.nota || "";
       notaInp.style.cssText = "flex:1;font-size:11px;border:1px solid var(--border);border-radius:5px;padding:3px 6px;min-width:0;";
-      notaInp.addEventListener("input", () => { m.motivosNoConv[key].nota = notaInp.value; scheduleSave(); });
+      notaInp.addEventListener("input", () => { mot.nota = notaInp.value; guardaMN(key, mot); });
       row.className = "fila-w"; row.appendChild(nameSpan); row.appendChild(motSel); row.appendChild(notaInp);
       noConvGrid.appendChild(row);
     });
@@ -5836,7 +5755,7 @@ function showFormMenu(btnEl, onSelect){
   setTimeout(()=>document.addEventListener("click",function rmM(){document.getElementById("form-menu-popup")?.remove();document.removeEventListener("click",rmM);},0),10);
 }
 
-function renderContentOnceInicial(){
+function cuerpoOnce(){
   const content = document.getElementById("content");
   content.className = "content wide";
   content.innerHTML = "";
@@ -5862,232 +5781,8 @@ function renderContentOnceInicial(){
 
   content.appendChild(makeCard(null, renderAlineacionEditor(m)));
 
-  // ---- PIZARRA TÁCTICA ----
-  content.appendChild(sectionTitle("🟢 Pizarra táctica libre", "green"));
-  const pizNota = document.createElement("div"); pizNota.className = "note no-print"; pizNota.style.marginBottom="8px;";
-  pizNota.textContent = "Coloca a tus jugadores donde quieras. Arrastra con el dedo. Doble toque para editar el nombre. También puedes añadir jugadores del rival en rojo.";
-  content.appendChild(pizNota);
-
-  if(!m.pizarra) m.pizarra = {nuestros:[], rivales:[], modo:"camiseta"};
-  const pizWrap = document.createElement("div"); pizWrap.style.cssText="position:relative;width:100%;max-width:480px;margin:0 auto 10px;";
-
-  // Mode selector for pizarra tokens (same as once inicial)
-  const pizModoRow = document.createElement("div"); pizModoRow.className="no-print";
-  pizModoRow.style.cssText="display:flex;align-items:center;gap:8px;margin-bottom:8px;max-width:480px;";
-  const pizModoLbl = document.createElement("label"); pizModoLbl.style.cssText="font-size:12px;font-weight:700;color:var(--navy);";
-  pizModoLbl.textContent = "Vista:";
-  const pizModoSel = document.createElement("select"); pizModoSel.style.cssText="font-size:12px;border-radius:5px;padding:3px 8px;border:1px solid var(--border);";
-  [["camiseta","🎽 Camiseta del equipo"],["foto","📸 Foto + nº"],["nombre","Solo nombre"]].forEach(([val,lbl]) => {
-    const o = document.createElement("option"); o.value=val; o.textContent=lbl;
-    if((m.pizarra.modo||"camiseta") === val) o.selected = true;
-    pizModoSel.appendChild(o);
-  });
-  pizModoSel.addEventListener("change", () => { m.pizarra.modo = pizModoSel.value; scheduleSave(); rerenderPiz(); });
-  pizModoLbl.appendChild(pizModoSel);
-  pizModoRow.appendChild(pizModoLbl);
-  content.appendChild(pizModoRow);
-
-  const pizField = document.createElement("div"); pizField.id="piz-field-"+m.id;
-  pizField.style.cssText="position:relative;width:100%;padding-bottom:148%;background:linear-gradient(180deg,#1b5e20 0%,#0b6b43 50%,#1b5e20 100%);border-radius:8px;border:3px solid #1b5e20;overflow:hidden;user-select:none;";
-  pizField.innerHTML=`<svg style="position:absolute;top:0;left:0;width:100%;height:100%;" viewBox="0 0 100 148" xmlns="http://www.w3.org/2000/svg">
-    <rect x="1" y="1" width="98" height="146" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <line x1="1" y1="74" x2="99" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <circle cx="50" cy="74" r="10" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <circle cx="50" cy="74" r="0.8" fill="rgba(255,255,255,0.7)"/>
-    <rect x="26" y="1" width="48" height="17" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <rect x="38" y="1" width="24" height="8" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <rect x="26" y="130" width="48" height="17" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <rect x="38" y="140" width="24" height="8" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <circle cx="50" cy="12" r="3" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <circle cx="50" cy="136" r="3" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-  </svg>`;
-
-  const makePizToken = (pl, isRival) => {
-    const modo = m.pizarra.modo || "camiseta";
-    const tok = document.createElement("div"); tok.className="piz-tok";
-    tok.style.cssText=`position:absolute;left:${pl.x}%;top:${pl.y}%;transform:translate(-50%,-100%);
-      display:flex;flex-direction:column;align-items:center;cursor:grab;z-index:10;`;
-
-    if(isRival){
-      // Rivals always show as red circle
-      const circ = document.createElement("div");
-      circ.style.cssText="width:34px;height:34px;border-radius:50%;background:#c62828;color:#fff;border:2px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;line-height:1.1;text-align:center;";
-      const nameShort=(pl.nombre||"?").split(" ")[0].substring(0,6);
-      const num=pl.num||"";
-      circ.innerHTML=num?`<span style="font-size:11px;">${num}</span><span style="font-size:7px;">${nameShort}</span>`:`<span style="font-size:8px;">${nameShort}</span>`;
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:8px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(circ); tok.appendChild(lbl);
-    } else if(modo === "camiseta"){
-      const plantPlayer = DATA.plantilla.find(pl2=>pl2.nombre&&pl2.nombre.trim().toLowerCase()===(pl.nombre||"").trim().toLowerCase());
-      const num = pl.num||(plantPlayer&&plantPlayer.dorsal)||"";
-      const jerseyHtml = jerseyToken(DATA.clubKits&&DATA.clubKits.local, modo==="nombre"?"":num, pl.nombre, 44);
-      tok.innerHTML = jerseyHtml;
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;text-align:center;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(lbl);
-    } else if(modo === "nombre"){
-      const plantPlayer = DATA.plantilla.find(pl2=>pl2.nombre&&pl2.nombre.trim().toLowerCase()===(pl.nombre||"").trim().toLowerCase());
-      const jerseyHtml = jerseyToken(DATA.clubKits&&DATA.clubKits.local, "", pl.nombre, 44);
-      tok.innerHTML = jerseyHtml;
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;text-align:center;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(lbl);
-    } else {
-      // foto mode
-      const foto = playerFotoByName(pl.nombre);
-      const plantPlayer = DATA.plantilla.find(pl2=>pl2.nombre&&pl2.nombre.trim().toLowerCase()===(pl.nombre||"").trim().toLowerCase());
-      const num = pl.num||(plantPlayer&&plantPlayer.dorsal)||"";
-      const circ=document.createElement("div");
-      circ.style.cssText="width:40px;height:40px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:#2b6f77 no-repeat center top/cover;position:relative;";
-      if(foto){circ.style.backgroundImage=`url("${foto}")`;}else{circ.innerHTML=`<span style="color:#fff;font-size:10px;">👤</span>`;}
-      if(num){const badge=document.createElement("div");badge.style.cssText="position:absolute;top:-4px;right:-4px;background:#0f3d2c;color:#fff;font-size:9px;font-weight:900;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #fff;";badge.textContent=num;circ.appendChild(badge);}
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;text-align:center;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(circ); tok.appendChild(lbl);
-    }
-
-    let dragging=false, ox, oy, sx, sy;
-    const onStart = e => {
-      e.preventDefault(); e.stopPropagation(); dragging=true;
-      const touch=e.touches?e.touches[0]:e;
-      const rect=pizField.getBoundingClientRect();
-      sx=touch.clientX; sy=touch.clientY;
-      ox=pl.x/100*rect.width; oy=pl.y/100*rect.height;
-      tok.style.cursor="grabbing";
-    };
-    const onMove = e => {
-      if(!dragging)return; e.preventDefault();
-      const touch=e.touches?e.touches[0]:e;
-      const rect=pizField.getBoundingClientRect();
-      pl.x=Math.max(4,Math.min(96,(ox+touch.clientX-sx)/rect.width*100));
-      pl.y=Math.max(4,Math.min(96,(oy+touch.clientY-sy)/rect.height*100));
-      tok.style.left=pl.x+"%"; tok.style.top=pl.y+"%";
-    };
-    const onEnd=()=>{if(dragging){dragging=false;tok.style.cursor="grab";scheduleSave();}};
-    tok.addEventListener("mousedown",onStart); tok.addEventListener("touchstart",onStart,{passive:false});
-    window.addEventListener("mousemove",onMove); window.addEventListener("touchmove",onMove,{passive:false});
-    window.addEventListener("mouseup",onEnd); window.addEventListener("touchend",onEnd);
-    tok.addEventListener("dblclick",()=>{
-      const n=prompt("Nombre:", pl.nombre||""); if(n!==null){pl.nombre=n; scheduleSave(); rerenderPiz();}
-    });
-    return tok;
-  };
-
-  const rerenderPiz = () => {
-    [...pizField.querySelectorAll(".piz-tok")].forEach(t=>t.remove());
-    (m.pizarra.nuestros||[]).forEach(pl=>pizField.appendChild(makePizToken(pl,false)));
-    (m.pizarra.rivales||[]).forEach(pl=>pizField.appendChild(makePizToken(pl,true)));
-  };
-  rerenderPiz();
-  pizWrap.appendChild(pizField); content.appendChild(pizWrap);
-
-  // Controls for Pizarra A
-  const pizCtrl=document.createElement("div"); pizCtrl.className="no-print"; pizCtrl.style.cssText="display:flex;gap:6px;flex-wrap:wrap;max-width:480px;margin:0 auto 16px;";
-  const mkBtn=(txt,bg,fn)=>{const b=document.createElement("button");b.className="alt";b.style.cssText=`background:${bg};color:#fff;font-weight:700;`;b.textContent=txt;b.onclick=fn;return b;};
-
-  const rivalBtnA=mkBtn("🔴 11 rivales ▾","#c62828",()=>{});
-  rivalBtnA.onclick=(e)=>{e.stopPropagation();showFormMenu(rivalBtnA,(fk)=>{m.pizarra.rivales=buildFormToks(fk,true);scheduleSave();rerenderPiz();});};
-  const oursBtn1=mkBtn("🔵 11 nuestros ▾","#2b6f77",()=>{});
-  oursBtn1.onclick=(e)=>{e.stopPropagation();showFormMenu(oursBtn1,(fk)=>{m.pizarra.nuestros=buildFormToks(fk,false);scheduleSave();rerenderPiz();});};
-  pizCtrl.appendChild(rivalBtnA);
-  pizCtrl.appendChild(oursBtn1);
-  pizCtrl.appendChild(mkBtn("📋 Desde once","#0f3d2c",()=>{
-    m.pizarra.nuestros=[];
-    m.alineacion.titulares.forEach(t=>{if(!t.nombre||t.nombre==="Jugador")return;const pl2=DATA.plantilla.find(p=>p.nombre===t.nombre);m.pizarra.nuestros.push({nombre:t.nombre,num:pl2?pl2.dorsal:t.num||"",x:t.y||50,y:(94-t.x*0.42)||70});});
-    scheduleSave();rerenderPiz();
-  }));
-  pizCtrl.appendChild(mkBtn("🗑 Limpiar","#666",()=>{if(confirm("¿Limpiar la pizarra A?")){m.pizarra={nuestros:[],rivales:[],modo:m.pizarra.modo||"camiseta"};scheduleSave();rerenderPiz();}}));
-  content.appendChild(pizCtrl);
-
-  // ---- PIZARRA B (opción alternativa) ----
-  content.appendChild(sectionTitle("🟡 Pizarra alternativa — Según resultado", "amber"));
-  const pizBNota=document.createElement("div");pizBNota.className="note no-print";pizBNota.style.marginBottom="8px;";
-  pizBNota.textContent="Prepara aquí el plan B: si vas ganando, perdiendo, o necesitas un cambio táctico. Mismos controles que la pizarra A.";
-  content.appendChild(pizBNota);
-
-  if(!m.pizarraB) m.pizarraB={nuestros:[],rivales:[],modo:"camiseta"};
-
-  const pizBModoRow=document.createElement("div");pizBModoRow.className="no-print";pizBModoRow.style.cssText="display:flex;align-items:center;gap:8px;margin-bottom:8px;max-width:480px;";
-  const pizBModoLbl=document.createElement("label");pizBModoLbl.style.cssText="font-size:12px;font-weight:700;color:var(--navy);";pizBModoLbl.textContent="Vista:";
-  const pizBModoSel=document.createElement("select");pizBModoSel.style.cssText="font-size:12px;border-radius:5px;padding:3px 8px;border:1px solid var(--border);";
-  [["camiseta","🎽 Camiseta del equipo"],["foto","📸 Foto + nº"],["nombre","Solo nombre"]].forEach(([val,lbl])=>{
-    const o=document.createElement("option");o.value=val;o.textContent=lbl;
-    if((m.pizarraB.modo||"camiseta")===val)o.selected=true;
-    pizBModoSel.appendChild(o);
-  });
-  pizBModoSel.addEventListener("change",()=>{m.pizarraB.modo=pizBModoSel.value;scheduleSave();rerenderPizB();});
-  pizBModoLbl.appendChild(pizBModoSel);pizBModoRow.appendChild(pizBModoLbl);content.appendChild(pizBModoRow);
-
-  const pizBWrap=document.createElement("div");pizBWrap.style.cssText="position:relative;width:100%;max-width:480px;margin:0 auto 10px;";
-  const pizBField=document.createElement("div");pizBField.id="piz-b-field-"+m.id;
-  pizBField.style.cssText="position:relative;width:100%;padding-bottom:148%;background:linear-gradient(180deg,#1b5e20 0%,#0b6b43 50%,#1b5e20 100%);border-radius:8px;border:3px solid #1b5e20;overflow:hidden;user-select:none;";
-  pizBField.innerHTML=`<svg style="position:absolute;top:0;left:0;width:100%;height:100%;" viewBox="0 0 100 148" xmlns="http://www.w3.org/2000/svg">
-    <rect x="1" y="1" width="98" height="146" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <line x1="1" y1="74" x2="99" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <circle cx="50" cy="74" r="10" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <circle cx="50" cy="74" r="0.8" fill="rgba(255,255,255,0.7)"/>
-    <rect x="26" y="1" width="48" height="17" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <rect x="38" y="1" width="24" height="8" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <rect x="26" y="130" width="48" height="17" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <rect x="38" y="140" width="24" height="8" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-    <circle cx="50" cy="12" r="3" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-    <circle cx="50" cy="136" r="3" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-  </svg>`;
-
-  const makePizBToken=(pl,isRival)=>{
-    const modo=m.pizarraB.modo||"camiseta";
-    const tok=document.createElement("div");tok.className="piz-tok";
-    tok.style.cssText=`position:absolute;left:${pl.x}%;top:${pl.y}%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:grab;z-index:10;`;
-    if(isRival){
-      const circ=document.createElement("div");circ.style.cssText="width:34px;height:34px;border-radius:50%;background:#c62828;color:#fff;border:2px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;line-height:1.1;text-align:center;";
-      const ns=(pl.nombre||"?").split(" ")[0].substring(0,6),num=pl.num||"";
-      circ.innerHTML=num?`<span style="font-size:11px;">${num}</span><span style="font-size:7px;">${ns}</span>`:`<span style="font-size:8px;">${ns}</span>`;
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:8px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(circ);tok.appendChild(lbl);
-    } else if(modo==="foto"){
-      const foto=playerFotoByName(pl.nombre);
-      const pl2=DATA.plantilla.find(p=>p.nombre&&p.nombre.trim().toLowerCase()===(pl.nombre||"").trim().toLowerCase());
-      const num=pl.num||(pl2&&pl2.dorsal)||"";
-      const circ=document.createElement("div");circ.style.cssText="width:40px;height:40px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:#2b6f77 no-repeat center top/cover;position:relative;";
-      if(foto){circ.style.backgroundImage=`url("${foto}")`;}else{circ.innerHTML=`<span style="color:#fff;font-size:10px;">👤</span>`;}
-      if(num){const badge=document.createElement("div");badge.style.cssText="position:absolute;top:-4px;right:-4px;background:#0f3d2c;color:#fff;font-size:9px;font-weight:900;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #fff;";badge.textContent=num;circ.appendChild(badge);}
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;text-align:center;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(circ);tok.appendChild(lbl);
-    } else {
-      const pl2=DATA.plantilla.find(p=>p.nombre&&p.nombre.trim().toLowerCase()===(pl.nombre||"").trim().toLowerCase());
-      const num=modo==="nombre"?"":(pl.num||(pl2&&pl2.dorsal)||"");
-      tok.innerHTML=jerseyToken(DATA.clubKits&&DATA.clubKits.local,num,pl.nombre,44);
-      const lbl=document.createElement("div");lbl.style.cssText="color:#fff;font-size:9px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,0.8);margin-top:2px;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;text-align:center;";lbl.textContent=pl.nombre||"";
-      tok.appendChild(lbl);
-    }
-    let dragging=false,ox,oy,sx,sy;
-    const onStart=e=>{e.preventDefault();e.stopPropagation();dragging=true;const t=e.touches?e.touches[0]:e;const r=pizBField.getBoundingClientRect();sx=t.clientX;sy=t.clientY;ox=pl.x/100*r.width;oy=pl.y/100*r.height;tok.style.cursor="grabbing";};
-    const onMove=e=>{if(!dragging)return;e.preventDefault();const t=e.touches?e.touches[0]:e;const r=pizBField.getBoundingClientRect();pl.x=Math.max(4,Math.min(96,(ox+t.clientX-sx)/r.width*100));pl.y=Math.max(4,Math.min(96,(oy+t.clientY-sy)/r.height*100));tok.style.left=pl.x+"%";tok.style.top=pl.y+"%";};
-    const onEnd=()=>{if(dragging){dragging=false;tok.style.cursor="grab";scheduleSave();}};
-    tok.addEventListener("mousedown",onStart);tok.addEventListener("touchstart",onStart,{passive:false});
-    window.addEventListener("mousemove",onMove);window.addEventListener("touchmove",onMove,{passive:false});
-    window.addEventListener("mouseup",onEnd);window.addEventListener("touchend",onEnd);
-    tok.addEventListener("dblclick",()=>{const n=prompt("Nombre:",pl.nombre||"");if(n!==null){pl.nombre=n;scheduleSave();rerenderPizB();}});
-    return tok;
-  };
-  const rerenderPizB=()=>{[...pizBField.querySelectorAll(".piz-tok")].forEach(t=>t.remove());(m.pizarraB.nuestros||[]).forEach(pl=>pizBField.appendChild(makePizBToken(pl,false)));(m.pizarraB.rivales||[]).forEach(pl=>pizBField.appendChild(makePizBToken(pl,true)));};
-  rerenderPizB();
-  pizBWrap.appendChild(pizBField);content.appendChild(pizBWrap);
-
-  const pizBCtrl=document.createElement("div");pizBCtrl.className="no-print";pizBCtrl.style.cssText="display:flex;gap:6px;flex-wrap:wrap;max-width:480px;margin:0 auto 16px;";
-  const rivalBtnB=mkBtn("🔴 11 rivales ▾","#c62828",()=>{});
-  rivalBtnB.onclick=(e)=>{e.stopPropagation();showFormMenu(rivalBtnB,(fk)=>{m.pizarraB.rivales=buildFormToks(fk,true);scheduleSave();rerenderPizB();});};
-  const oursBtn2=mkBtn("🔵 11 nuestros ▾","#2b6f77",()=>{});
-  oursBtn2.onclick=(e)=>{e.stopPropagation();showFormMenu(oursBtn2,(fk)=>{m.pizarraB.nuestros=buildFormToks(fk,false);scheduleSave();rerenderPizB();});};
-  pizBCtrl.appendChild(rivalBtnB);
-  pizBCtrl.appendChild(oursBtn2);
-  pizBCtrl.appendChild(mkBtn("📋 Copiar pizarra A","#2b6f77",()=>{
-    m.pizarraB.nuestros=JSON.parse(JSON.stringify(m.pizarra.nuestros||[]));
-    m.pizarraB.rivales=JSON.parse(JSON.stringify(m.pizarra.rivales||[]));
-    scheduleSave();rerenderPizB();
-  }));
-  pizBCtrl.appendChild(mkBtn("🗑 Limpiar","#666",()=>{if(confirm("¿Limpiar la pizarra B?")){m.pizarraB={nuestros:[],rivales:[],modo:m.pizarraB.modo||"camiseta"};scheduleSave();rerenderPizB();}}));
-  content.appendChild(pizBCtrl);
-
   // ---- PLAN DE PARTIDO ----
-  content.appendChild(sectionTitle("📋 Plan de partido", "navy"));
+  const plp = document.createElement("details"), cpl = document.createElement("div"); plp.className = "plp";
   if(!m.planPartido) m.planPartido = {};
   const pp = m.planPartido;
   const taP = (key, ph) => { const ta = textArea(pp, key, ph); ta.rows = 4; ta.style.fontSize="12px"; return ta; };
@@ -6096,39 +5791,40 @@ function renderContentOnceInicial(){
   const r1=document.createElement("div"); r1.className="grid2";
   r1.appendChild(makeCard("🎯 Objetivo del partido", taP("objetivo","Ganar / Sumar un punto / Clasificarnos para... Mentalidad con la que salimos.")));
   r1.appendChild(makeCard("🔍 Sistema del rival", taP("sistemaRival","Formación rival · Sus jugadores clave · Sus puntos débiles...")));
-  content.appendChild(r1);
+  cpl.appendChild(r1);
 
   // Row 2: En posesión + Sin posesión
   const r2=document.createElement("div"); r2.className="grid2";
   r2.appendChild(makeCard("🟡 CON balón — Cómo atacamos", taP("conBalon","Salida de balón · Construcción · Pressing rival alto/bajo · Cómo llegar al gol...")));
   r2.appendChild(makeCard("🔵 SIN balón — Cómo defendemos", taP("sinBalon","Bloque defensivo · Línea defensiva · Presión · Cómo cubrir espacios...")));
-  content.appendChild(r2);
+  cpl.appendChild(r2);
 
   // Row 3: Transiciones
   const r3=document.createElement("div"); r3.className="grid2";
   r3.appendChild(makeCard("⚡ Transición ofensiva (recuperamos)", taP("transOfe","Qué hacemos nada más robar el balón · Contraataque · Jugadores que arrancan...")));
   r3.appendChild(makeCard("🧱 Transición defensiva (perdemos)", taP("transDef","Qué hacemos nada más perder el balón · Presión inmediata · Repliegue...")));
-  content.appendChild(r3);
+  cpl.appendChild(r3);
 
   // Row 4: Balón parado
   const r4=document.createElement("div"); r4.className="grid2";
   r4.appendChild(makeCard("⚽ Balón parado ofensivo", taP("balParOfe","Corners · Faltas directas · Laterales en campo contrario · Penaltis...")));
   r4.appendChild(makeCard("🛡 Balón parado defensivo", taP("balParDef","Cómo defendemos corners · Cómo defendemos faltas · Marcajes zona/hombre...")));
-  content.appendChild(r4);
+  cpl.appendChild(r4);
 
   // Row 5: Claves + Instrucciones individuales
   const r5=document.createElement("div"); r5.className="grid2";
   r5.appendChild(makeCard("🔑 3 claves del partido", taP("claves","1.\n2.\n3.")));
   r5.appendChild(makeCard("👤 Instrucciones individuales", taP("indiv","Nombre · Lo que le pedimos específicamente a ese jugador...")));
-  content.appendChild(r5);
+  cpl.appendChild(r5);
 
   // Mensaje motivacional (full width)
   const motivCard=makeCard("💬 Mensaje al vestuario", taP("motivacion","Mensaje final del entrenador antes de salir al campo..."));
-  content.appendChild(motivCard);
+  cpl.appendChild(motivCard);
+  const nPl = Object.values(pp).filter(v => txt(v)).length; plp.innerHTML = `<summary><strong>Plan de partido</strong><small>${nPl ? uno(nPl, "parte escrita", "partes escritas") : "Sin escribir"}</small></summary>`; plp.open = nPl > 0; plp.appendChild(cpl); content.appendChild(plp);
 }
 
 
-function renderContentHojaPartidoTab(){
+function cuerpoHoja(){
   const content = document.getElementById("content");
   content.className = "content wide";
   content.innerHTML = "";
@@ -9701,7 +9397,7 @@ const ICON = {inicio:"M3 11 12 4l9 7v9h-6v-6H9v6H3z",partidos:"M4 5h16v14H4zM12 
 const ico = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 const SECC = [
   {id:"inicio",n:"Inicio",m:[["inicio","Inicio"]]},
-  {id:"partidos",n:"Partidos",m:[["partidos","Datos"],["convocatoria","Convocatoria"],["onceinicial","Once"],["hojapartido","Hoja"]]},
+  {id:"partidos",n:"Partidos",m:[["partidos","Previa","previa"],["onceinicial","Once","once"],["partidos","Postpartido","post"]]},
   {id:"sesiones",n:"Entrenamientos",c:"Entrenos",m:[["sesiones","Sesiones"],["biblioteca","Biblioteca de tareas"]]},
   {id:"plantilla",n:"Plantilla",m:[["plantilla","Plantilla"]]},
   {id:"rivales",n:"Rivales",m:[["rivales","Rivales"]]},
@@ -9711,7 +9407,7 @@ const SECC = [
   {id:"club",n:"Club",m:[["club","Ajustes y copias"],["equipaciones","Escudo y equipaciones"]]}];
 const SIN_LISTA = ["inicio","club","goles","calendario","equipaciones","estadisticas"];
 const seccDe = mod => SECC.find(s => s.m.some(x => x[0] === mod)) || SECC[0];
-function irA(mod){ DATA.currentModule = mod; document.getElementById("mas").classList.remove("on"); document.getElementById("layout").classList.remove("list-open"); scheduleSave(); renderAll(); scrollTo(0,0); }
+function irA(mod){ DATA.currentModule = mod; const sitio = sitioNuevo(); if(sitio) setTimeout(() => irApartado(sitio), 60); document.getElementById("mas").classList.remove("on"); document.getElementById("layout").classList.remove("list-open"); scheduleSave(); renderAll(); scrollTo(0,0); }
 (function(){
   const b = s => `<button data-mod="${s.id}">${ico(s.id)}${s.n}</button>`, cant = `<a href="cantera.html">${ico("cantera")}Cantera</a>`;
   document.getElementById("railnav").innerHTML = SECC.slice(0,8).map(b).join("") + "<hr>" + b(SECC[8]) + cant;
@@ -9742,9 +9438,9 @@ function syncShell(){
   let ctx = "";
   if(s.id === "partidos"){ const m = DATA.partidos.find(p => p.id === DATA.selectedPartidoId); if(m) ctx = [m.jornada && "Jornada " + m.jornada, m.sede === "Visitante" ? `${m.rival||"Rival"} – ${DATA.clubName}` : `${DATA.clubName} – ${m.rival||"Rival"}`, m.fecha].filter(Boolean).join(" · "); }
   if(s.id === "inicio") ctx = mayus(fLarga(hoyISO()));
-  const clave = mod + ctx, h = document.getElementById("pagehead");
-  if(h.dataset.c !== clave){ h.dataset.c = clave;
-    h.innerHTML = `<div class="t"><h1>${s.n}</h1><span class="ctx">${escapeHtml(ctx)}</span></div>` + (s.m.length > 1 ? `<div class="tabs">${s.m.map(([k,n]) => `<button data-mod="${k}" class="${k===mod?"on":""}">${n}</button>`).join("")}</div>` : ""); }
+  const pm = s.id === "partidos" ? partidoSel() : null, ps = mod === "partidos" ? pasoDe(pm) : "", nf = pm ? faltaEn(pm).length : 0, est = estadoPasos(pm), clave = mod + ctx + ps + nf + !!pm + JSON.stringify(est), h = document.getElementById("pagehead");
+  if(h.dataset.c !== clave){ h.dataset.c = clave; const yS = scrollY;
+    h.innerHTML = `<div class="t"><h1>${s.n}</h1><span class="ctx">${escapeHtml(ctx)}</span></div>${pm ? '<button type="button" class="imp-b" aria-haspopup="true" aria-expanded="false">Imprimir</button>' : ""}` + (pm ? `<div class="tabs pas">${s.m.map(([k,n,p],i) => `<button data-mod="${k}" data-paso="${p}" class="${k === mod && (p === "once" || p === ps) ? "on " : ""}${est[p][1] ? "ok" : /^Falta/.test(est[p][0]) ? "fa" : ""}"><i>${i + 1}</i><b>${n}</b><small>${est[p][0]}</small></button>`).join("")}</div>` : s.id !== "partidos" && s.m.length > 1 ? `<div class="tabs">${s.m.map(([k,n,p]) => `<button data-mod="${k}" ${p ? `data-paso="${p}"` : ""} class="${k===mod && (!p || p===ps)?"on":""}">${n}${p === "post" && nf ? `<span class="nf" title="Cosas por apuntar">${nf}</span>` : ""}</button>`).join("")}</div>` : "");  pintaCabecera(); if(scrollY !== yS) scrollTo(0, yS); }
   const sin = SIN_LISTA.includes(mod); lay.classList.toggle("nolist", sin);
   if(!sin){ const act = document.querySelector("#sidebar li.active"), n = document.querySelectorAll("#sidebar li").length, op = lay.classList.contains("list-open");
     document.getElementById("listToggle").innerHTML = `<span>${escapeHtml(act ? (act.querySelector(".item-name")||act).textContent.trim().replace(/\s*✕$/,"") : DATA.selectedPartidoId === "__resumen__" && DATA.currentModule === "partidos" ? "Resumen de temporada" : "Nada seleccionado")}</span><span>${op ? "Cerrar" : n ? "Cambiar o añadir" : "Añadir"}</span>`; }
@@ -10195,7 +9891,7 @@ function avisoNube(){
 // APARTADOS: Partido y Sesión plegados, con un resumen en cada título
 // ===================================================================
 const estrecho = matchMedia("(max-width:860px)");
-estrecho.addEventListener("change", () => { if(["partidos","sesiones","convocatoria"].includes(DATA.currentModule) && !document.querySelector(".modal-overlay")) renderAll(); });
+estrecho.addEventListener("change", () => { if(["partidos","sesiones","onceinicial"].includes(DATA.currentModule) && !document.querySelector(".modal-overlay")) renderAll(); });
 const APT = {pref:{}, idx:[], menu:[], refresca:null, tarea:{}, meses:{}, sucio:false};
 try{ APT.pref = JSON.parse(localStorage.getItem("mu_apt")) || {}; }catch(e){}
 const aptAbierto = (mod, k, def) => APT.pref[mod]?.[k] ?? def;
@@ -10213,16 +9909,16 @@ function montaApartados(content, mod, lista){
   });
   resumeApartados(); requestAnimationFrame(marcaIndice);
 }
-function resumeApartados(){ document.querySelectorAll("#content > .apt").forEach(s => { let t = ""; try{ t = s._res(); }catch(e){} const m = s.querySelector(".ap-h small"); if(m.textContent !== t) m.textContent = t; }); }
+function resumeApartados(){ document.querySelector("#content > .falta")?._pinta(); document.querySelectorAll("#content > .apt").forEach(s => { let t = ""; try{ t = s._res(); }catch(e){} const m = s.querySelector(".ap-h small"); if(m.textContent !== t) m.textContent = t; }); }
 let _resT = 0; const luegoResume = () => { cancelAnimationFrame(_resT); _resT = requestAnimationFrame(() => { resumeApartados(); refrescaRz(); }); };
 ["input","change","click"].forEach(t => document.addEventListener(t, e => { if(document.querySelector("#content > .apt,#content tr.rz")) luegoResume(); }));
 function irApartado(k){
-  const s = document.querySelector(`#content > .apt[data-k="${k}"]`); if(!s) return; if(!s.classList.contains("ab")) s._pon(true);
+  let s = document.querySelector(`#content > .apt[data-k="${k}"]`); if(!s && DATA.currentModule === "partidos" && partidoSel()){ const p = Object.keys(PASOS).find(x => PASOS[x].includes(k)); if(p && p !== PASO.v){ PASO.id = partidoSel().id; PASO.v = p; renderAll(); s = document.querySelector(`#content > .apt[data-k="${k}"]`); } } if(!s) return; if(!s.classList.contains("ab")) s._pon(true);
   scrollTo({top:s.getBoundingClientRect().top + scrollY - document.getElementById("pagehead").offsetHeight - 14, behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 }
 // Índice y menú de los tres puntos, en la cabecera
 function pintaCabecera(){
-  const h = document.getElementById("pagehead"); if(!h) return; h.querySelector(".idx")?.remove(); h.querySelector(".mas-op")?.remove(); document.querySelectorAll(".menu-op").forEach(x => { if(x !== APT.caja) x.remove(); });
+  const h = document.getElementById("pagehead"); if(!h) return; h.querySelector(".idx")?.remove(); h.querySelector(".mas-op")?.remove(); document.querySelectorAll(".menu-op:not(.imp-op)").forEach(x => { if(x !== APT.caja) x.remove(); });
   const hay = document.querySelector("#content > .apt"); if(!hay){ APT.caja?.remove(); APT.caja = null; APT.idx = []; return; }
   const n = document.createElement("nav"); n.className = "idx"; n.setAttribute("aria-label", "Apartados"); APT.idx.forEach(([k,c]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.textContent = c; b.onclick = () => irApartado(k); n.appendChild(b); }); h.appendChild(n);
   if(APT.caja){ const b = document.createElement("button"); b.type = "button"; b.className = "mas-op"; b.setAttribute("aria-label", "Más opciones"); b.setAttribute("aria-expanded", "false"); b.textContent = "···"; b.onclick = () => abreMenu(b); h.appendChild(b); }
@@ -10252,24 +9948,24 @@ function apartadosPartido(content, m, botones){
   const h = [...content.children], hasta = {}; let k = "arriba"; const cl = {"Datos del partido":"datos", "Lista de convocados":"convocados", "Sanciones y riesgo":"sanciones", "Pizarra táctica":"pizarra", "Informe post-partido":"informe", "Análisis del rival":"rival"};
   h.forEach(e => { if(botones.includes(e) || e.matches(".no-print") && e.tagName === "BUTTON" && /Eliminar este/.test(e.textContent)) return; if(e.matches(".resu.camb")){ hasta.cambios = [e]; return; } if(e.matches(".resu")){ hasta.resultado = [e]; return; }
     if(e.matches(".section-title")){ k = Object.entries(cl).find(([t]) => e.textContent.includes(t))?.[1] || "otros"; hasta[k] = []; return; } (hasta[k] = hasta[k] || []).push(e); });
-  const suelto = e => e.classList.contains("note") && /Para imprimir la hoja/.test(e.textContent) || e.querySelector(":scope > button") && /Tarjeta resultado/.test(e.textContent);
-  const arriba = hasta.arriba || []; hasta.datos = hasta.datos.filter(e => !suelto(e)); content.innerHTML = ""; content.append(...arriba);
+  const suelto = e => /^Pizarra táctica|Tarjeta resultado/.test(txt(e.textContent)) || e.classList.contains("note") && /Para imprimir la hoja/.test(e.textContent) || e.querySelector(":scope > button") && /Tarjeta resultado/.test(e.textContent);
+  const arriba = hasta.arriba || []; if(pasoDe(m) === "previa"){ const q = trozosPrevia(content, m); arriba.push(...q.avisos); hasta.convocatoria = q.conv; } hasta.datos = hasta.datos.filter(e => !suelto(e)); content.innerHTML = ""; const paso = pasoDe(m); if(paso === "post") content.append(cajaFalta(m), ...arriba); else content.append(...arriba.filter(e => !/marcado como titular|no coinciden/.test(e.textContent)));
   const gol = () => { if(!jugado(m)) return "Sin resultado"; const f = +m.golesFavor, c = +m.golesContra, g = golesDe(m), q = Math.max(0, f + c - g.length); return (f > c ? "Ganado " : f < c ? "Perdido " : "Empate ") + f + "-" + c + (q ? ", " + (q === 1 ? "falta 1 gol" : "faltan " + q + " goles") + " por detallar" : ""); };
   const conv = () => m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado||""));
   const futuro = !jugado(m) && fISO(m.fecha) > hoyISO();
-  ponMenu(botones); const ida = bloqueIda(m), idaL = ida && ["ida", esIda(m, anteriores(m)[0]) ? "La ida" : "La última vez contra ellos", "Ida", [ida], () => resumenIda(m), !jugado(m)]; if(idaL && idaL[1] !== "La ida") idaL[2] = "Última vez";
+  ponMenu(botones); const ida = bloqueIda(m), idaL = ida && ["ida", esIda(m, anteriores(m)[0]) ? "La ida" : "La última vez contra ellos", "Ida", [ida], () => resumenIda(m), !jugado(m) && !estrecho.matches]; if(idaL && idaL[1] !== "La ida") idaL[2] = "Última vez";
   montaApartados(content, "partidos", [
     !jugado(m) && idaL,
     ["resultado","Resultado y goles","Resultado",hasta.resultado,gol,true],
-    ["cambios","Alineación y cambios","Cambios",hasta.cambios,() => { const t = m.lineup.filter(l => l.estado === "Titular" && txt(l.nombre)).length, c = (m.cambios||[]).length, x = (m.convocadosInvitados||[]).filter(i => txt(i.nombre) && !enLista(m, i.nombre)).length; return (t ? uno(t, "titular", "titulares") + ", " + (c ? uno(c, "cambio") : "sin cambios apuntados") : "Sin titulares") + (x ? ". Hay " + uno(x, "invitado") + " fuera de la lista" : ""); },false],
-    ["convocados","Lista de convocados","Convocados",hasta.convocados,() => { const c = conv(), f = jugado(m) ? c.filter(l => jugoEn(l) && !txt(l.puntuacion)).length : 0; return uno(c.length, "jugador", "jugadores") + (f ? ", " + (f === 1 ? "falta 1 puntuación" : "faltan " + f + " puntuaciones") : ""); },!estrecho.matches && !futuro],
-    ["datos","Datos del partido","Datos",hasta.datos,() => [fISO(m.fecha) ? mayus(fLarga(fISO(m.fecha))) : "Sin fecha", m.hora, m.sede === "Visitante" ? "fuera" : "en casa", txt(m.campo)].filter(Boolean).join(", "),futuro || !m.fecha || !m.rival],
+    ["cambios","Alineación y cambios","Cambios",hasta.cambios,() => { const t = m.lineup.filter(l => l.estado === "Titular" && txt(l.nombre)).length, c = (m.cambios||[]).length, x = (m.convocadosInvitados||[]).filter(i => txt(i.nombre) && !enLista(m, i.nombre)).length; return (t ? uno(t, "titular", "titulares") + ", " + (c ? uno(c, "cambio") : "sin cambios apuntados") : "Sin titulares") + (x ? ". Hay " + uno(x, "invitado") + " fuera de la lista" : ""); },!futuro],
+    ["convocados","Jugadores: minutos, tarjetas y notas","Jugadores",hasta.convocados,() => { const c = conv(), f = jugado(m) ? c.filter(l => jugoEn(l) && !txt(l.puntuacion)).length : 0; return uno(c.length, "jugador", "jugadores") + (f ? ", " + (f === 1 ? "falta 1 puntuación" : "faltan " + f + " puntuaciones") : ""); },!estrecho.matches && !futuro],
+    hasta.convocatoria && ["convocatoria","Convocatoria","Convocatoria",hasta.convocatoria,() => resumenConv(m),true],
+    ["datos","Datos y citación","Datos",hasta.datos,() => [fISO(m.fecha) ? mayus(fLarga(fISO(m.fecha))) : "Sin fecha", m.hora, m.sede === "Visitante" ? "fuera" : "en casa", txt(m.campo), txt(m.horaSalida) && (m.sede === "Visitante" ? "salida " : "citación ") + m.horaSalida].filter(Boolean).join(", "),futuro || !m.fecha || !m.rival],
     hasta.sanciones && ["sanciones","Sanciones y riesgo","Sanciones",hasta.sanciones,() => { const a = Object.entries(getTarjetasAcumuladas()), en = n => DATA.plantilla.some(p => p.nombre === n), s = a.filter(([n,t]) => en(n) && (t.tr > 0 || t.ta >= umbralTA())).length, r = a.filter(([n,t]) => en(n) && !(t.tr > 0) && t.ta === umbralTA() - 1).length; return (s ? uno(s, "sancionado") : "Sin sancionados") + ", " + (r ? r + " a una amarilla" : "nadie en riesgo"); },false],
-    ["pizarra","Pizarra táctica","Pizarra",hasta.pizarra,() => { const n = (m.pizarra?.jugadores||[]).length; return n ? uno(n, "jugador", "jugadores") + " en el campo" : "Vacía"; },false],
-    ["informe","Informe del partido","Informe",hasta.informe,() => { const i = m.informe || {}, v = ["resumen","salio_bien","mejorar","destacados"].filter(q => txt(i[q])).length; return v ? v + " de 4 partes escritas" : "Sin escribir"; },false],
+    ["informe","Cómo fue el partido","Cómo fue",hasta.informe,() => { const i = m.informe || {}, v = ["resumen","salio_bien","mejorar","destacados"].filter(q => txt(i[q])).length; return v ? v + " de 4 partes escritas" : "Sin escribir"; },!futuro],
     ["rival","Análisis del rival","Rival",hasta.rival,() => findRivalTeam(m.rival) ? "Con ficha en Rivales" : "Sin ficha en Rivales",false],
     jugado(m) && idaL
-  ].filter(Boolean));
+  ].filter(x => x && PASOS[paso].includes(x[0])).sort((a,b) => PASOS[paso].indexOf(a[0]) - PASOS[paso].indexOf(b[0])));
   pintaCabecera();
 }
 // ---- Sesión
@@ -10291,9 +9987,9 @@ function apartadosSesion(content, s, botones){
 // Las tareas en pequeño; al pulsar una se abre su ficha
 function tiraTareas(s, fichas){
   const t = document.createElement("div"); t.className = "tks"; let n = APT.tarea[s.id] ?? -1; if(n >= s.bloques.length) n = -1;
-  const pinta = () => { t.querySelectorAll(".tk").forEach((b,i) => { b.classList.toggle("on", i === n); b.setAttribute("aria-expanded", i === n); }); fichas.forEach((f,i) => { f.hidden = i !== n; }); };
+  const pinta = () => { t.querySelectorAll(".tkt").forEach((b,i) => { b.classList.toggle("on", i === n); b.setAttribute("aria-expanded", i === n); }); fichas.forEach((f,i) => { f.hidden = i !== n; }); };
   const rotula = (b, x, i) => { b.querySelector("b").textContent = (i + 1) + ". " + (txt(x.nombre) || "Sin nombre"); b.querySelector("small").textContent = [txt(x.categoria), txt(x.duracion) && (/^\d+$/.test(txt(x.duracion)) ? x.duracion + " min" : x.duracion)].filter(Boolean).join(", "); };
-  s.bloques.forEach((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "tk"; b.innerHTML = `<span class="tf"></span><span class="tx"><b></b><small></small></span>`; const f = x.foto && String(x.foto).startsWith("data:") ? x.foto : ""; if(f){ const im = document.createElement("img"); im.src = f; im.alt = ""; im.loading = "lazy"; b.firstChild.appendChild(im); } rotula(b, x, i);
+  s.bloques.forEach((x, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "tkt"; b.innerHTML = `<span class="tf"></span><span class="tx"><b></b><small></small></span>`; const f = x.foto && String(x.foto).startsWith("data:") ? x.foto : ""; if(f){ const im = document.createElement("img"); im.src = f; im.alt = ""; im.loading = "lazy"; b.firstChild.appendChild(im); } rotula(b, x, i);
     b.onclick = () => { n = n === i ? -1 : i; APT.tarea[s.id] = n; pinta(); if(n >= 0){ const y = fichas[n]; y.querySelectorAll(".tarea-n input").forEach(ajustaTitulo); const r = y.getBoundingClientRect(); if(r.top > innerHeight - 160) scrollTo({top:r.top + scrollY - document.getElementById("pagehead").offsetHeight - 12, behavior:"smooth"}); } }; t.appendChild(b); fichas[i].addEventListener("input", () => rotula(b, x, i)); fichas[i].addEventListener("change", () => rotula(b, x, i)); });
   pinta(); return t;
 }
@@ -10490,6 +10186,121 @@ function bloqueJugador(p){
   const s = document.createElement("section"), f = frasesJugador(p,true); s.className = "pan ij no-print";
   s.innerHTML = `<h3>Cómo le va la temporada</h3>${f.length ? `<ul>${f.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "<p>Todavía no hay partidos ni entrenamientos apuntados.</p>"}<div class="tm">${tablaMeses(p.nombre,true,"")}</div>`; return s;
 }
+// ===================================================================
+// PREVIA Y POSTPARTIDO: la misma pantalla del partido, en dos momentos
+// ===================================================================
+const PASOS = {previa:["ida","datos","rival","sanciones"], post:["resultado","cambios","convocados","informe"]}, PASO = {id:null, v:"previa"};
+const partidoSel = () => DATA.partidos.find(p => p.id === DATA.selectedPartidoId);
+// Al abrir un partido: Previa si está por jugar, Postpartido si ya se ha jugado
+function pasoDe(m){
+  if(!m) return ""; if(PASO.id !== m.id){ const f = fISO(m.fecha), h = hoyISO(), [a,b] = (txt(m.hora) || "23:59").split(":").map(Number), n = new Date(); PASO.id = m.id; PASO.v = jugado(m) || !!f && (f < h || f === h && n.getHours()*60 + n.getMinutes() > a*60 + (b||0) + 100) ? "post" : "previa"; }
+  return PASO.v;
+}
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-paso]"), m = b && partidoSel(); if(m && PASOS[b.dataset.paso]){ PASO.id = m.id; PASO.v = b.dataset.paso; } }, true);
+
+// Lo que falta por apuntar de un partido jugado
+function faltaEn(m){
+  const o = [], ver = k => () => irApartado(k), f = fISO(m.fecha); if(!jugado(m)){ if(f && f <= hoyISO()) o.push(["El resultado", () => { irApartado("resultado"); document.querySelector('.apt[data-k="resultado"] .resu input')?.focus({preventScroll:true}); }]); return o; }
+  const g = golesDe(m), q = +m.golesFavor + +m.golesContra - g.length; if(q > 0) o.push([q === 1 ? "Apuntar 1 gol" : `Apuntar ${q} goles`, ver("resultado")]);
+  const sin = g.filter(x => x.tipo === "A favor" && !txt(x.jugador)); sin.forEach(x => o.push([txt(x.minuto) ? `Quién marcó en el ${x.minuto}` : "Quién marcó un gol", () => openGolModal(x)]));
+  g.filter(x => !txt(x.minuto) && !sin.includes(x)).forEach(x => o.push([`Minuto del gol ${x.tipo === "A favor" ? "de " + (x.jugador === PROPIA ? "propia puerta" : x.jugador) : "del rival"}`, () => openGolModal(x)]));
+  const t = m.lineup.filter(l => l.estado === "Titular" && txt(l.nombre)).length; if(t !== 11) o.push([t ? `Titulares: hay ${t} de 11` : "Quiénes fueron titulares", ver("cambios")]);
+  const J = m.lineup.filter(l => jugoEn(l) && txt(l.nombre)), junta = (l, uno1, varios, c) => { if(l.length < 3) l.forEach(x => o.push([uno1 + x.nombre, () => irJugador(x.nombre, c)])); else o.push([`${varios} de ${l.length} jugadores`, () => irJugador(l[0].nombre, c)]); };
+  junta(J.filter(l => !txt(l.minutos)), "Minutos de ", "Minutos", "Min"); junta(J.filter(l => !txt(l.puntuacion)), "Nota de ", "Notas", "Punt."); return o;
+}
+function irJugador(n, col){
+  irApartado("convocados"); const tr = [...document.querySelectorAll("#content .t-conv tr")].find(t => t.cells[0]?.querySelector("input")?.value === n); if(!tr) return; if(tr._rz) tr._rz._abre(true);
+  const c = [...tr.cells].find(x => x.dataset.l === col), i = c?.querySelector("input"); (tr._rz || tr).scrollIntoView({block:"center"}); if(i){ i.focus({preventScroll:true}); i.select?.(); } tr.classList.add("mira"); setTimeout(() => tr.classList.remove("mira"), 2200);
+}
+const hayInforme = m => ["resumen","salio_bien","mejorar","destacados"].some(k => txt((m.informe||{})[k]));
+function cajaFalta(m){
+  const d = document.createElement("div"); d.className = "falta no-print"; let antes = "";
+  d._pinta = () => { const l = faltaEn(m), inf = jugado(m) && !hayInforme(m), k = l.map(x => x[0]).join("|") + inf + jugado(m); if(k === antes) return; antes = k; d.hidden = !l.length && !jugado(m); d.classList.toggle("ok", !l.length); if(d.hidden) return;
+    d.innerHTML = `<b>${l.length ? (l.length === 1 ? "Falta 1 cosa" : `Faltan ${l.length} cosas`) + " para cerrar el partido" : "Partido cerrado"}</b>${l.length || inf ? "" : "<p>Está todo apuntado.</p>"}${!l.length && inf ? "<p>Los datos están completos. Si escribes cómo fue, te saldrá cuando vuelvas a jugar contra ellos.</p>" : ""}<div>${l.map((x,i) => `<button type="button" data-f="${i}">${escapeHtml(x[0])}</button>`).join("")}${inf ? '<button type="button" data-inf>Escribir cómo fue</button>' : ""}</div>`;
+    d.querySelectorAll("[data-f]").forEach(b => b.onclick = () => l[+b.dataset.f][1]()); const i = d.querySelector("[data-inf]"); if(i) i.onclick = () => { irApartado("informe"); document.querySelector('.apt[data-k="informe"] textarea')?.focus({preventScroll:true}); }; };
+  d._pinta(); return d;
+}
+
+// Un solo botón Imprimir para todas las hojas del partido
+function hojasDe(m){
+  return [["Convocatoria", () => sacarConv(m, false), convocados(m).length, "Sin convocados"], ["Once", () => sacarHoja(m, "once"), enOnce(m).length, "Sin jugadores en el campo"], ["Hoja de partido", () => sacarHoja(m, "hoja"), 1], ["Ficha del partido", () => sacarHoja(m, "ficha"), 1], ["Plan de partido", () => sacarHoja(m, "plan"), 1],
+    anteriores(m).length && ["La ida", () => sacarHoja(m, "ida"), 1], findRivalTeam(m.rival) && ["Informe del rival", () => sacarHoja(findRivalTeam(m.rival), "informe"), 1], null,
+    ["Compartir convocatoria", () => sacarConv(m, true), convocados(m).length, "Sin convocados"], ["Imagen del once", () => exportPizarraPNG(m), (m.alineacion?.titulares||[]).some(t => t.nombre && t.nombre !== "Jugador"), "Sin jugadores en el campo"], ["Imagen del resultado", () => exportResultadoPNG(m), jugado(m) && txt(m.rival), "Sin resultado"]].filter(x => x === null || x);
+}
+function cierraImp(){ document.querySelector(".imp-op")?.remove(); document.querySelector(".imp-b")?.setAttribute("aria-expanded", "false"); }
+function abreImp(b){
+  if(document.querySelector(".imp-op")) return cierraImp(); const m = partidoSel(); if(!m) return; cierraMenu(); const c = document.createElement("div"); c.className = "imp-op menu-op ab no-print";
+  c.innerHTML = "<p>Para imprimir o guardar en PDF</p>"; hojasDe(m).forEach(x => { if(!x){ c.insertAdjacentHTML("beforeend", "<p>Para enviar como imagen</p>"); return; } const q = document.createElement("button"); q.type = "button"; q.textContent = x[0]; if(!x[2]){ q.disabled = true; q.insertAdjacentHTML("beforeend", `<small>${x[3]}</small>`); } q.onclick = () => { cierraImp(); x[1](); }; c.appendChild(q); });
+  const r = b.getBoundingClientRect(); c.style.top = r.bottom + 6 + "px"; c.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + "px"; c.style.maxHeight = innerHeight - r.bottom - 20 + "px"; document.body.appendChild(c); b.setAttribute("aria-expanded", "true"); c.querySelector("button")?.focus({preventScroll:true});
+}
+document.addEventListener("click", e => { const b = e.target.closest?.(".imp-b"); if(b) abreImp(b); });
+document.addEventListener("pointerdown", e => { if(!e.target.closest?.(".imp-op,.imp-b")) cierraImp(); }, true);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && document.querySelector(".imp-op")){ cierraImp(); document.querySelector(".imp-b")?.focus(); } });
+// ===================================================================
+// UN PARTIDO EN TRES PASOS: Previa (con la convocatoria), Once (con la hoja) y Postpartido
+// ===================================================================
+Object.assign(PASOS, {previa:["ida","datos","convocatoria","rival","sanciones"]});
+// Las pantallas de antes llevan ahora a su sitio dentro de los tres pasos
+const ANTES = {convocatoria:["partidos","convocatoria"], hojapartido:["onceinicial","salimos"]};
+function sitioNuevo(){ const a = ANTES[DATA.currentModule]; if(!a) return ""; DATA.currentModule = a[0]; const m = partidoSel(); if(m && a[0] === "partidos"){ PASO.id = m.id; PASO.v = "previa"; } return m ? a[1] : ""; }
+const sinSalto = f => { const y = scrollY; f(); if(scrollY !== y) scrollTo(0, y); };
+function renderContentConvocatoria(){ sinSalto(renderContentPartidos); }
+function renderContentHojaPartidoTab(){ sinSalto(renderContentOnceInicial); }
+// Dibuja una pantalla de antes y devuelve sus piezas por título
+function trozosDe(content, f){
+  content.innerHTML = ""; f(); const g = {arriba:[]}; let k = "arriba"; [...content.children].forEach(e => { if(e.matches(".section-title")){ k = txt(e.textContent.replace(RE_EMO, "")); g[k] = []; } else g[k].push(e); }); content.innerHTML = ""; return t => g[Object.keys(g).find(x => x.startsWith(t))] || [];
+}
+const rotulo = t => { const h = document.createElement("h4"); h.className = "rot"; h.textContent = t; return h; };
+const plegado = (t, n) => { if(!n.length) return null; const d = document.createElement("details"), s = document.createElement("summary"); d.className = "plg"; s.textContent = t; d.append(s, ...n); d.open = !!PLG[t]; d.addEventListener("toggle", () => { PLG[t] = d.open; }); return d; }, PLG = {};
+
+// ---- Previa
+function trozosPrevia(content, m){
+  const p = trozosDe(content, cuerpoConvocatoria), a = p("arriba").filter(e => !e.matches(".conv-bar"));
+  return {avisos:a, conv:[...p("Jugadores convocados"), plegado("Estado y puesto de cada uno", p("Estado y posición")), p("Bajas y no").length ? rotulo("No convocados") : null, ...p("Bajas y no")].filter(Boolean)};
+}
+function resumenConv(m){
+  const n = convocados(m).length, f = [[!txt(m.horaSalida), m.sede === "Visitante" ? "la hora de salida" : "la hora de citación"], [!txt(m.hora), "la hora del partido"], [!fISO(m.fecha), "la fecha"]].filter(x => x[0]).map(x => x[1]);
+  return n ? uno(n, "convocado") + (f.length && !jugado(m) ? ". Falta " + f.join(", ").replace(/, ([^,]*)$/, " y $1") : "") : "Nadie todavía";
+}
+
+// ---- Once
+const ONS = {id:null, f:""}, firmaOnce = m => enOnce(m).map(t => t.nombre).sort().join("|");
+function renderContentOnceInicial(){
+  const content = document.getElementById("content"), m = partidoSel(); if(!m){ cuerpoOnce(); return; }
+  const h = trozosDe(content, cuerpoHoja), o = trozosDe(content, cuerpoOnce), arriba = o("arriba").filter(e => !e.matches(".conv-bar,.plp")), avisos = arriba.filter(e => e.matches(".aviso-ln")), campo = arriba.filter(e => !e.matches(".aviso-ln,.note")), plp = o("arriba").find(e => e.matches(".plp")), fp = m.fichaPrePartido || {};
+  const nota = document.createElement("p"); nota.className = "note no-print"; nota.textContent = jugado(m) ? "Este partido ya se ha jugado: si cambias el once, los titulares no se tocan solos." : "Arrastra a los jugadores. Los que dejes en el campo quedan como titulares.";
+  if(ONS.id !== m.id){ ONS.id = m.id; ONS.f = firmaOnce(m); }
+  APT.caja?.remove(); APT.caja = null; content.append(...avisos); const lleno = l => l.filter(k => txt(fp[k])).length, L = Object.keys(fp).filter(k => /^lanz/.test(k)), obj = [...(fp.objDefensa||[]), ...(fp.objAtaque||[])].filter(txt).length, cog = (fp.objCognitivos||[]).filter(txt).length, I = ["climatologia","asistenciaPrevista","estadoCesped","temperatura","humedad","tipPublico","publicoVisitante"], npl = () => Object.values(m.planPartido||{}).filter(v => txt(v)).length;
+  montaApartados(content, "onceinicial", [
+    ["once", "Once inicial", "Once", [nota, ...campo], () => { const n = enOnce(m).length, t = m.lineup.filter(l => l.estado === "Titular").length; return n === 11 ? "11 de 11" + (difOnce(m).sobran.length ? ", sin marcar como titulares" : "") : n ? `${n} de 11` : "Sin colocar"; }, true],
+    ["salimos", "Cómo salimos", "Cómo salimos", [...h("Sistema y bloque"), ...h("Objetivos específicos"), rotulo("Objetivos mentales"), ...h("Objetivos cognitivos")], () => [txt(fp.alturaPresion) && "presión: " + txt(fp.alturaPresion).toLowerCase(), txt(fp.alturaRepliegue) && "repliegue: " + txt(fp.alturaRepliegue).toLowerCase(), (n => n && uno(n, "objetivo"))([...(fp.objDefensa||[]), ...(fp.objAtaque||[]), ...(fp.objCognitivos||[])].filter(txt).length)].filter(Boolean).map((x, i) => i ? x : mayus(x)).join(", ") || "Sin escribir", true],
+    ["lanza", "Quién lanza", "Quién lanza", [copiaLanz(m), ...h("Lanzadores")], () => { const n = lleno(L), f = fueraLanz(m); return (n ? `${n} de ${L.length} puestos` : "Sin elegir") + (f.length ? `. No ${f.length === 1 ? "está convocado" : "están convocados"}: ${juntaNombres(f)}` : ""); }, true],
+    ["tiempo", "Tiempo, césped y público", "Tiempo", h("Info general"), () => { const n = lleno(I); return n ? uno(n, "dato") : "Sin escribir"; }, lleno(I) > 0],
+    plp && ["plan", "Plan de partido", "Plan", [plp.querySelector(":scope > div")], () => { const n = npl(); return n ? uno(n, "parte escrita", "partes escritas") : "Sin escribir"; }, npl() > 0]
+  ].filter(Boolean)); pintaCabecera();
+}
+// Lanzadores que no van a este partido
+function fueraLanz(m){ const fp = m.fichaPrePartido || {}, v = convocados(m).map(x => x.n); if(!v.length || jugado(m)) return []; return [...new Set(Object.keys(fp).filter(k => /^lanz/.test(k)).flatMap(k => txt(fp[k]).split(/\s*[,;\/+]\s*|\s+y\s+/i)).map(n => n && jugadorDe(n)?.nombre).filter(Boolean))].filter(n => !m.lineup.some(l => l.nombre === n && VAN.includes(l.estado||""))); }
+function copiaLanz(m){
+  const f = fISO(m.fecha), con = x => Object.keys(x.fichaPrePartido||{}).filter(k => /^lanz/.test(k) && txt(x.fichaPrePartido[k])), p = DATA.partidos.filter(x => x !== m && fISO(x.fecha) && (!f || fISO(x.fecha) < f) && con(x).length).sort((a,b) => fISO(b.fecha).localeCompare(fISO(a.fecha)))[0]; if(!p) return null;
+  const b = document.createElement("button"); b.type = "button"; b.className = "cop-l no-print"; b.textContent = `Copiar los de ${p.jornada ? "la J" + p.jornada + ", " : ""}${p.rival}`;
+  b.onclick = () => { if(con(m).length && !confirm("Ya hay lanzadores escritos en este partido. ¿Los cambio por los de " + p.rival + "?")) return; Object.keys(m.fichaPrePartido).filter(k => /^lanz/.test(k)).forEach(k => { m.fichaPrePartido[k] = p.fichaPrePartido[k] || ""; }); scheduleSave(); sinSalto(renderContentOnceInicial); }; return b;
+}
+// Al cambiar quién está en el campo, esos quedan como titulares. En un partido jugado no se toca nada
+["click","change","mouseup","touchend"].forEach(t => document.addEventListener(t, () => { if(DATA.currentModule === "onceinicial") setTimeout(() => {
+  const m = partidoSel(); if(DATA.currentModule !== "onceinicial" || !m || ONS.id !== m.id || document.querySelector(".modal-overlay")) return; const f = firmaOnce(m); if(f === ONS.f) return; ONS.f = f; if(jugado(m) || !enOnce(m).length) return;
+  enOnce(m).forEach(x => { if(!m.lineup.some(l => l.nombre === x.nombre) && jugadorDe(x.nombre)) m.lineup.push(blankLineupEntry(x.nombre)); }); if(difOnce(m).sobran.length || difOnce(m).faltan.length){ titularesDelOnce(m); m.alineacion.banquillo = m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado||"") && l.estado !== "Titular").map(l => ({nombre:l.nombre, num:dorsalDe(l.nombre)})); scheduleSave(); sinSalto(renderContentOnceInicial); } resumeApartados(); syncShell();
+}, 60); }));
+
+// ---- Los tres pasos en la cabecera, con cómo va cada uno
+function estadoPasos(m){
+  if(!m) return {}; const n = convocados(m).length, o = enOnce(m).length, f = faltaEn(m).length, pasado = fISO(m.fecha) && fISO(m.fecha) < hoyISO();
+  return {previa:[n ? uno(n, "convocado") : "Sin convocar", n > 0], once:(c => [o === 11 ? (c ? "Completo" : "Sin confirmar") : o ? `${o} de 11` : "Sin colocar", o === 11 && c])(!difOnce(m).sobran.length), post:jugado(m) ? [f ? (f === 1 ? "Falta 1 cosa" : `Faltan ${f} cosas`) : "Cerrado", !f] : [pasado ? "Falta el resultado" : "Por jugar", false]};
+}
+// Encoge la hoja para la vista previa. Con transform, Firefox se come las líneas finas en pantallas normales
+function encoge(h, marco, z){
+  const w = h.offsetWidth, a = h.offsetHeight; if(devicePixelRatio < 2 && CSS.supports("zoom","0.5")){ h.style.transform = "none"; h.style.zoom = z; marco.style.cssText = `width:${w*z}px`; } else { h.style.transform = `scale(${z})`; marco.style.cssText = `width:${w*z}px;height:${a*z}px`; }
+}
 function pulir(raiz){
   if(raiz.nodeType === 3) raiz = raiz.parentElement; if(!raiz || !raiz.closest || raiz.closest("svg,#legacy,[class*=hoja]")) return;
   if(raiz.id === "content" || raiz.closest("#content")) raiz.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo);
@@ -10581,7 +10392,7 @@ function imprimirMicrociclos(ids){
 // Imprimir desde el menú del navegador en una sesión también saca la hoja buena
 addEventListener("beforeprint", () => {
   if(window._printMode || document.body.classList.contains("con-papel")) return;
-  const s = DATA.currentModule === "sesiones" && DATA.sesiones.find(x => x.id === DATA.selectedSesionId), k = {convocatoria:() => convocatoriaHTML(m, opConv()), onceinicial:() => onceHTML(m, opHoja("once")), hojapartido:() => partidoHTML(m, opHoja("hoja")), rivales:() => rivalHTML(m, opHoja("informe")), plantilla:() => jugadorHTML(m, opHoja("jugador")), estadisticas:estadisticasHTML, goles:golesHTML, calendario:() => mesHTML(DATA.calView.year, DATA.calView.month)}[DATA.currentModule], m = k && (["estadisticas","goles","calendario"].includes(DATA.currentModule) ? true : DATA.currentModule === "rivales" ? getTeam(DATA.selectedId) : DATA.currentModule === "plantilla" ? DATA.plantillaView !== "stats" && DATA.plantilla.find(x => x.id === DATA.selectedPlayerId) : DATA.partidos.find(x => x.id === DATA.selectedPartidoId));
+  const s = DATA.currentModule === "sesiones" && DATA.sesiones.find(x => x.id === DATA.selectedSesionId), k = {[pasoDe(partidoSel()) === "previa" ? "partidos" : "convocatoria"]:() => convocatoriaHTML(m, opConv()), onceinicial:() => onceHTML(m, opHoja("once")), hojapartido:() => partidoHTML(m, opHoja("hoja")), rivales:() => rivalHTML(m, opHoja("informe")), plantilla:() => jugadorHTML(m, opHoja("jugador")), estadisticas:estadisticasHTML, goles:golesHTML, calendario:() => mesHTML(DATA.calView.year, DATA.calView.month)}[DATA.currentModule], m = k && (["estadisticas","goles","calendario"].includes(DATA.currentModule) ? true : DATA.currentModule === "rivales" ? getTeam(DATA.selectedId) : DATA.currentModule === "plantilla" ? DATA.plantillaView !== "stats" && DATA.plantilla.find(x => x.id === DATA.selectedPlayerId) : DATA.partidos.find(x => x.id === DATA.selectedPartidoId));
   if(s || m){ montarPapel(s ? sesionHTML(s) : k()); addEventListener("afterprint", () => document.body.classList.remove("con-papel"), {once:true}); }
 });
 
@@ -10810,7 +10621,7 @@ function sacarConv(m, img){
   ov.innerHTML = `<div class="modal-box sacar"><h3>${img ? "Compartir convocatoria" : "Imprimir convocatoria"}</h3><div class="dos-c"><div class="ops">${op.map(([k,t]) => `<label><input type="checkbox" data-o="${k}" ${o[k] ? "checked" : ""}>${t}</label>`).join("")}${img ? '<p class="note">La lista va por dorsal y no dice quién es titular.</p>' : ""}</div><div class="vista"></div></div><div class="modal-actions" style="flex-wrap:wrap"><button class="btn-close" data-b="x">Cancelar</button>${img ? `<button class="btn-close" data-b="env" hidden>Enviar</button>${copia ? '<button class="btn-close" data-b="cop">Copiar imagen</button>' : ""}<button class="btn-confirm" data-b="des">Descargar</button>` : '<button class="btn-confirm" data-b="imp">Imprimir o guardar PDF</button>'}</div></div>`;
   document.body.appendChild(ov); const v = ov.querySelector(".vista"), B = k => ov.querySelector(`[data-b=${k}]`); let blob = null, turno = 0;
   const ver = async () => {
-    if(!img){ v.innerHTML = '<div class="marco"><div class="hojap"></div></div>'; const h = v.querySelector(".hojap"); h.innerHTML = convocatoriaHTML(m,o); const k = Math.min(1, (v.clientWidth - 30) / h.offsetWidth); h.style.transform = `scale(${k})`; v.firstChild.style.cssText = `width:${h.offsetWidth*k}px;height:${h.offsetHeight*k}px`; return; }
+    if(!img){ v.innerHTML = '<div class="marco"><div class="hojap"></div></div>'; const h = v.querySelector(".hojap"); h.innerHTML = convocatoriaHTML(m,o); const k = Math.min(1, (v.clientWidth - 30) / h.offsetWidth); encoge(h, v.firstChild, k); return; }
     if(!v.firstChild) v.textContent = "Preparando la imagen";
     const t = ++turno, c = await convocatoriaCanvas(m,o), b = await new Promise(r => c.toBlob(r,"image/png")); if(t !== turno) return; blob = b; const i = new Image(); i.alt = "Convocatoria"; i.src = URL.createObjectURL(b); v.replaceChildren(i);
     const f = new File([b], nom + ".png", {type:"image/png"}); if(navigator.canShare?.({files:[f]})){ B("env").hidden = false; B("env").onclick = () => navigator.share({files:[f]}).catch(() => {}); }
@@ -11088,7 +10899,7 @@ const sinVista = j => { const o = JSON.parse(j); ["currentModule","calView","pla
 document.addEventListener("click", e => {
   const b = e.target.closest?.("button,input[type=checkbox],span,a"); if(!b || b.closest(".desh,.selt,.rail,.bottom,#pagehead,.sacar")) return;
   const casilla = b.type === "checkbox", t = casilla ? "" : b.textContent.trim();
-  if(casilla ? !b.closest("#content") || !["convocatoria","hojapartido"].includes(DATA.currentModule) || b.checked : !/^[^\p{L}\d]*(eliminar|borrar|vaciar|limpiar|quitar|repartir)/iu.test(t) && !/^[✕✖×✗🗑]\uFE0F?$/u.test(t) && !b.matches(".row-del,.btn-del")) return;
+  if(casilla ? !b.closest("#content") || !b.closest('.apt[data-k="convocatoria"]') || b.checked : !/^[^\p{L}\d]*(eliminar|borrar|vaciar|limpiar|quitar|repartir)/iu.test(t) && !/^[✕✖×✗🗑]\uFE0F?$/u.test(t) && !b.matches(".row-del,.btn-del")) return;
   const antes = JSON.stringify(DATA);
   setTimeout(() => {
     const tras = JSON.stringify(DATA); if(antes === tras || sinVista(antes) === sinVista(tras)) return;
@@ -11162,7 +10973,7 @@ function sacarHoja(m, k){
   const H = HOJAS[k], o = opHoja(k), ov = document.createElement("div"); ov.className = "modal-overlay";
   ov.innerHTML = `<div class="modal-box sacar"><h3>${H.t}</h3><div class="dos-c"><div class="ops">${H.ops.map(([c,t]) => `<label><input type="checkbox" data-o="${c}" ${o[c] ? "checked" : ""}>${t}</label>`).join("")}</div><div class="vista"></div></div><div class="modal-actions"><button class="btn-close" data-b="x">Cancelar</button><button class="btn-confirm" data-b="imp">Imprimir o guardar PDF</button></div></div>`;
   document.body.appendChild(ov); const v = ov.querySelector(".vista");
-  const ver = () => { v.innerHTML = '<div class="marco"><div class="hojap"></div></div>'; const h = v.querySelector(".hojap"); h.innerHTML = H.f(m,o); const z = Math.min(1, (v.clientWidth - 30) / h.offsetWidth); h.style.transform = `scale(${z})`; v.firstChild.style.cssText = `width:${h.offsetWidth*z}px;height:${h.offsetHeight*z}px`; };
+  const ver = () => { v.innerHTML = '<div class="marco"><div class="hojap"></div></div>'; const h = v.querySelector(".hojap"); h.innerHTML = H.f(m,o); const z = Math.min(1, (v.clientWidth - 30) / h.offsetWidth); encoge(h, v.firstChild, z); };
   ov.querySelectorAll("[data-o]").forEach(i => i.onchange = () => { o[i.dataset.o] = i.checked; if(!DATA.config) DATA.config = {}; DATA.config[k] = o; scheduleSave(); ver(); });
   ov.querySelector("[data-b=x]").onclick = () => ov.remove();
   ov.querySelector("[data-b=imp]").onclick = () => { ov.remove(); imprimirPapel(H.f(m,o), nomArch(H.nom ? H.nom(m) : [H.n, m.jornada && "J" + m.jornada, m.rival].filter(Boolean).join(" "))); };
@@ -11288,7 +11099,7 @@ function fichaHTML(m, o){
   const lz = [["Penalti",f.lanzPenalti1,f.lanzPenalti2],["Falta frontal",f.lanzFrontalesIzq,f.lanzFrontalesD],["Falta lateral",f.lanzFEscoradasIzq,f.lanzFEscoradasD],["Falta lejana",f.lanzFLejanasIzq,f.lanzFLejanasD],["Córner",f.lanzCornerIzq,f.lanzCornerD],["Saque de banda",f.lanzSbandaIzq,f.lanzSbandaD]].filter(x => txt(x[1]) || txt(x[2]));
   const tl = lz.length ? `<h2>Lanzadores</h2><table class="ta"><tr><th class="iz" style="width:40mm"></th><th>Izquierda</th><th>Derecha</th></tr>${lz.map(x => `<tr><td class="iz"><b>${x[0]}</b></td><td>${x[0] === "Penalti" && txt(x[1]) ? "1.º " : ""}${E(txt(x[1]))}</td><td>${x[0] === "Penalti" && txt(x[2]) ? "2.º " : ""}${E(txt(x[2]))}</td></tr>`).join("")}</table>` : "";
   const cuerpo = metaDe([["Sistema",f.sistema],["Presión",f.alturaPresion],["Repliegue",f.alturaRepliegue]]) + tl + `<div class="dosp">${lista("Objetivos en defensa",f.objDefensa)}${lista("Objetivos en ataque",f.objAtaque)}</div>` + (o.mental ? lista("Objetivos mentales",f.objCognitivos) + parr("Palabras clave",f.codigosVerbales,"cl") : "") + (o.info ? metaDe([["Tiempo",f.climatologia],["Temperatura",f.temperatura],["Humedad",f.humedad],["Césped",f.estadoCesped]]) + metaDe([["Asistencia",f.asistenciaPrevista],["Público",f.tipPublico],["Público visitante",f.publicoVisitante]]) : "");
-  return `<article class="ses cv inf">${cabHoja("Ficha del partido", m, DATA.clubName)}${dueloHTML(m)}${metaHoja(m)}${cuerpo === '<div class="dosp"></div>' ? '<p class="bj">Aún no has rellenado la ficha. Está en la pestaña Hoja.</p>' : cuerpo}${pie(`${DATA.clubName} · ${subConv(m)}`)}</article>`;
+  return `<article class="ses cv inf">${cabHoja("Ficha del partido", m, DATA.clubName)}${dueloHTML(m)}${metaHoja(m)}${cuerpo === '<div class="dosp"></div>' ? '<p class="bj">Aún no has rellenado la ficha. Está en el paso Once.</p>' : cuerpo}${pie(`${DATA.clubName} · ${subConv(m)}`)}</article>`;
 }
 
 // ---- Resumen del jugador ----
@@ -11370,7 +11181,7 @@ function titularesDelOnce(m){ const o = enOnce(m).map(t => t.nombre), antes = Ob
 function avisoOnce(m, redraw){
   const d = difOnce(m); if(!d.o.length || !(d.sobran.length || d.faltan.length)) return null; if(!d.t.length && d.o.length < 11) return null;
   const w = document.createElement("div"); w.className = "aviso-ln no-print"; const f = l => juntaNombres(l.map(n => escapeHtml(n)));
-  w.innerHTML = `<span>${!d.t.length ? "El once está hecho, pero nadie está marcado como titular en Datos." : `El once y los titulares no coinciden. ${d.sobran.length ? `En el campo y sin marcar: ${f(d.sobran)}. ` : ""}${d.faltan.length ? `Titulares que no están en el campo: ${f(d.faltan)}.` : ""}`}</span>${d.t.length ? '<button data-a>Poner los titulares en el campo</button>' : ""}<button data-b>Marcar los del campo como titulares</button>`;
+  w.innerHTML = `<span>${!d.t.length ? "El once está hecho, pero nadie está marcado como titular." : `El once y los titulares no coinciden. ${d.sobran.length ? `En el campo y sin marcar: ${f(d.sobran)}. ` : ""}${d.faltan.length ? `Titulares que no están en el campo: ${f(d.faltan)}.` : ""}`}</span>${d.t.length ? '<button data-a>Poner los titulares en el campo</button>' : ""}<button data-b>Marcar los del campo como titulares</button>`;
   const a = w.querySelector("[data-a]"); if(a) a.onclick = () => { onceConTitulares(m); redraw(); }; w.querySelector("[data-b]").onclick = () => { titularesDelOnce(m); redraw(); }; return w;
 }
 
