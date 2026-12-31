@@ -926,6 +926,10 @@ body[data-m=convocatoria] .conv-bar,body[data-m=onceinicial] .conv-bar,body[data
 #panelp{left:8px;width:calc(100% - 16px);padding:10px}#panelp .pa button{flex:1 1 0;padding:0 6px}#panelp .pv{display:flex;gap:4px;background:#e9eeeb;border-radius:9px;padding:4px;margin-bottom:6px;flex:none}.pv button{flex:1;min-height:40px;border:0;border-radius:7px;background:none;font-size:15px;font-weight:600;color:var(--mut)}.pv .on{background:#fff;color:var(--ink)}
 #panelp .pc{display:flex}#panelp section{flex:1}#panelp h4,#panelp .pc[data-v=pen] [data-c=jug],#panelp .pc[data-v=jug] [data-c=pen]{display:none}.fp{min-height:56px}}
 @media print{.selp,#panelp{display:none}}
+
+@media screen{.sel-pos.sel-pos{flex:0 1 178px;min-width:120px;min-height:38px;border:1px solid #c3cec8;border-radius:8px;background:#fff;font-size:14px;padding:0 8px;color:var(--ink)}.sel-pos.va{color:#7a4e00;border-color:#e0b95a;background:#fffaf0}
+#content .asf>.sel-pos{order:5;flex:0 1 230px;margin:2px 60px 6px 32px}.asf:has(>.sel-pos)::after{content:"";order:4;flex:1 0 100%}.asf>.am{order:6}}
+@media screen and (max-width:640px){.inv-f{flex-wrap:wrap}.inv-f>.sel-pos{order:5;flex:1 1 100%!important}.fila-w:has(>.sel-pos)>select{flex:1 1 40%!important;min-width:0!important}#content .asf>.sel-pos{flex:1 1 60%}}
 </style>
 </head>
 <body>
@@ -2063,13 +2067,13 @@ function generarAlineacionDesdeConvocatoria(m){
   const formation = FORMATIONS[formacionId] || FORMATIONS["433"];
   // Use Titular-marked players; if none, use all convocados up to 11
   let titularesEntries = m.lineup.filter(l => l.estado === "Titular" && l.nombre);
-  if(titularesEntries.length === 0){ const van = m.lineup.filter(l => l.nombre && VAN.includes(l.estado||"")), por = van.find(l => (jugadorDe(l.nombre)||{}).posicion === "Portero"); titularesEntries = [...(por ? [por] : []), ...van.filter(l => l !== por && (jugadorDe(l.nombre)||{}).posicion !== "Portero")].slice(0, 11); }
+  if(titularesEntries.length === 0){ const van = m.lineup.filter(l => l.nombre && VAN.includes(l.estado||"")), por = van.find(l => posJug(l.nombre, m) === "Portero"); titularesEntries = [...(por ? [por] : []), ...van.filter(l => l !== por && posJug(l.nombre, m) !== "Portero")].slice(0, 11); }
   titularesEntries = titularesEntries.slice(0, 11);
   const slots = JSON.parse(JSON.stringify(formation.titulares));
 
   const candidatos = titularesEntries.map(entry => {
     const p = DATA.plantilla.find(x => x.nombre.trim().toLowerCase() === entry.nombre.trim().toLowerCase());
-    return {nombre: entry.nombre, num: (p && p.dorsal) || "", posicion: p ? p.posicion : ""};
+    return {nombre: entry.nombre, num: (p && p.dorsal) || "", posicion: posJug(entry.nombre, m)};
   });
   const usados = new Set();
   // Pase 1: asignar por coincidencia exacta/preferida de posición a cada slot
@@ -2122,7 +2126,7 @@ function openQuickLineupPicker(m){
   const plantillaNames = new Set(DATA.plantilla.map(p => p.nombre));
   const invitadosFiltrados = (m.convocadosInvitados || [])
     .filter(inv => !plantillaNames.has(inv.nombre))
-    .map(inv => ({ nombre: inv.nombre, dorsal: "", posicion: "", equipo: inv.equipo || "Filial", esInvitado: true }));
+    .map(inv => ({ nombre: inv.nombre, dorsal: "", posicion: posJug(inv.nombre, m), equipo: inv.equipo || "Filial", esInvitado: true }));
   const todoJugadores = [...DATA.plantilla, ...invitadosFiltrados];
   // Pre-populate from existing lineup / alineacion
   todoJugadores.forEach(p => {
@@ -2183,7 +2187,7 @@ function openQuickLineupPicker(m){
     ];
     const asignados = new Set();
     GRUPOS.concat([["Sin posición",[]]]).forEach(([label, puestos]) => {
-      const grupo = DATA.plantilla.filter(p => puestos.length ? puestos.includes(p.posicion) : !GRUPOS.slice(0,-1).some(([,ps])=>ps.includes(p.posicion)));
+      const grupo = [...DATA.plantilla, ...invitadosFiltrados.filter(p => p.posicion)].filter(p => puestos.length ? puestos.includes(p.posicion) : !GRUPOS.slice(0,-1).some(([,ps])=>ps.includes(p.posicion)));
       if(!grupo.length) return;
       grupo.forEach(p => asignados.add(p.nombre));
       const grpLabel = document.createElement("div"); grpLabel.style.cssText = "font-weight:800;font-size:11px;color:var(--navy);text-transform:uppercase;padding:8px 4px 4px;border-bottom:1px solid #eee;margin-bottom:4px;";
@@ -2197,10 +2201,11 @@ function openQuickLineupPicker(m){
           border:2px solid ${role==="titular"?"var(--green)":role==="banquillo"?"#2b6f77":"var(--border)"};`;
         // Photo / dorsal
         const dors = document.createElement("div"); dors.style.cssText = "width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;";
-        dors.textContent = p.dorsal || "·";
+        dors.textContent = p.esInvitado ? (/^Juvenil/.test(p.equipo) ? "J" : "F") : p.dorsal || "·"; if(p.esInvitado) dors.style.background = "#2b6f77";
         const name = document.createElement("span"); name.style.cssText = "flex:1;font-weight:700;font-size:13px;";
         name.textContent = p.nombre;
         if(p.posicion){ const pos = document.createElement("span"); pos.style.cssText = "font-size:10px;color:#888;margin-left:4px;font-weight:400;"; pos.textContent = p.posicion; name.appendChild(pos); }
+        if(p.esInvitado){ const eqT = document.createElement("span"); eqT.style.cssText = "font-size:10px;color:#2b6f77;margin-left:6px;font-weight:600;background:#e3efe8;padding:1px 5px;border-radius:8px;"; eqT.textContent = p.equipo; name.appendChild(eqT); }
 
         // Three toggle buttons: Titular | Banco | —
         const btnGroup = document.createElement("div"); btnGroup.style.cssText = "display:flex;gap:4px;flex-shrink:0;";
@@ -2240,12 +2245,12 @@ function openQuickLineupPicker(m){
       });
     });
     // Sección de invitados del filial/juvenil
-    if(invitadosFiltrados.length > 0){
+    if(invitadosFiltrados.some(p => !p.posicion)){
       const grpLblInv = document.createElement("div");
       grpLblInv.style.cssText = "font-weight:800;font-size:11px;color:#2b6f77;text-transform:uppercase;padding:8px 4px 4px;border-bottom:2px solid #ce93d8;margin-bottom:4px;";
       grpLblInv.textContent = "👥 Invitados (Filial / Juvenil)";
       scroll.appendChild(grpLblInv);
-      invitadosFiltrados.forEach(p => {
+      invitadosFiltrados.filter(p => !p.posicion).forEach(p => {
         const role = roles[p.nombre];
         const row = document.createElement("div");
         row.style.cssText = `display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:8px;margin-bottom:4px;cursor:default;
@@ -2253,7 +2258,7 @@ function openQuickLineupPicker(m){
           border:2px solid ${role==="titular"?"var(--green)":role==="banquillo"?"#2b6f77":"#ce93d8"};`;
         const dors = document.createElement("div");
         dors.style.cssText = "width:32px;height:32px;border-radius:50%;background:#2b6f77;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;";
-        dors.textContent = "F";
+        dors.textContent = /^Juvenil/.test(p.equipo) ? "J" : "F";
         const name = document.createElement("span"); name.style.cssText = "flex:1;font-weight:700;font-size:13px;";
         name.textContent = p.nombre;
         const eqTag = document.createElement("span"); eqTag.style.cssText = "font-size:10px;color:#2b6f77;margin-left:6px;font-weight:600;background:#e3efe8;padding:1px 5px;border-radius:8px;";
@@ -2580,7 +2585,7 @@ function renderAlineacionEditor(m){
       let bestIdx = -1, bestScore = Infinity;
       currentPlayers.forEach((p, i) => {
         if(usados.has(i)) return;
-        const playerPos = (DATA.plantilla.find(pl => pl.nombre === p.nombre)||{}).posicion || "";
+        const playerPos = posJug(p.nombre, m);
         const score = prefs.indexOf(playerPos);
         if(score !== -1 && score < bestScore){ bestScore = score; bestIdx = i; }
       });
@@ -5557,13 +5562,14 @@ function cuerpoConvocatoria(){
       const badge = document.createElement("span"); badge.style.cssText = "background:#2b6f77;color:#fff;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;";
       badge.textContent = inv.equipo;
       const nSpan = document.createElement("span"); nSpan.style.flex = "1"; nSpan.textContent = inv.nombre;
+      const pInv = selPos(posJug(inv.nombre, m), inv.nombre); pInv.onchange = () => { ponPosInv(inv, pInv.value, m); renderContentConvocatoria(); };
       const rmInv = document.createElement("button"); rmInv.style.cssText = "background:none;border:none;color:#aaa;cursor:pointer;font-size:16px;padding:0 2px;line-height:1;"; rmInv.textContent = "×";
       rmInv.onclick = () => {
         m.convocadosInvitados.splice(ii,1);
         m.lineup = m.lineup.filter(l => l.nombre.trim().toLowerCase() !== inv.nombre.trim().toLowerCase());
         scheduleSave(); renderContentConvocatoria();
       };
-      invRow.appendChild(badge); invRow.appendChild(nSpan); invRow.appendChild(rmInv);
+      invRow.appendChild(badge); invRow.className = "inv-f"; invRow.appendChild(nSpan); invRow.appendChild(pInv); invRow.appendChild(rmInv);
       pickerCard.appendChild(invRow);
     });
     // Add new invitado
@@ -5577,6 +5583,8 @@ function cuerpoConvocatoria(){
     const addInvInpConv = document.createElement("input"); addInvInpConv.type = "text";
     addInvInpConv.placeholder = "Nombre (opcional) — vacío = solo Filial/Juvenil";
     addInvInpConv.style.cssText = "flex:1;font-size:11px;border:1px solid #cfdad4;border-radius:5px;padding:4px 8px;";
+    const addInvPosConv = selPos("");
+    ayudaInv(addInvInpConv, addInvEqConv, addInvPosConv);
     const addInvBtnConv = document.createElement("button");
     addInvBtnConv.style.cssText = "background:#2b6f77;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;";
     addInvBtnConv.textContent = "+ Añadir";
@@ -5591,17 +5599,18 @@ function cuerpoConvocatoria(){
         while(m.convocadosInvitados.some(i => i.nombre.trim().toLowerCase() === (base + " " + n).toLowerCase())) n++;
         nombre = base + " " + n;
       } else if(m.convocadosInvitados.some(i => i.nombre.trim().toLowerCase() === nombre.toLowerCase())) return;
-      m.convocadosInvitados.push({nombre, equipo: addInvEqConv.value, sinNombre});
+      const posNueva = addInvPosConv.value || (sinNombre ? "" : posInv(nombre)), nuevoInv = {nombre, equipo: addInvEqConv.value, sinNombre}; m.convocadosInvitados.push(nuevoInv);
       if(!m.lineup.some(l => l.nombre.trim().toLowerCase() === nombre.toLowerCase())){
         const entry = blankLineupEntry(nombre);
         entry.equipoOrigen = addInvEqConv.value;
         m.lineup.push(entry);
       }
+      if(posNueva) ponPosInv(nuevoInv, posNueva, m);
       addInvInpConv.value = "";
       scheduleSave(); renderContentConvocatoria();
     };
     addInvInpConv.addEventListener("keydown", e => { if(e.key === "Enter") addInvBtnConv.click(); });
-    addInvRowConv.appendChild(addInvEqConv); addInvRowConv.appendChild(addInvInpConv); addInvRowConv.appendChild(addInvBtnConv);
+    addInvRowConv.appendChild(addInvEqConv); addInvRowConv.appendChild(addInvPosConv); addInvRowConv.appendChild(addInvInpConv); addInvRowConv.appendChild(addInvBtnConv);
     pickerCard.appendChild(addInvRowConv);
 
     const addAllBtn = document.createElement("button"); addAllBtn.className = "no-print";
@@ -7049,17 +7058,20 @@ function renderContentSesiones(){
       ["⚽ Delanteros", ["Delantero centro"]],
       ["Sin posición", []]
     ];
+    if(!s.invitados) s.invitados = [];
+    const filaInv = inv => filaAsistencia(s, inv.nombre, "", inv.equipo || "Filial", () => { s.invitados = s.invitados.filter(x => x !== inv); s.asistentes = s.asistentes.filter(n => n !== inv.nombre); delete s.asistenciaDetalle[inv.nombre]; scheduleSave(); renderContentSesiones(); }, inv);
     GRUPOS_POSICION.forEach(([titulo, posiciones]) => {
       const jugGrupo = DATA.plantilla.filter(p => {
         if(titulo === "Sin posición") return !posiciones.length && !GRUPOS_POSICION.slice(0,-1).some(([,ps]) => ps.includes(p.posicion));
         return posiciones.includes(p.posicion);
       }).sort((a,b) => (parseInt(a.dorsal)||999)-(parseInt(b.dorsal)||999));
-      if(jugGrupo.length === 0) return;
+      const invG = posiciones.length ? s.invitados.filter(i => !jugadorDe(i.nombre) && posiciones.includes(posInv(i.nombre))) : [];
+      if(jugGrupo.length + invG.length === 0) return;
       const grpLbl = document.createElement("div");
       grpLbl.className = "as-t";
       grpLbl.textContent = titulo; attCard.appendChild(grpLbl);
       const gr = document.createElement("div"); gr.className = "as-g"; attCard.appendChild(gr);
-      jugGrupo.forEach(p => gr.appendChild(filaAsistencia(s, p.nombre, p.dorsal)));
+      jugGrupo.forEach(p => gr.appendChild(filaAsistencia(s, p.nombre, p.dorsal))); invG.forEach(i => { gr.appendChild(filaInv(i)); });
     });
     // ── Invitados (filial / juvenil) ──
     if(!s.invitados) s.invitados = [];
@@ -7068,9 +7080,10 @@ function renderContentSesiones(){
     invSep.textContent = "👥 Invitados (filial / juvenil)";
     attCard.appendChild(invSep);
 
-    s.invitados.forEach((inv, idx) => {
+    s.invitados.forEach(inv => {
+      if(!jugadorDe(inv.nombre) && posInv(inv.nombre)) return;
       let gi = attCard.querySelector(".as-g.inv"); if(!gi){ gi = document.createElement("div"); gi.className = "as-g inv"; attCard.appendChild(gi); }
-      gi.appendChild(filaAsistencia(s, inv.nombre, "", inv.equipo || "Filial", () => { s.invitados.splice(idx, 1); s.asistentes = s.asistentes.filter(n => n !== inv.nombre); delete s.asistenciaDetalle[inv.nombre]; scheduleSave(); renderContentSesiones(); }));
+      gi.appendChild(filaInv(inv));
     });
 
     // Formulario añadir invitado
@@ -7083,13 +7096,14 @@ function renderContentSesiones(){
     ["Filial","Juvenil"].forEach(eq => {
       const o = document.createElement("option"); o.value = eq; o.textContent = eq; addInvEq.appendChild(o);
     });
+    const addInvPos = selPos(""); ayudaInv(addInvInp, addInvEq, addInvPos);
     const addInvBtn = document.createElement("button"); addInvBtn.textContent = "➕ Añadir invitado";
     addInvBtn.style.cssText = "background:#2b6f77;color:#fff;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;";
     addInvBtn.onclick = () => {
       const nombre = addInvInp.value.trim();
       if(!nombre) return;
       if(!s.invitados.some(i => i.nombre.toLowerCase() === nombre.toLowerCase())){
-        s.invitados.push({nombre, equipo: addInvEq.value});
+        const nuevoInv = {nombre, equipo: addInvEq.value}, posNueva = addInvPos.value || posInv(nombre); s.invitados.push(nuevoInv); if(posNueva) ponPosInv(nuevoInv, posNueva);
         scheduleSave();
       }
       addInvInp.value = "";
@@ -7097,7 +7111,7 @@ function renderContentSesiones(){
     };
     addInvInp.addEventListener("keydown", e => { if(e.key === "Enter") addInvBtn.click(); });
     addInvRow.appendChild(addInvInp);
-    addInvRow.appendChild(addInvEq);
+    addInvRow.appendChild(addInvEq); addInvRow.appendChild(addInvPos);
     addInvRow.appendChild(addInvBtn);
     attCard.appendChild(addInvRow);
 
@@ -7140,7 +7154,7 @@ function renderContentSesiones(){
       const jugadores = nombres.map(nombre => {
         const p = DATA.plantilla.find(x => x.nombre === nombre);
         const inv = (s.invitados||[]).find(i => i.nombre === nombre);
-        return { nombre, dorsal: p ? p.dorsal : "", posicion: p ? p.posicion : "", equipo: p ? (p.equipo||"Primer equipo") : (inv ? inv.equipo : "Filial"), nota: (det[nombre]||{}).nota||"", esInvitado: !p };
+        return { nombre, dorsal: p ? p.dorsal : "", posicion: posJug(nombre), equipo: p ? (p.equipo||"Primer equipo") : (inv ? inv.equipo : "Filial"), nota: (det[nombre]||{}).nota||"", esInvitado: !p };
       });
       const GRUPOS = [
         {label:"🧤 PORTEROS", puestos:["Portero"]},
@@ -9736,7 +9750,7 @@ function tiraTareas(s, fichas){
 }
 // Un jugador en la asistencia. Un toque cambia el estado; el motivo solo sale si hace falta
 const AS_VUELTA = {"":"asistio", asistio:"no-otros", "no-otros":"tocado", "no-trabajo":"tocado", tocado:"", recuperacion:""}, AS_TXT = {"":"Sin marcar", asistio:"Asistió", "no-otros":"Faltó", "no-trabajo":"Faltó, trabajo", tocado:"Tocado", recuperacion:"Recuperación"};
-function filaAsistencia(s, nombre, dorsal, equipo, quitar){
+function filaAsistencia(s, nombre, dorsal, equipo, quitar, inv){
   const d = document.createElement("div"); d.className = "asf"; let verNota = false; const dt = () => s.asistenciaDetalle[nombre] || {estado:"", nota:""};
   const pon = e => { const x = s.asistenciaDetalle[nombre] || (s.asistenciaDetalle[nombre] = {estado:"", nota:""}); x.estado = e; const va = ["asistio","tocado","recuperacion"].includes(e); if(va){ if(!s.asistentes.includes(nombre)) s.asistentes.push(nombre); } else s.asistentes = s.asistentes.filter(n => n !== nombre); APT.sucio = true; verNota = e.startsWith("no-") || e === "tocado" || e === "recuperacion"; scheduleSave(); pinta(); const q = document.querySelector('#content > .apt[data-k="equipos"].ab'); if(q || !document.querySelector('#content > .apt[data-k="equipos"]')){ clearTimeout(APT.te); APT.te = setTimeout(() => { if(DATA.currentModule === "sesiones" && DATA.selectedSesionId === s.id && APT.sucio && !document.activeElement?.closest?.(".asf input")) renderContentSesiones(); }, 1500); } };
   const pinta = () => {
@@ -9744,6 +9758,7 @@ function filaAsistencia(s, nombre, dorsal, equipo, quitar){
     d.dataset.e = falta ? "falta" : mal ? e : e; d.innerHTML = `<button type="button" class="an" title="Escribir una nota"><i>${escapeHtml(dorsal||"")}</i><b>${escapeHtml(nombre)}</b>${equipo ? `<em>${escapeHtml(equipo)}</em>` : ""}</button><button type="button" class="ae" aria-label="${escapeHtml(nombre)}: ${AS_TXT[e]}. Cambiar">${AS_TXT[e]}</button>${quitar ? '<button type="button" class="aq" aria-label="Quitar de esta sesión">✕</button>' : ""}${ab ? `<div class="am">${falta ? `<button type="button" data-v="no-trabajo" class="${e === "no-trabajo" ? "on" : ""}">Trabajo</button><button type="button" data-v="no-otros" class="${e === "no-otros" ? "on" : ""}">Otro motivo</button>` : mal ? `<button type="button" data-v="tocado" class="${e === "tocado" ? "on" : ""}">Tocado o baja</button><button type="button" data-v="recuperacion" class="${e === "recuperacion" ? "on" : ""}">Recuperación</button>` : ""}<input type="text" placeholder="${falta ? "Motivo" : mal ? "Qué tiene" : "Nota"}" aria-label="Nota de ${escapeHtml(nombre)}"></div>` : ""}`;
     const i = d.querySelector(".am input"); if(i){ i.value = nota || ""; i.oninput = () => { (s.asistenciaDetalle[nombre] || (s.asistenciaDetalle[nombre] = {estado:"", nota:""})).nota = i.value; scheduleSave(); }; }
     d.querySelector(".ae").onclick = () => { pon(AS_VUELTA[e] ?? ""); d.querySelector(".ae").focus({preventScroll:true}); }; d.querySelectorAll("[data-v]").forEach(b => b.onclick = () => pon(b.dataset.v)); d.querySelector(".an").onclick = () => { verNota = !verNota; pinta(); d.querySelector(".am input")?.focus(); }; const q = d.querySelector(".aq"); if(q) q.onclick = quitar;
+    if(inv && !jugadorDe(nombre) && (verNota || !posInv(nombre))){ const sp = selPos(posInv(nombre), nombre); sp.onchange = () => { ponPosInv(inv, sp.value); renderContentSesiones(); }; d.insertBefore(sp, d.querySelector(".ae")); }
   };
   pinta(); return d;
 }
@@ -10158,6 +10173,32 @@ document.addEventListener("click", e => {
   if(b.matches(".ce")) abrePartidos(); else if("nv" in b.dataset) partidoNuevo(); else if(b.dataset.ir) eligePartido(b.dataset.ir);
 });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && document.getElementById("panelp")){ cierraPartidos(); document.querySelector(".selp .ce")?.focus(); } });
+// ---- POSICIÓN DE LOS QUE SUBEN DEL FILIAL Y DEL JUVENIL: se pone una vez y se recuerda ----
+const mismoNom = (a,b) => txt(a).toLowerCase() === txt(b).toLowerCase();
+const todosInv = () => [...DATA.partidos.flatMap(m => m.convocadosInvitados||[]), ...DATA.sesiones.flatMap(s => s.invitados||[])].filter(i => i && typeof i === "object" && txt(i.nombre) && !i.sinNombre);
+const posInv = n => (todosInv().find(i => i.posicion && mismoNom(i.nombre, n))||{}).posicion || "";
+// La posición de cualquiera: la de su ficha, la que se le puso al subir o el puesto que tiene en ese partido
+function posJug(n, m){
+  const p = jugadorDe(n); if(p) return p.posicion || ""; if(!txt(n)) return "";
+  const i = m && (m.convocadosInvitados||[]).find(x => mismoNom(x.nombre, n)), l = m && m.lineup.find(x => mismoNom(x.nombre, n));
+  return (i && i.posicion) || (i && i.sinNombre ? "" : posInv(n)) || (l && l.puestoPrincipal) || "";
+}
+function ponPosInv(inv, pos, m){
+  const antes = inv.posicion || "", l = inv.sinNombre ? [inv] : todosInv().filter(i => mismoNom(i.nombre, inv.nombre)); if(!l.includes(inv)) l.push(inv); l.forEach(i => { i.posicion = pos; });
+  (inv.sinNombre ? [m] : DATA.partidos.filter(x => x === m || !jugado(x))).filter(Boolean).forEach(x => { if(x !== m && !(x.convocadosInvitados||[]).some(i => mismoNom(i.nombre, inv.nombre))) return; x.lineup.forEach(e => { if(mismoNom(e.nombre, inv.nombre) && (!txt(e.puestoPrincipal) || e.puestoPrincipal === antes)) e.puestoPrincipal = pos; }); });
+  scheduleSave();
+}
+function selPos(valor, nombre){
+  const s = document.createElement("select"); s.className = "sel-pos" + (valor ? "" : " va"); s.setAttribute("aria-label", nombre ? "Posición de " + nombre : "Posición");
+  s.innerHTML = `<option value="">Posición</option>${PUESTOS_CAMPO.map(p => `<option ${p === valor ? "selected" : ""}>${p}</option>`).join("")}`; return s;
+}
+// Al escribir el nombre de uno que ya ha subido, se rellenan solos su equipo y su posición
+function ayudaInv(inp, eq, pos){
+  let d = document.getElementById("invConocidos"); if(!d){ d = document.createElement("datalist"); d.id = "invConocidos"; document.body.appendChild(d); }
+  const v = new Map(); todosInv().forEach(i => { const k = txt(i.nombre).toLowerCase(); if(!jugadorDe(i.nombre) && !v.has(k)) v.set(k, i); });
+  d.innerHTML = [...v.values()].map(i => `<option value="${atr(txt(i.nombre))}">${escapeHtml(i.equipo||"")}</option>`).join(""); inp.setAttribute("list", d.id); inp.autocomplete = "off";
+  inp.addEventListener("input", () => { const i = v.get(txt(inp.value).toLowerCase()); if(!i) return; eq.value = /^Juvenil/.test(i.equipo||"") ? "Juvenil" : "Filial"; const p = posInv(i.nombre); if(p) pos.value = p; });
+}
 function pulir(raiz){
   if(raiz.nodeType === 3) raiz = raiz.parentElement; if(!raiz || !raiz.closest || raiz.closest("svg,#legacy,[class*=hoja]")) return;
   if(raiz.id === "content" || raiz.closest("#content")) raiz.querySelectorAll(".header-titles input,.tarea-n input").forEach(ajustaTitulo);
@@ -10226,7 +10267,7 @@ function sesionHTML(s, o){
   const tareas = bl.map((b,i) => { const h = tareaHTML(b, i+1, conMin ? ini : null, !o.texto); ini += parseInt(b.duracion)||0; return h; }).join("");
   let t0 = 0; const plan = conMin && bl.length > 1 ? `<h2>Plan de la sesión</h2><div class="plan">${bl.map((b,i) => { const m = parseInt(b.duracion), h = `<div style="flex:${m} 1 0"><b>${t0}'</b><span>${i+1}. ${E(txt(b.nombre)||"Tarea")}</span></div>`; t0 += m; return h; }).join("")}</div>` : "";
   const eq = equiposHTML((s.equiposEntren||[]).slice(0, s.nEquiposActivos || (s.equiposEntren||[]).length)), con = (n,l) => l.length ? `<p class="fila"><b>${n} (${l.length}):</b> ${porDorsal(l).map(x => E((dorsalDe(x) + " " + x).trim())).join(", ")}</p>` : "";
-  const GR = [["Porteros","Portero"],["Defensas","Defensa"],["Centrocampistas","Centrocampista"],["Delanteros","Delantero"]], gr = n => grupoPosicion((DATA.plantilla.find(p => p.nombre === n)||{}).posicion);
+  const GR = [["Porteros","Portero"],["Defensas","Defensa"],["Centrocampistas","Centrocampista"],["Delanteros","Delantero"]], gr = n => grupoPosicion(posJug(n));
   const jug = van.length ? `<div class="cierre"><h2>Jugadores</h2>${GR.map(g => con(g[0], disp.filter(n => gr(n) === g[1]))).join("")}${con("Sin posición", disp.filter(n => !GR.some(g => g[1] === gr(n))))}${con("Recuperación", rec)}${con("Tocados", toc)}</div>` : "";
   return `<article class="ses">${cabecera("Sesión " + lbl.global, lbl.mcNombre ? `${lbl.mcNombre}, sesión ${lbl.sesNumEnMc}` : "Entrenamiento")}<div class="meta">${meta.map(x => `<div><span>${x[0]}</span><b>${E(String(x[1]))}</b></div>`).join("")}</div>${txt(s.objetivo) ? `<p class="obj"><b>Objetivo:</b> ${E(s.objetivo)}</p>` : ""}${plan}${mat.length ? `<p class="fila" style="margin-top:3mm"><b>Material:</b> ${E(mat.join(", "))}</p>` : ""}${eq && o.eq ? `<h2>Equipos</h2>${eq}` : ""}<h2>Tareas</h2>${tareas && !o.texto ? `<div class="tdos">${tareas}</div>` : tareas || '<div class="rayas"><i></i><i></i><i></i><i></i><i></i><i></i></div>'}${o.jug ? jug : ""}${o.texto || txt(s.notaEntreno) ? `<div class="cierre"><h2>Notas</h2>${txt(s.notaEntreno) ? `<p style="white-space:pre-line;margin:0">${E(s.notaEntreno)}</p>` : '<div class="rayas"><i></i><i></i></div>'}</div>` : ""}${pie(`${DATA.clubName} · Sesión ${lbl.global}${s.fecha ? " · " + s.fecha : ""}`)}</article>`;
 }
@@ -10428,7 +10469,7 @@ const jugadorDe = n => DATA.plantilla.find(p => p.nombre.trim().toLowerCase() ==
 function convocados(m){
   return m.lineup.filter(l => txt(l.nombre) && VAN.includes(l.estado || "")).map(l => {
     const p = jugadorDe(l.nombre), i = (m.convocadosInvitados||[]).find(x => txt(x.nombre).toLowerCase() === txt(l.nombre).toLowerCase()), eq = i && (/^Juvenil/.test(i.equipo||"") ? "juvenil" : "filial");
-    return {n: i && i.sinNombre ? "Jugador del " + eq : txt(l.nombre), d: p ? txt(p.dorsal) : "", foto: p && /^data:image\//.test(p.foto||"") ? p.foto : "", g: i ? "Filial y juvenil" : ({Portero:"Porteros",Defensa:"Defensas",Centrocampista:"Centrocampistas",Delantero:"Delanteros"})[grupoPosicion((p && p.posicion) || l.puestoPrincipal)] || "Otros", eq: i && !i.sinNombre ? eq : ""};
+    return {n: i && i.sinNombre ? "Jugador del " + eq : txt(l.nombre), d: p ? txt(p.dorsal) : "", foto: p && /^data:image\//.test(p.foto||"") ? p.foto : "", g: ({Portero:"Porteros",Defensa:"Defensas",Centrocampista:"Centrocampistas",Delantero:"Delanteros"})[grupoPosicion(i && !p ? posJug(l.nombre, m) : (p && p.posicion) || l.puestoPrincipal)] || (i ? "Filial y juvenil" : "Otros"), eq: i && !i.sinNombre ? eq : ""};
   }).sort((a,b) => (parseInt(a.d)||999) - (parseInt(b.d)||999) || a.n.localeCompare(b.n));
 }
 const bajasDe = m => m.lineup.filter(l => txt(l.nombre) && !VAN.includes(l.estado || ""));
@@ -10594,8 +10635,8 @@ const enLista = (m, n) => m.lineup.some(l => txt(l.nombre).toLowerCase() === txt
 const invitadosFuera = m => (m.convocadosInvitados||[]).filter(i => txt(i.nombre) && !enLista(m, i.nombre));
 const otrosInvitados = m => { const v = new Map(); DATA.partidos.forEach(x => (x.convocadosInvitados||[]).forEach(i => { const k = txt(i.nombre).toLowerCase(); if(k && !i.sinNombre && !enLista(m, i.nombre) && !v.has(k)) v.set(k, i); })); return [...v.values()]; };
 function meteEnLista(m, nombre, equipo){
-  const l = blankLineupEntry(nombre), p = DATA.plantilla.find(x => x.nombre === nombre); l.estado = "Banquillo (no jugó)"; if(p) l.puestoPrincipal = p.posicion || "";
-  if(equipo){ l.equipoOrigen = equipo; if(!(m.convocadosInvitados||[]).some(i => txt(i.nombre).toLowerCase() === nombre.toLowerCase())) (m.convocadosInvitados = m.convocadosInvitados || []).push({nombre, equipo, sinNombre:false}); }
+  const l = blankLineupEntry(nombre), p = DATA.plantilla.find(x => x.nombre === nombre); l.estado = "Banquillo (no jugó)"; l.puestoPrincipal = p ? p.posicion || "" : posInv(nombre);
+  if(equipo){ l.equipoOrigen = equipo; if(!(m.convocadosInvitados||[]).some(i => txt(i.nombre).toLowerCase() === nombre.toLowerCase())) (m.convocadosInvitados = m.convocadosInvitados || []).push(Object.assign({nombre, equipo, sinNombre:false}, posInv(nombre) ? {posicion:posInv(nombre)} : {})); }
   m.lineup.push(l);
 }
 // Recorre el partido minuto a minuto. Devuelve los tramos jugados y lo que no cuadra
@@ -10775,7 +10816,7 @@ const OP_HOJA = {once:{sup:true, lanz:true, verde:false}, hoja:{rival:true, nota
 const opHoja = k => Object.assign({}, OP_HOJA[k], DATA.config?.[k]);
 const enOnce = m => ((m.alineacion||{}).titulares||[]).filter(t => txt(t.nombre) && t.nombre !== "Jugador");
 const dorsalEn = (m,n) => { const p = jugadorDe(n), t = [...enOnce(m), ...((m.alineacion||{}).banquillo||[])].find(x => x.nombre === n); return (p && txt(p.dorsal)) || txt(t && t.num); };
-const esPortero = (m,n) => (jugadorDe(n)||{}).posicion === "Portero" || m.lineup.some(l => l.nombre === n && l.puestoPrincipal === "Portero") || enOnce(m).some(t => t.nombre === n && t.rol === "GK");
+const esPortero = (m,n) => posJug(n, m) === "Portero" || m.lineup.some(l => l.nombre === n && l.puestoPrincipal === "Portero") || enOnce(m).some(t => t.nombre === n && t.rol === "GK");
 const visible = (m,n) => { const i = (m.convocadosInvitados||[]).find(x => x.sinNombre && x.nombre === n); return i ? "Jugador del " + (/^Juvenil/.test(i.equipo||"") ? "juvenil" : "filial") : n; };
 const porNum = (m,l) => l.map(n => ({n:visible(m,n), d:dorsalEn(m,n), p:esPortero(m,n)})).sort((a,b) => (parseInt(a.d)||999) - (parseInt(b.d)||999) || a.n.localeCompare(b.n));
 // Quién sale de inicio: los marcados como titulares y, si no hay ninguno marcado, los del Once
@@ -11015,7 +11056,7 @@ function avisoBajas(m, redraw){
 
 // ---- Goles que recibe cada portero: solo los de los minutos que estuvo ----
 function golesPortero(m, n){
-  const tot = aNum(m.golesContra) || 0, D = DUR(m), porteros = m.lineup.filter(l => l.nombre && (jugadorDe(l.nombre)||{}).posicion === "Portero" && (["Titular","Suplente (entró)"].includes(l.estado) || (aNum(l.minutos)||0) > 0));
+  const tot = aNum(m.golesContra) || 0, D = DUR(m), porteros = m.lineup.filter(l => l.nombre && posJug(l.nombre, m) === "Portero" && (["Titular","Suplente (entró)"].includes(l.estado) || (aNum(l.minutos)||0) > 0));
   if(porteros.length < 2) return tot;
   const tramo = l => { if(m.minAuto) return recorre(m).tramos[l.nombre] || []; const x = aNum(l.minutos); return x === null ? null : [l.estado === "Titular" ? [0, Math.min(D,x)] : [Math.max(0, D-x), D]]; };
   const yo = porteros.find(l => l.nombre === n), t = yo && tramo(yo); if(!t || porteros.some(l => !tramo(l))) return tot;
@@ -11028,7 +11069,7 @@ const porteriaCero = (m, n) => { const l = m.lineup.find(x => x.nombre === n), x
 function difOnce(m){ const o = enOnce(m).map(t => t.nombre), t = titularesDe(m).map(l => l.nombre); return {sobran:o.filter(n => !t.includes(n)), faltan:t.filter(n => !o.includes(n)), o, t}; }
 // Mete en el campo a los titulares que faltan, en el sitio de los que ya no lo son, sin mover al resto
 function onceConTitulares(m){
-  const d = difOnce(m), al = m.alineacion, faltan = d.faltan.slice(), g = n => grupoPosicion((DATA.plantilla.find(p => p.nombre === n)||{}).posicion), libres = al.titulares.filter(t => !txt(t.nombre) || t.nombre === "Jugador" || d.sobran.includes(t.nombre));
+  const d = difOnce(m), al = m.alineacion, faltan = d.faltan.slice(), g = n => grupoPosicion(posJug(n, m)), libres = al.titulares.filter(t => !txt(t.nombre) || t.nombre === "Jugador" || d.sobran.includes(t.nombre));
   const gr = t => txt(t.nombre) && t.nombre !== "Jugador" ? g(t.nombre) : grupoPosicion((ROL_POSICIONES[t.rol]||[])[0]);
   const pon = (t,n) => { t.nombre = n; t.num = dorsalDe(n); libres.splice(libres.indexOf(t),1); faltan.splice(faltan.indexOf(n),1); };
   libres.slice().forEach(t => { const n = faltan.find(x => g(x) && g(x) === gr(t)); if(n) pon(t,n); }); libres.slice().forEach(t => { if(faltan.length) pon(t, faltan[0]); else { t.nombre = "Jugador"; } });
